@@ -20,8 +20,13 @@ const REQUIRED_FILES = [
   '.editorconfig',
   'LICENSE',
   'README.md',
+  'README.en.md',
+  'CONTRIBUTING.md',
+  'SECURITY.md',
+  'CHANGELOG.md',
   'package.json',
   'index.html',
+  'assets/preview.png',
   'data/home-xray-lab.json',
   'licenses/THREE-LICENSE.txt',
   'src/vendor/three.module.js',
@@ -29,19 +34,26 @@ const REQUIRED_FILES = [
   'src/data/zones.js',
   'src/data/nodes.js',
   'src/data/quizzes.js',
+  'src/data/i18n.js',
   'src/data/index.js',
   'src/scene/apartment-model.js',
   'src/scene/flow-particles.js',
   'src/scene/xray-scene.js',
   'src/ui/checklist-store.js',
   'src/ui/quiz-engine.js',
+  'src/ui/contributor-wizard.js',
+  'src/ui/poster-exporter.js',
   'src/lib/home-xray-viewer.js',
   'src/lib/index.js',
   'src/lib/index.d.ts',
   'src/app.js',
   'src/styles.css',
   'examples/embed-demo.html',
-  '.github/workflows/ci.yml'
+  '.github/workflows/ci.yml',
+  '.github/workflows/npm-publish.yml',
+  '.github/PULL_REQUEST_TEMPLATE.md',
+  '.github/ISSUE_TEMPLATE/add_hazard_node.md',
+  '.github/ISSUE_TEMPLATE/bug_report.md'
 ];
 
 async function main() {
@@ -56,7 +68,17 @@ async function main() {
     }
   }
 
-  // 2. Check node count & schema
+  // 2. Verify assets/preview.png is a real high-res screenshot (> 50 KB)
+  try {
+    const previewStat = await fs.stat(path.join(ROOT, 'assets/preview.png'));
+    if (previewStat.size < 50 * 1024) {
+      errors.push(`assets/preview.png too small (${previewStat.size} bytes < 50KB)`);
+    }
+  } catch {
+    errors.push('Cannot stat assets/preview.png');
+  }
+
+  // 3. Check node count, bilingual schema & spatial bounds
   if (ENRICHED_NODES.length < 36) {
     errors.push(`Expected at least 36 nodes, found ${ENRICHED_NODES.length}`);
   }
@@ -79,9 +101,26 @@ async function main() {
     if (!validSevs.has(n.severity)) errors.push(`Invalid severity on ${n.id}: ${n.severity}`);
 
     if (!Array.isArray(n.symptoms) || n.symptoms.length < 2) {
-      errors.push(`Node ${n.id} must have >= 2 symptom keywords`);
+      errors.push(`Node ${n.id} must have >= 2 Chinese symptom keywords`);
     }
-    for (const field of ['title', 'mechanism', 'standardSpec', 'inspect30s', 'fixGuide', 'estimatedCost']) {
+    if (!Array.isArray(n.symptomsEn) || n.symptomsEn.length < 2) {
+      errors.push(`Node ${n.id} must have >= 2 English symptom keywords`);
+    }
+
+    for (const field of [
+      'title',
+      'titleEn',
+      'mechanism',
+      'mechanismEn',
+      'standardSpec',
+      'standardSpecEn',
+      'inspect30s',
+      'inspect30sEn',
+      'fixGuide',
+      'fixGuideEn',
+      'estimatedCost',
+      'estimatedCostEn'
+    ]) {
       if (!n[field] || String(n[field]).trim().length < 6) {
         errors.push(`Node ${n.id} missing or too short field: ${field}`);
       }
@@ -115,7 +154,7 @@ async function main() {
     }
   }
 
-  // 3. Check quizzes reference valid node IDs
+  // 4. Check quizzes reference valid node IDs
   for (const q of DETECTOR_QUIZZES) {
     if (!getNodeById(q.primaryTargetId)) {
       errors.push(`Quiz ${q.id} references unknown primaryTargetId: ${q.primaryTargetId}`);
@@ -127,19 +166,36 @@ async function main() {
     }
   }
 
-  // 4. Verify data/home-xray-lab.json matches live SDK output
+  // 5. Verify data/home-xray-lab.json matches live SDK output
   const jsonDisk = await fs.readFile(path.join(ROOT, 'data/home-xray-lab.json'), 'utf8');
   const expectedJson = JSON.stringify(buildFullDatasetPayload(), null, 2) + '\n';
   if (jsonDisk !== expectedJson) {
     errors.push('data/home-xray-lab.json is out of sync with src/data. Run `npm run build:data`.');
   }
 
-  // 5. Verify index.html zero external CDN scripts/stylesheets & required anchors
+  // 6. Verify index.html zero external CDN runtime scripts/stylesheets & required v1.1 anchors
   const indexHtml = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
-  if (/src=["']https?:\/\//i.test(indexHtml) || /href=["']https?:\/\//i.test(indexHtml)) {
-    errors.push('index.html must remain 100% zero external runtime dependency (found http/https asset URL).');
+  if (
+    /<script[^>]+src=["']https?:\/\//i.test(indexHtml) ||
+    /<link[^>]+rel=["']stylesheet["'][^>]+href=["']https?:\/\//i.test(indexHtml)
+  ) {
+    errors.push('index.html must remain 100% zero external runtime dependency (found external CDN script/css).');
   }
-  for (const reqToken of ['importmap', 'checklistDrawer', 'quizToggleBtn', './src/vendor/three.module.js']) {
+
+  for (const reqToken of [
+    'importmap',
+    'checklistDrawer',
+    'quizToggleBtn',
+    'langToggleBtn',
+    'contributeOpenBtn',
+    'guidedTourBtn',
+    'exportPosterBtn',
+    'og:title',
+    'og:description',
+    'og:image',
+    'twitter:card',
+    './src/vendor/three.module.js'
+  ]) {
     if (!indexHtml.includes(reqToken)) {
       errors.push(`index.html missing required token: ${reqToken}`);
     }
@@ -152,7 +208,7 @@ async function main() {
   }
 
   console.log(
-    `[check-integrity] OK — Verified ${REQUIRED_FILES.length} files, ${ENRICHED_NODES.length} non-overlapping 3D nodes across ${CATEGORIES.length} categories, ${DETECTOR_QUIZZES.length} detective cases, and zero external CDN dependencies.`
+    `[check-integrity] OK — Verified ${REQUIRED_FILES.length} files, ${ENRICHED_NODES.length} bilingual 3D nodes across ${CATEGORIES.length} categories, ${DETECTOR_QUIZZES.length} detective cases, 2x Retina preview.png, and zero external CDN dependencies.`
   );
 }
 

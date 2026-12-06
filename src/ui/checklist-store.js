@@ -10,6 +10,7 @@ export class ChecklistStore {
   constructor(storage = typeof localStorage !== 'undefined' ? localStorage : null) {
     this.storage = storage;
     this.houseName = '';
+    this.lang = 'zh';
     this.statusMap = {}; // Record<nodeId, 'defect' | 'pass'>
     this.listeners = new Set();
     this._load();
@@ -60,6 +61,11 @@ export class ChecklistStore {
     }
   }
 
+  setLang(lang) {
+    this.lang = lang === 'en' ? 'en' : 'zh';
+    this._emit();
+  }
+
   getNodeStatus(nodeId) {
     return this.statusMap[nodeId] || 'unchecked';
   }
@@ -68,7 +74,7 @@ export class ChecklistStore {
     if (!getNodeById(nodeId)) return;
     if (status === 'defect' || status === 'pass') {
       if (this.statusMap[nodeId] === status) {
-        delete this.statusMap[nodeId]; // Toggle off if clicked again
+        delete this.statusMap[nodeId];
       } else {
         this.statusMap[nodeId] = status;
       }
@@ -91,9 +97,11 @@ export class ChecklistStore {
     this._emit();
   }
 
-  getReport() {
+  getReport(langOverride) {
+    const activeLang = langOverride || this.lang || 'zh';
     return computeHouseHealthReport(this.statusMap, {
-      houseName: this.houseName || '待看房源（现场实测）'
+      houseName: this.houseName,
+      lang: activeLang
     });
   }
 }

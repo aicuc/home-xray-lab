@@ -168,7 +168,10 @@ export class HomeXrayScene {
     this._bindEvents();
 
     if (options.initialNodeId) {
-      this.selectNode(options.initialNodeId, { fly: true, silent: true });
+      this.selectNode(options.initialNodeId, {
+        fly: Boolean(options.flyOnInit),
+        silent: true
+      });
     }
 
     this._animate = this._animate.bind(this);

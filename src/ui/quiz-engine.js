@@ -2,7 +2,7 @@ import { DETECTOR_QUIZZES, getNodeById } from '../data/index.js';
 
 /**
  * Interactive 3D Renter Blind-Test Detective Quiz Engine ("验房侦探盲测").
- * Evaluates user clicks on 3D apartment hotspots against real hazard scenarios.
+ * Evaluates user clicks on 3D apartment hotspots against real hazard scenarios in zh/en.
  */
 export class DetectiveQuizEngine {
   constructor(quizzes = DETECTOR_QUIZZES) {
@@ -39,17 +39,19 @@ export class DetectiveQuizEngine {
     return this.quizzes[this.currentIndex] || this.quizzes[0];
   }
 
-  submitNodeGuess(nodeId) {
+  submitNodeGuess(nodeId, lang = 'zh') {
     if (!this.active) return null;
     const quiz = this.getCurrentQuiz();
     const guessedNode = getNodeById(nodeId);
     if (!guessedNode || !quiz) return null;
 
+    const isEn = lang === 'en';
     this.totalSubmissions += 1;
     this.attemptsOnCurrent += 1;
 
     const isExact = guessedNode.id === quiz.primaryTargetId;
     const isAcceptable = quiz.acceptableIds.includes(guessedNode.id);
+    const primaryNode = getNodeById(quiz.primaryTargetId);
 
     if (isExact || isAcceptable) {
       this.correctSubmissions += 1;
@@ -64,11 +66,15 @@ export class DetectiveQuizEngine {
         isExact,
         pointsEarned,
         guessedNode,
-        targetNode: getNodeById(quiz.primaryTargetId),
+        targetNode: primaryNode,
         message: isExact
           ? `精准锁定头号病灶「${guessedNode.title}」！`
-          : `排查方向正确！「${guessedNode.title}」属于同源关联隐患（核心源头为「${getNodeById(quiz.primaryTargetId)?.title}」）。`,
-        explanation: quiz.explanation
+          : `排查方向正确！「${guessedNode.title}」属于同源关联隐患（核心源头为「${primaryNode?.title}」）。`,
+        messageEn: isExact
+          ? `Bullseye! Locked onto #1 culprit "${guessedNode.titleEn}"!`
+          : `Spot-on intuition! "${guessedNode.titleEn}" is a linked co-symptom (root source: "${primaryNode?.titleEn}").`,
+        explanation: quiz.explanation,
+        explanationEn: quiz.explanationEn || quiz.explanation
       };
     } else {
       this.lastFeedback = {
@@ -76,10 +82,17 @@ export class DetectiveQuizEngine {
         isExact: false,
         pointsEarned: 0,
         guessedNode,
-        targetNode: getNodeById(quiz.primaryTargetId),
+        targetNode: primaryNode,
         message: `「${guessedNode.title}」位于${guessedNode.zoneLabel}，并非本案最优先排查点，再结合线索观察一下！`,
-        explanation: `提示：注意题干中的「${quiz.clueTags.join(' / ')}」特征，可切换至推荐透视模式寻找对应管路或板材。`
+        messageEn: `"${guessedNode.titleEn}" (${guessedNode.zoneLabelEn}) is not the primary culprit here—check the clues and try again!`,
+        explanation: `提示：注意题干中的「${quiz.clueTags.join(' / ')}」特征，可切换至推荐透视模式寻找对应管路或板材。`,
+        explanationEn: `Hint: Focus on [${(quiz.clueTagsEn || quiz.clueTags).join(' / ')}] and use the suggested X-Ray mode.`
       };
+    }
+
+    if (isEn) {
+      this.lastFeedback.message = this.lastFeedback.messageEn;
+      this.lastFeedback.explanation = this.lastFeedback.explanationEn;
     }
 
     return this.lastFeedback;

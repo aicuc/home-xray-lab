@@ -6,8 +6,37 @@
   <title>透壁 (TouBi) · 3D 房屋隐蔽工程与反味 / 漏水 / 串串房透视排查沙盘</title>
   <meta
     name="description"
-    content="TouBi — Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Inspection Lab. 零依赖 3D 厨卫管线存水弯、公共烟道止逆阀、串串房甲醛刺客与15分钟看房排雷沙盘。"
+    content="TouBi — Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Inspection Lab. Zero-dependency Three.js cutaway & 15-minute non-destructive viewing checklist."
   />
+  <!-- OpenGraph & Twitter Large Social Preview Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aicuc.github.io/home-xray-lab/" />
+  <meta
+    property="og:title"
+    content="透壁 (TouBi) — Interactive 3D Home Plumbing, Odor &amp; Hazard X-Ray Lab"
+  />
+  <meta
+    property="og:description"
+    content="Zero-dependency Three.js residential cutaway exposing 38 hidden plumbing U-traps, flue check valves, flip-rental formaldehyde traps, and 30-second inspection tests."
+  />
+  <meta
+    property="og:image"
+    content="https://aicuc.github.io/home-xray-lab/assets/preview.png"
+  />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="TouBi (透壁) — 3D Home Plumbing, Odor Backflow &amp; Rental Hazard X-Ray Lab"
+  />
+  <meta
+    name="twitter:description"
+    content="Interactive Three.js X-ray cutaway &amp; embeddable &lt;home-xray-lab&gt; Web Component for renters, homebuyers, and developers."
+  />
+  <meta
+    name="twitter:image"
+    content="https://aicuc.github.io/home-xray-lab/assets/preview.png"
+  />
+
   <link
     rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23183153'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%23f5f0e6' stroke-width='2.5'/%3E%3Cpath d='M18 22h28M32 22v24M20 34h24' stroke='%2320c997' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='22' r='5' fill='%23d9480f'/%3E%3C/svg%3E"
@@ -27,46 +56,69 @@
     <header class="title-block-header">
       <div class="brand-cluster">
         <div class="architect-seal" aria-hidden="true">
-          <span>透壁</span>
-          <span>审图</span>
+          <span id="sealTopText">透壁</span>
+          <span id="sealBotText">审图</span>
         </div>
         <div class="brand-titles">
-          <h1>透壁 TouBi · 3D 房屋隐蔽工程与「反味 / 漏水 / 串串房」透视沙盘</h1>
+          <h1 id="appMainTitle">透壁 TouBi · 3D 房屋隐蔽工程与「反味 / 漏水 / 串串房」透视沙盘</h1>
           <div class="brand-subtitle">
-            <span class="dwg-code">DWG NO. TB-38X</span>
-            <span>Interactive 3D Home Plumbing, Odor Backflow &amp; Rental Hazard X-Ray Lab</span>
+            <span class="dwg-code">DWG NO. TB-38X · v1.1</span>
+            <span id="appSubTitle">Interactive 3D Home Plumbing, Odor Backflow &amp; Rental Hazard X-Ray Lab</span>
           </div>
         </div>
       </div>
 
       <div class="header-controls">
-        <div class="mode-segmented" role="tablist" aria-label="3D 透视视图模式">
-          <button type="button" class="mode-btn" data-view-mode="surface" title="网红奶油原木风表象">
+        <div class="mode-segmented" role="tablist" aria-label="3D View Modes">
+          <button type="button" class="mode-btn" data-view-mode="surface" id="modeSurfaceBtn">
             精装表象
           </button>
-          <button type="button" class="mode-btn is-active" data-view-mode="plumbing" title="半透墙体暴露下水存水弯、烟道止逆阀与钢筋">
+          <button type="button" class="mode-btn is-active" data-view-mode="plumbing" id="modePlumbingBtn">
             穿墙管线透视
           </button>
-          <button type="button" class="mode-btn" data-view-mode="hazard" title="高亮密度板甲醛、劣质胶、返潮霉斑与缺地线隐患">
+          <button type="button" class="mode-btn" data-view-mode="hazard" id="modeHazardBtn">
             串串房隐患热力
           </button>
         </div>
 
-        <button type="button" id="checklistHeaderBtn" class="action-btn" title="打开15分钟看房实战打勾清单">
-          <span>📋 看房清单</span>
+        <button type="button" id="checklistHeaderBtn" class="action-btn" title="15-Minute Viewing Scorecard">
+          <span id="checklistBtnText">📋 看房清单</span>
           <span id="headerScorePill" class="score-pill">100分 · A</span>
         </button>
 
-        <button type="button" id="quizToggleBtn" class="action-btn" title="开启实景租房侦探盲测挑战">
-          🕵️ 验房侦探盲测
+        <button type="button" id="quizToggleBtn" class="action-btn" title="Blind-Test Detective Quiz">
+          🕵️ 验房侦探
+        </button>
+
+        <button type="button" id="contributeOpenBtn" class="action-btn btn-contribute" title="Zero-Code Contribute Hazard Case / Fork">
+          ➕ 贡献避坑点
+        </button>
+
+        <a
+          href="https://github.com/aicuc/home-xray-lab"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="githubStarLink"
+          class="action-btn btn-star"
+          title="Star aicuc/home-xray-lab on GitHub"
+        >
+          ⭐ Star
+        </a>
+
+        <button
+          type="button"
+          id="langToggleBtn"
+          class="action-btn icon-btn"
+          title="Switch Language (中文 / English)"
+        >
+          🌐 EN
         </button>
 
         <button
           type="button"
           id="studioThemeBtn"
           class="action-btn icon-btn"
-          title="切换硫酸纸手稿 / 普鲁士蓝图暗色台面"
-          aria-label="切换界面主题"
+          title="Toggle Vellum / Blueprint Dark Studio"
         >
           蓝图夜览
         </button>
@@ -76,10 +128,10 @@
     <!-- 2. Main 3-Column Studio Workspace -->
     <main class="workspace-grid">
       <!-- Left Column: Symptom Reverse Search & Zone/Category Directory -->
-      <aside class="directory-pane" aria-label="症状反查与空间隐患目录">
+      <aside class="directory-pane" aria-label="Symptom & Zone Directory">
         <div class="pane-section-head">
           <div class="section-kicker">
-            <span>SYMPTOM REVERSE SEARCH · 症状反查</span>
+            <span id="searchKickerText">SYMPTOM REVERSE SEARCH · 症状反查</span>
             <span id="nodeCountLabel">38 / 38 节点</span>
           </div>
           <div class="search-box">
@@ -89,40 +141,23 @@
               placeholder="搜症状/部位：反味、油烟、甲醛、漏水、马桶、插座…"
               autocomplete="off"
             />
-            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="清空搜索">
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">
               ×
             </button>
           </div>
-          <div class="symptom-chips" id="symptomChips">
-            <button type="button" class="symptom-chip" data-query="反味">反味</button>
-            <button type="button" class="symptom-chip" data-query="阴天">阴天臭味</button>
-            <button type="button" class="symptom-chip" data-query="油烟">油烟串味</button>
-            <button type="button" class="symptom-chip" data-query="甲醛">甲醛头晕</button>
-            <button type="button" class="symptom-chip" data-query="串串房">串串房</button>
-            <button type="button" class="symptom-chip" data-query="漏水">漏水起皮</button>
-            <button type="button" class="symptom-chip" data-query="马桶">马桶</button>
-            <button type="button" class="symptom-chip" data-query="插座">插座触电</button>
-          </div>
+          <div class="symptom-chips" id="symptomChips"></div>
         </div>
 
         <div class="filter-bars">
-          <div class="zone-tabs" id="zoneTabs" role="tablist" aria-label="空间分区筛选">
-            <button type="button" class="zone-tab is-active" data-zone="all">全部空间</button>
-            <button type="button" class="zone-tab" data-zone="bathroom">卫生间</button>
-            <button type="button" class="zone-tab" data-zone="kitchen">厨房</button>
-            <button type="button" class="zone-tab" data-zone="living_bedroom">客卧阳台</button>
+          <div class="zone-tabs" id="zoneTabs" role="tablist" aria-label="Zone Filter">
+            <button type="button" class="zone-tab is-active" data-zone="all" id="zoneAllBtn">全部空间</button>
+            <button type="button" class="zone-tab" data-zone="bathroom" id="zoneBathBtn">卫生间</button>
+            <button type="button" class="zone-tab" data-zone="kitchen" id="zoneKitchenBtn">厨房</button>
+            <button type="button" class="zone-tab" data-zone="living_bedroom" id="zoneLivingBtn">客卧阳台</button>
           </div>
           <div class="category-select-row">
-            <select id="categorySelect" aria-label="工程隐患大类筛选">
-              <option value="all">全部五大工程类别 (38)</option>
-            </select>
-            <select id="severitySelect" aria-label="严重等级筛选">
-              <option value="all">全部风险等级</option>
-              <option value="致命一票否决">致命一票否决</option>
-              <option value="高危隐患">高危隐患</option>
-              <option value="中度烦心">中度烦心</option>
-              <option value="低成本可修">低成本可修</option>
-            </select>
+            <select id="categorySelect" aria-label="Category Filter"></select>
+            <select id="severitySelect" aria-label="Severity Filter"></select>
           </div>
         </div>
 
@@ -130,37 +165,38 @@
       </aside>
 
       <!-- Center Column: 3D Cutaway Apartment & Particle Stage -->
-      <section class="stage-pane" id="stagePane" data-stage-mode="plumbing" aria-label="3D 房屋隐蔽工程剖面沙盘">
+      <section class="stage-pane" id="stagePane" data-stage-mode="plumbing" aria-label="3D Home X-Ray Stage">
         <div class="cad-corner tl"></div>
         <div class="cad-corner tr"></div>
         <div class="cad-corner bl"></div>
         <div class="cad-corner br"></div>
 
-        <!-- Top Stage Camera & Legend HUD -->
+        <!-- Top Stage Camera, Guided X-Ray Tour & Legend HUD -->
         <div class="stage-top-hud">
           <div class="camera-bar" id="cameraQuickBar">
-            <button type="button" class="cam-chip is-active" data-cam-zone="all">全景轴测</button>
-            <button type="button" class="cam-chip" data-cam-zone="bathroom">卫生间沉箱</button>
-            <button type="button" class="cam-chip" data-cam-zone="kitchen">厨房烟道</button>
-            <button type="button" class="cam-chip" data-cam-zone="living_bedroom">串串房客卧</button>
+            <button type="button" class="cam-chip tour-btn" id="guidedTourBtn">▶ 自动巡检</button>
+            <button type="button" class="cam-chip is-active" data-cam-zone="all" id="camOverviewBtn">全景轴测</button>
+            <button type="button" class="cam-chip" data-cam-zone="bathroom" id="camBathBtn">卫生间沉箱</button>
+            <button type="button" class="cam-chip" data-cam-zone="kitchen" id="camKitchenBtn">厨房烟道</button>
+            <button type="button" class="cam-chip" data-cam-zone="living_bedroom" id="camLivingBtn">串串房客卧</button>
           </div>
 
-          <div class="stage-legend" aria-label="风险图例">
-            <span><i class="legend-dot" style="background:#e03131"></i>一票否决</span>
-            <span><i class="legend-dot" style="background:#f76707"></i>高危</span>
-            <span><i class="legend-dot" style="background:#f59f00"></i>中度</span>
-            <span><i class="legend-dot" style="background:#12b886"></i>低成本自修</span>
+          <div class="stage-legend" aria-label="Severity Legend">
+            <span><i class="legend-dot" style="background:#e03131"></i><span id="legVeto">一票否决</span></span>
+            <span><i class="legend-dot" style="background:#f76707"></i><span id="legHigh">高危</span></span>
+            <span><i class="legend-dot" style="background:#f59f00"></i><span id="legMed">中度</span></span>
+            <span><i class="legend-dot" style="background:#12b886"></i><span id="legLow">低成本自修</span></span>
           </div>
         </div>
 
         <!-- Blind-Test Detective Quiz Overlay -->
-        <div class="quiz-hud-panel" id="quizHudPanel" role="region" aria-label="验房侦探盲测面板">
+        <div class="quiz-hud-panel" id="quizHudPanel" role="region" aria-label="Detective Quiz">
           <div class="quiz-hud-header">
             <span class="quiz-case-badge" id="quizCaseBadge">CASE-01 / 08</span>
-            <span class="quiz-score-stat" id="quizScoreStat">得分 0 · 准确率 100%</span>
+            <span class="quiz-score-stat" id="quizScoreStat">0 pts · 100%</span>
             <button type="button" id="quizCloseBtn" class="mini-check-btn">退出盲测 ×</button>
           </div>
-          <h2 class="quiz-title" id="quizTitle">案件加载中…</h2>
+          <h2 class="quiz-title" id="quizTitle">Loading…</h2>
           <p class="quiz-prompt" id="quizPrompt"></p>
           <div class="quiz-clues-bar">
             <div class="clue-tags" id="quizClueTags"></div>
@@ -179,22 +215,22 @@
 
         <!-- Bottom Engineering Defect vs Standard Qualified Comparison Switch -->
         <div class="stage-bottom-dock">
-          <div class="compare-switch" id="compareSwitch" role="group" aria-label="标准合格构造 vs 偷工减料缺陷对比">
-            <button type="button" class="compare-opt is-active" data-compare="defect">
+          <div class="compare-switch" id="compareSwitch" role="group" aria-label="Defect vs Code-Compliant Seal">
+            <button type="button" class="compare-opt is-active" data-compare="defect" id="cmpDefectBtn">
               ⚠ 偷工减料缺陷实况（粒子外溢）
             </button>
-            <button type="button" class="compare-opt" data-compare="standard">
+            <button type="button" class="compare-opt" data-compare="standard" id="cmpStandardBtn">
               ✓ 标准合格构造对照（50mm水封/止逆阻断）
             </button>
           </div>
           <div class="stage-scale-caption" id="stageStatusCaption">
-            SCALE 1:25 · 拖拽旋转 / 滚轮缩放 / 点击圆点透视病灶与流场
+            SCALE 1:25 · Drag to Orbit / Scroll to Zoom / Click 3D Beacons to Inspect
           </div>
         </div>
       </section>
 
       <!-- Right Column: Inspection & DIY Fix Dossier + 15-Minute Viewing Checklist Drawer -->
-      <aside class="dossier-pane" aria-label="节点验房处方与15分钟看房清单">
+      <aside class="dossier-pane" aria-label="Inspection Dossier & Scorecard">
         <div class="dossier-tabs" role="tablist">
           <button
             type="button"
@@ -225,7 +261,7 @@
         <div class="checklist-drawer" id="checklistDrawer" hidden>
           <div class="scorecard-hero">
             <div class="section-kicker">
-              <span>LIVE HEALTH SCORECARD · 房屋健康评估</span>
+              <span id="scoreKickerText">LIVE HEALTH SCORECARD · 房屋健康评估</span>
               <span id="checkedProgressText">已核验 0 / 38</span>
             </div>
             <div class="house-name-row">
@@ -245,15 +281,115 @@
           </div>
 
           <div class="report-actions-bar">
-            <button type="button" id="copyReportBtn" class="action-btn">📄 复制纯文本验房报告</button>
-            <button type="button" id="downloadReportBtn" class="action-btn">⬇ 导出 .txt 报告</button>
-            <button type="button" id="resetChecklistBtn" class="action-btn">↺ 清空记录</button>
+            <button type="button" id="exportPosterBtn" class="action-btn btn-poster">
+              🖼️ 导出高清体检图 (PNG)
+            </button>
+            <button type="button" id="copyReportBtn" class="action-btn">📄 复制报告</button>
+            <button type="button" id="downloadReportBtn" class="action-btn">⬇ 导出 .txt</button>
+            <button type="button" id="resetChecklistBtn" class="action-btn">↺ 清空</button>
           </div>
 
           <div id="checklistGroupsContainer"></div>
         </div>
       </aside>
     </main>
+  </div>
+
+  <!-- Zero-Code Contributor & Fork Wizard Modal -->
+  <div class="modal-backdrop" id="contributeModal" hidden>
+    <div class="contrib-modal" role="dialog" aria-modal="true" aria-labelledby="contribModalTitle">
+      <div class="contrib-modal-head">
+        <div>
+          <h2 id="contribModalTitle">➕ 零代码贡献房屋避坑节点 (Contribute Hazard Case)</h2>
+          <p id="contribModalSub">
+            填写你在租房/买房/验房中遇到的真实隐蔽工程踩坑点，实时生成标准 JSON 节点，一键复制或提交 GitHub PR / Issue！
+          </p>
+        </div>
+        <button type="button" id="contribCloseBtn" class="action-btn icon-btn">✕</button>
+      </div>
+      <div class="contrib-modal-body">
+        <div class="contrib-form-col">
+          <div class="form-row-3">
+            <div class="form-field">
+              <label for="cfZone">ZONE / 空间</label>
+              <select id="cfZone">
+                <option value="bathroom">卫生间 / Bath</option>
+                <option value="kitchen">厨房 / Kitchen</option>
+                <option value="living_bedroom">客卧 / Living</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cfCategory">CATEGORY / 类别</label>
+              <select id="cfCategory">
+                <option value="drainage_odor">下水反臭</option>
+                <option value="kitchen_flue_gas">烟道燃气</option>
+                <option value="chuanchuan_formaldehyde">串串房甲醛</option>
+                <option value="seepage_structure">渗漏结构</option>
+                <option value="electrical_acoustic">电路隔音</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cfSeverity">SEVERITY / 风险</label>
+              <select id="cfSeverity">
+                <option value="高危隐患">高危隐患</option>
+                <option value="致命一票否决">致命一票否决</option>
+                <option value="中度烦心">中度烦心</option>
+                <option value="低成本可修">低成本可修</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cfTitle">DEFECT TITLE (中文标题)</label>
+            <input type="text" id="cfTitle" value="卫生间排气扇止逆阀缺失导致二手烟倒灌" />
+          </div>
+          <div class="form-field">
+            <label for="cfTitleEn">ENGLISH TITLE</label>
+            <input type="text" id="cfTitleEn" value="Bathroom Exhaust Fan Missing Backdraft Damper" />
+          </div>
+          <div class="form-field">
+            <label for="cfSymptoms">SYMPTOM KEYWORDS (逗号分隔)</label>
+            <input type="text" id="cfSymptoms" value="厕所烟味, 排气扇反味, 二手烟倒灌, smoke" />
+          </div>
+          <div class="form-field">
+            <label for="cfInspect">30-SECOND NON-DESTRUCTIVE TEST (30秒免拆排查法)</label>
+            <textarea id="cfInspect" rows="2">开启排风扇用单层纸巾贴风口测吸力；关机后手电筒照叶片是否严密闭合、有无邻居烟味渗入。</textarea>
+          </div>
+          <div class="form-field">
+            <label for="cfFix">DIY FIX &amp; EST. COST (整改方案与预估成本)</label>
+            <input type="text" id="cfFix" value="推开铝扣板在风管接口加装硅胶密封止回阀（¥25 自装搞定）" />
+          </div>
+        </div>
+
+        <div class="contrib-preview-col">
+          <div class="section-kicker">
+            <span>GENERATED NODE JSON (`src/data/nodes.js`)</span>
+            <span>SCHEMA v1.1</span>
+          </div>
+          <pre class="json-preview-box" id="contribJsonPreview"></pre>
+          <div class="contrib-actions">
+            <button type="button" id="contribCopyJsonBtn" class="action-btn">📋 Copy JSON</button>
+            <a
+              href="https://github.com/aicuc/home-xray-lab/edit/main/src/data/nodes.js"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="contribForkLink"
+              class="action-btn btn-contribute"
+            >
+              🍴 Fork &amp; Edit nodes.js on GitHub
+            </a>
+            <a
+              href="https://github.com/aicuc/home-xray-lab/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="contribIssueLink"
+              class="action-btn btn-poster"
+            >
+              📝 Submit Pre-filled GitHub Issue
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>

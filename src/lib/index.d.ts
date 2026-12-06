@@ -9,6 +9,7 @@ export type SeverityLabel = '致命一票否决' | '高危隐患' | '中度烦�
 export type ViewMode = 'surface' | 'plumbing' | 'hazard';
 export type CompareMode = 'defect' | 'standard';
 export type ParticleType = 'odor' | 'smoke' | 'formaldehyde' | 'water' | 'spark';
+export type LangCode = 'zh' | 'en';
 
 export interface Vec3 {
   x: number;
@@ -21,22 +22,31 @@ export interface InspectionNode {
   code: string;
   zone: ZoneId;
   zoneLabel: string;
+  zoneLabelEn: string;
   category: CategoryId;
   categoryLabel: string;
+  categoryLabelEn: string;
   title: string;
   titleEn: string;
   severity: SeverityLabel;
+  severityEn: string;
   severityPenalty: number;
   severityId: 'veto' | 'high' | 'medium' | 'low';
   hotTopic?: string;
   symptoms: string[];
+  symptomsEn: string[];
   particleType: ParticleType;
   recommendedView: ViewMode;
   mechanism: string;
+  mechanismEn: string;
   standardSpec: string;
+  standardSpecEn: string;
   inspect30s: string;
+  inspect30sEn: string;
   fixGuide: string;
+  fixGuideEn: string;
   estimatedCost: string;
+  estimatedCostEn: string;
   hotspot: Vec3;
   flowOrigin: Vec3;
   flowDirection: Vec3;
@@ -48,6 +58,7 @@ export interface InspectionNode {
 }
 
 export interface HouseHealthReport {
+  lang: LangCode;
   houseName: string;
   inspectDate: string;
   score: number;
@@ -72,6 +83,8 @@ export interface HouseHealthReport {
 }
 
 export declare const TAG_NAME: 'home-xray-lab';
+export declare const REPO_URL: string;
+export declare const FORK_EDIT_NODES_URL: string;
 export declare const ENRICHED_NODES: readonly InspectionNode[];
 export declare function getAllNodes(): readonly InspectionNode[];
 export declare function getNodeById(idOrCode: string): InspectionNode | null;
@@ -83,8 +96,18 @@ export declare function searchNodesBySymptom(
 ): InspectionNode[];
 export declare function computeHouseHealthReport(
   statusMap?: Record<string, 'defect' | 'pass' | 'unchecked'>,
-  meta?: { houseName?: string; inspectDate?: string }
+  meta?: { houseName?: string; inspectDate?: string; lang?: LangCode }
 ): HouseHealthReport;
+export declare function buildContributedNodeDraft(form?: Record<string, string>): {
+  nodeObject: Record<string, unknown>;
+  jsonSnippet: string;
+  forkEditUrl: string;
+  issueUrl: string;
+};
+export declare function renderScorecardPosterDataUrl(
+  report: HouseHealthReport,
+  opts?: { lang?: LangCode }
+): string | null;
 export declare function registerHomeXrayLabElement(tagName?: string): typeof HomeXrayLabElement;
 
 export declare class HomeXrayLabElement extends HTMLElement {

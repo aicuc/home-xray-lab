@@ -1,7 +1,7 @@
 {
   "name": "toubi-home-xray-lab",
-  "version": "1.0.0",
-  "description": "TouBi (透壁) — Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Inspection Lab + zero-dependency Three.js Web Component & 38-node dataset.",
+  "version": "1.1.0",
+  "description": "TouBi (透壁) — Bilingual (EN/ZH) Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Inspection Lab + zero-dependency Three.js Web Component & 38-node dataset.",
   "type": "module",
   "main": "./src/lib/index.js",
   "module": "./src/lib/index.js",
