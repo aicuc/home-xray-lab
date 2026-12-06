@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>&lt;home-xray-lab&gt; Web Component 嵌入示例 · 透壁 TouBi</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../src/vendor/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      padding: 28px;
+      background: #f5f0e6;
+      color: #183153;
+      font-family: "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: "Songti SC", Georgia, serif;
+      margin: 0 0 6px;
+    }
+    .sub {
+      color: #526985;
+      margin: 0 0 18px;
+      font-size: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      padding: 7px 12px;
+      border: 1px solid #183153;
+      background: #fbf8f1;
+      color: #183153;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #183153;
+      color: #fff;
+    }
+    home-xray-lab {
+      height: 540px;
+      box-shadow: 0 10px 28px rgba(24, 49, 83, 0.14);
+    }
+    pre {
+      margin-top: 16px;
+      padding: 14px;
+      background: #102033;
+      color: #d0ebff;
+      border-radius: 5px;
+      font-size: 12.5px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>&lt;home-xray-lab&gt; 零依赖 Web Component 嵌入演示</h1>
+    <p class="sub">
+      只需一行自定义标签即可在租房科普文章、验房报告或装修避坑指南中嵌入可交互 3D 房屋隐蔽工程透视沙盘。
+    </p>
+
+    <div class="toolbar">
+      <button type="button" data-jump="basin-straight-pipe">洗手盆无存水弯 (D-01)</button>
+      <button type="button" data-jump="upstairs-pipe-siphon">楼上改管负压抽吸 (D-07)</button>
+      <button type="button" data-jump="flue-valve-missing">公共烟道止逆阀缺失 (K-01)</button>
+      <button type="button" data-jump="wardrobe-raw-mdf">串串房密度板衣柜 (F-01)</button>
+      <button type="button" data-jump="shear-wall-rebar-cut">违规切承重墙钢筋 (S-04)</button>
+      <button type="button" id="toggleStdBtn">切换：标准合格构造阻断演示</button>
+    </div>
+
+    <home-xray-lab
+      id="demoViewer"
+      view-mode="plumbing"
+      compare-mode="defect"
+      node="basin-straight-pipe"
+    ></home-xray-lab>
+
+    <pre id="eventLog">// 事件监听日志 (node-select / mode-change)：点击上方按钮或 3D 圆点查看回调负载…</pre>
+  </div>
+
+  <script type="module">
+    import '../src/lib/index.js';
+
+    const viewer = document.getElementById('demoViewer');
+    const logEl = document.getElementById('eventLog');
+    let std = false;
+
+    document.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-jump');
+        viewer.selectNode(id, { fly: true, autoSwitchView: true });
+      });
+    });
+
+    document.getElementById('toggleStdBtn').addEventListener('click', () => {
+      std = !std;
+      viewer.setCompareMode(std ? 'standard' : 'defect');
+    });
+
+    viewer.addEventListener('node-select', (e) => {
+      const n = e.detail.node;
+      if (!n) return;
+      logEl.textContent = JSON.stringify(
+        {
+          event: 'node-select',
+          code: n.code,
+          id: n.id,
+          title: n.title,
+          severity: n.severity,
+          inspect30s: n.inspect30s,
+          estimatedCost: n.estimatedCost
+        },
+        null,
+        2
+      );
+    });
+  </script>
+</body>
+</html>

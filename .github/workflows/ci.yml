@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Build Data, Check Integrity & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rebuild JSON dataset & verify cleanliness
+        run: |
+          npm run build:data
+          git diff --exit-code data/home-xray-lab.json
+
+      - name: Run integrity checks
+        run: npm run check
+
+      - name: Run Node test suite
+        run: npm test
+
+      - name: Dry-run npm package tarball
+        run: npm pack --dry-run

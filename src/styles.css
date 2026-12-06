@@ -1,0 +1,1262 @@
+/* ==========================================================================
+   透壁 (TouBi) · Architectural Studio Vellum & Prussian Blueprint Design System
+   Zero external dependencies · 100dvh studio layout · Responsive <= 900px
+   ========================================================================== */
+
+:root {
+  /* Warm Architectural Vellum & Prussian Blueprint Palette */
+  --vellum-bg: #f5f0e6;
+  --vellum-panel: #fbf8f1;
+  --vellum-elevated: #efe8d8;
+  --vellum-muted: #e5dcc8;
+
+  --ink-prussian: #183153;
+  --ink-secondary: #3b516e;
+  --ink-muted: #667892;
+  --line-blueprint: rgba(24, 49, 83, 0.16);
+  --line-blueprint-strong: rgba(24, 49, 83, 0.34);
+
+  /* Functional Engineering Accents */
+  --stamp-vermilion: #d9480f;
+  --stamp-veto: #b02518;
+  --seal-cyan: #0ca678;
+  --seal-cyan-soft: rgba(12, 166, 120, 0.12);
+  --hazard-violet: #9c36b5;
+  --seepage-blue: #1971c2;
+  --amber-warn: #b36b00;
+
+  /* Typography — Architectural Serif + Clean Technical CJK + CAD Mono */
+  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --header-h: 60px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --shadow-card: 0 2px 8px rgba(24, 49, 83, 0.06);
+}
+
+/* Optional Full-Studio Prussian Blueprint Dark Theme */
+html[data-studio-theme="blueprint"] {
+  --vellum-bg: #0b1624;
+  --vellum-panel: #102033;
+  --vellum-elevated: #162a42;
+  --vellum-muted: #1e3756;
+
+  --ink-prussian: #e7f1fc;
+  --ink-secondary: #a9c4df;
+  --ink-muted: #7293b5;
+  --line-blueprint: rgba(132, 188, 245, 0.18);
+  --line-blueprint-strong: rgba(132, 188, 245, 0.42);
+  --stamp-vermilion: #ff7a45;
+  --stamp-veto: #ff5c5c;
+  --seal-cyan: #20c997;
+  --seal-cyan-soft: rgba(32, 201, 151, 0.16);
+  --hazard-violet: #da77f2;
+  --amber-warn: #fcc419;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--vellum-bg);
+  color: var(--ink-prussian);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Architectural Millimeter Drafting Grid Background */
+body {
+  background-image:
+    linear-gradient(to right, var(--line-blueprint) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-blueprint) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   1. Top Architectural Title-Block Header (60px)
+   ========================================================================== */
+.studio-shell {
+  display: grid;
+  grid-template-rows: var(--header-h) minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.title-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--vellum-panel);
+  border-bottom: 2px solid var(--ink-prussian);
+  box-shadow: 0 1px 0 var(--line-blueprint);
+  z-index: 20;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.architect-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--stamp-vermilion);
+  border-radius: var(--radius-sm);
+  color: var(--stamp-vermilion);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.05;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  background: rgba(217, 72, 15, 0.06);
+  transform: rotate(-2deg);
+}
+
+.brand-titles {
+  min-width: 0;
+}
+
+.brand-titles h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dwg-code {
+  padding: 0 5px;
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: 2px;
+  color: var(--ink-secondary);
+}
+
+/* View Mode Segmented Switch */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mode-segmented {
+  display: inline-flex;
+  background: var(--vellum-elevated);
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.mode-btn:hover {
+  color: var(--ink-prussian);
+  background: rgba(24, 49, 83, 0.06);
+}
+
+.mode-btn.is-active {
+  background: var(--ink-prussian);
+  color: var(--vellum-panel);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.mode-btn[data-view-mode="hazard"].is-active {
+  background: var(--hazard-violet);
+  color: #ffffff;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: var(--radius-md);
+  background: var(--vellum-panel);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-prussian);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.action-btn:hover {
+  background: var(--vellum-elevated);
+  border-color: var(--ink-prussian);
+}
+
+.action-btn.is-active {
+  background: var(--stamp-vermilion);
+  border-color: var(--stamp-vermilion);
+  color: #fff;
+}
+
+.score-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--seal-cyan-soft);
+  color: var(--seal-cyan);
+  font-weight: 700;
+}
+
+.icon-btn {
+  padding: 6px 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   2. Main 3-Column Studio Workspace (Zero Outer Scroll on Desktop)
+   ========================================================================== */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 336px minmax(0, 1fr) 392px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left Directory Pane */
+.directory-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--vellum-panel);
+  border-right: 1px solid var(--line-blueprint-strong);
+  overflow: hidden;
+}
+
+.pane-section-head {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--line-blueprint);
+  background: var(--vellum-elevated);
+  flex-shrink: 0;
+}
+
+.section-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 7px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 7px 30px 7px 10px;
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: var(--radius-sm);
+  background: var(--vellum-panel);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-box input:focus {
+  border-color: var(--ink-prussian);
+  box-shadow: 0 0 0 2px rgba(24, 49, 83, 0.1);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 5px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 15px;
+  padding: 2px 5px;
+  display: none;
+}
+
+.search-clear-btn.is-visible {
+  display: inline-block;
+}
+
+.symptom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.symptom-chip {
+  border: 1px dashed var(--line-blueprint-strong);
+  background: var(--vellum-panel);
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  transition: all 0.14s ease;
+}
+
+.symptom-chip:hover,
+.symptom-chip.is-active {
+  border-style: solid;
+  border-color: var(--stamp-vermilion);
+  color: var(--stamp-vermilion);
+  background: rgba(217, 72, 15, 0.08);
+}
+
+/* Zone & Category Filter Bars */
+.filter-bars {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line-blueprint);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.zone-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.zone-tab {
+  border: 1px solid var(--line-blueprint);
+  background: var(--vellum-bg);
+  padding: 4px 4px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.zone-tab.is-active {
+  background: var(--ink-prussian);
+  border-color: var(--ink-prussian);
+  color: var(--vellum-panel);
+}
+
+.category-select-row {
+  display: flex;
+  gap: 6px;
+}
+
+.category-select-row select {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: var(--radius-sm);
+  background: var(--vellum-panel);
+  font-size: 12px;
+}
+
+/* Scrollable Node Cards List */
+.node-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.node-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px;
+  border: 1px solid var(--line-blueprint);
+  border-left: 3px solid var(--ink-muted);
+  border-radius: var(--radius-sm);
+  background: var(--vellum-bg);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.node-card:hover {
+  background: var(--vellum-elevated);
+  border-color: var(--line-blueprint-strong);
+}
+
+.node-card.is-selected {
+  background: var(--vellum-panel);
+  border-color: var(--ink-prussian);
+  box-shadow: 0 3px 10px rgba(24, 49, 83, 0.12);
+}
+
+.node-card[data-severity="veto"] {
+  border-left-color: var(--stamp-veto);
+}
+.node-card[data-severity="high"] {
+  border-left-color: var(--stamp-vermilion);
+}
+.node-card[data-severity="medium"] {
+  border-left-color: var(--amber-warn);
+}
+.node-card[data-severity="low"] {
+  border-left-color: var(--seal-cyan);
+}
+
+.node-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.node-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.severity-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+}
+
+.severity-badge[data-sev="致命一票否决"] {
+  color: var(--stamp-veto);
+  background: rgba(176, 37, 24, 0.09);
+}
+.severity-badge[data-sev="高危隐患"] {
+  color: var(--stamp-vermilion);
+  background: rgba(217, 72, 15, 0.09);
+}
+.severity-badge[data-sev="中度烦心"] {
+  color: var(--amber-warn);
+  background: rgba(179, 107, 0, 0.09);
+}
+.severity-badge[data-sev="低成本可修"] {
+  color: var(--seal-cyan);
+  background: rgba(12, 166, 120, 0.09);
+}
+
+.node-card-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-prussian);
+  line-height: 1.35;
+}
+
+.node-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.check-mark-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 2px;
+}
+
+.check-mark-pill.is-defect {
+  color: #fff;
+  background: var(--stamp-vermilion);
+}
+
+.check-mark-pill.is-pass {
+  color: #fff;
+  background: var(--seal-cyan);
+}
+
+/* ==========================================================================
+   3. Center 3D Cutaway Stage & Architectural HUD Overlays
+   ========================================================================== */
+.stage-pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #0d1b2a;
+}
+
+.viewport-canvas-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Architectural CAD Crosshairs */
+.cad-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 5;
+  border-color: rgba(148, 210, 255, 0.45);
+  border-style: solid;
+}
+
+.stage-pane[data-stage-mode="surface"] .cad-corner {
+  border-color: rgba(24, 49, 83, 0.35);
+}
+
+.cad-corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.cad-corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.cad-corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+.cad-corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+/* Top-left Camera Quick-Jump HUD */
+.stage-top-hud {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.camera-bar,
+.stage-legend {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border-radius: var(--radius-md);
+  background: rgba(13, 27, 42, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(165, 216, 255, 0.24);
+  color: #e7f5ff;
+}
+
+.stage-pane[data-stage-mode="surface"] .camera-bar,
+.stage-pane[data-stage-mode="surface"] .stage-legend {
+  background: rgba(251, 248, 241, 0.88);
+  border-color: rgba(24, 49, 83, 0.25);
+  color: #183153;
+}
+
+.cam-chip {
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  opacity: 0.85;
+}
+
+.cam-chip:hover,
+.cam-chip.is-active {
+  opacity: 1;
+  background: rgba(59, 201, 219, 0.22);
+  border-color: rgba(59, 201, 219, 0.55);
+}
+
+.stage-pane[data-stage-mode="surface"] .cam-chip:hover,
+.stage-pane[data-stage-mode="surface"] .cam-chip.is-active {
+  background: rgba(24, 49, 83, 0.1);
+  border-color: rgba(24, 49, 83, 0.4);
+}
+
+.stage-legend {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  gap: 10px;
+  padding: 5px 10px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* Bottom Engineering Comparison Dock (Defect vs Standard Qualified!) */
+.stage-bottom-dock {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 9;
+  max-width: calc(100% - 32px);
+}
+
+.compare-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  background: rgba(13, 27, 42, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(165, 216, 255, 0.32);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  gap: 4px;
+}
+
+.compare-opt {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  padding: 6px 13px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.compare-opt[data-compare="defect"].is-active {
+  background: #d9480f;
+  color: #ffffff;
+}
+
+.compare-opt[data-compare="standard"].is-active {
+  background: #0ca678;
+  color: #ffffff;
+}
+
+.stage-scale-caption {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(231, 245, 255, 0.72);
+  background: rgba(13, 27, 42, 0.62);
+  padding: 2px 9px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.stage-pane[data-stage-mode="surface"] .stage-scale-caption {
+  color: #183153;
+  background: rgba(251, 248, 241, 0.82);
+}
+
+/* Hover 3D Pin Floating Tooltip */
+.pin-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 14;
+  transform: translate(-50%, calc(-100% - 14px));
+  background: rgba(13, 27, 42, 0.94);
+  color: #f8f9fa;
+  border: 1px solid rgba(148, 210, 255, 0.45);
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  display: none;
+}
+
+.pin-tooltip.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   4. Detective Blind-Test Quiz Overlay (#quizHudPanel)
+   ========================================================================== */
+.quiz-hud-panel {
+  position: absolute;
+  top: 58px;
+  left: 16px;
+  right: 16px;
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--vellum-panel);
+  color: var(--ink-prussian);
+  border: 2px solid var(--ink-prussian);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  padding: 12px 15px;
+  z-index: 12;
+  display: none;
+}
+
+.quiz-hud-panel.is-open {
+  display: block;
+}
+
+.quiz-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.quiz-case-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--stamp-vermilion);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.quiz-score-stat {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.quiz-title {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.quiz-prompt {
+  margin: 0 0 8px;
+  font-size: 12.8px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.quiz-clues-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.clue-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.clue-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  background: var(--vellum-elevated);
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: 2px;
+}
+
+.quiz-nav-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.quiz-feedback-box {
+  margin-top: 9px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  border-left: 4px solid var(--ink-prussian);
+  background: var(--vellum-elevated);
+}
+
+.quiz-feedback-box.is-correct {
+  border-left-color: var(--seal-cyan);
+  background: var(--seal-cyan-soft);
+}
+
+.quiz-feedback-box.is-wrong {
+  border-left-color: var(--stamp-vermilion);
+  background: rgba(217, 72, 15, 0.1);
+}
+
+/* ==========================================================================
+   5. Right Inspection Dossier & 15-Minute Checklist Drawer (#checklistDrawer)
+   ========================================================================== */
+.dossier-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--vellum-panel);
+  border-left: 1px solid var(--line-blueprint-strong);
+  overflow: hidden;
+}
+
+.dossier-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--ink-prussian);
+  background: var(--vellum-elevated);
+  flex-shrink: 0;
+}
+
+.dossier-tab {
+  border: none;
+  background: transparent;
+  padding: 10px 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  border-right: 1px solid var(--line-blueprint);
+}
+
+.dossier-tab:last-child {
+  border-right: none;
+}
+
+.dossier-tab.is-active {
+  background: var(--vellum-panel);
+  color: var(--ink-prussian);
+  box-shadow: inset 0 -3px 0 var(--stamp-vermilion);
+}
+
+.dossier-body,
+.checklist-drawer {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 24px;
+}
+
+.checklist-drawer[hidden],
+.dossier-body[hidden] {
+  display: none !important;
+}
+
+/* Architectural Dossier Node Card */
+.dossier-header-card {
+  padding: 12px;
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: var(--radius-sm);
+  background: var(--vellum-bg);
+  margin-bottom: 12px;
+}
+
+.dossier-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dossier-code-zone {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.dossier-title {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.dossier-title-en {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.hot-topic-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--stamp-vermilion);
+  background: rgba(217, 72, 15, 0.09);
+  padding: 2px 7px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.quick-mark-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-blueprint-strong);
+}
+
+.mark-btn {
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-blueprint-strong);
+  background: var(--vellum-panel);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.mark-btn.mark-defect.is-active {
+  background: var(--stamp-vermilion);
+  border-color: var(--stamp-vermilion);
+  color: #fff;
+}
+
+.mark-btn.mark-pass.is-active {
+  background: var(--seal-cyan);
+  border-color: var(--seal-cyan);
+  color: #fff;
+}
+
+.dossier-block {
+  margin-bottom: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--line-blueprint);
+  border-radius: var(--radius-sm);
+  background: var(--vellum-panel);
+}
+
+.dossier-block.is-highlight {
+  background: var(--vellum-elevated);
+  border-left: 3px solid var(--ink-prussian);
+}
+
+.dossier-block.is-standard {
+  border-left: 3px solid var(--seal-cyan);
+}
+
+.dossier-block.is-fix {
+  border-left: 3px solid var(--stamp-vermilion);
+}
+
+.block-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dossier-block p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-prussian);
+  line-height: 1.6;
+}
+
+.cost-banner {
+  margin-top: 8px;
+  padding: 6px 9px;
+  background: var(--vellum-bg);
+  border: 1px dashed var(--line-blueprint-strong);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--stamp-vermilion);
+}
+
+.inline-link-btn {
+  border: none;
+  background: var(--seal-cyan-soft);
+  color: var(--seal-cyan);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   6. 15-Minute Viewing Scorecard & Plain-Text Exporter
+   ========================================================================== */
+.scorecard-hero {
+  padding: 12px;
+  border: 2px solid var(--ink-prussian);
+  border-radius: var(--radius-sm);
+  background: var(--vellum-bg);
+  margin-bottom: 12px;
+}
+
+.house-name-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.house-name-row input {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid var(--line-blueprint-strong);
+  border-radius: var(--radius-sm);
+  background: var(--vellum-panel);
+  font-size: 12.5px;
+}
+
+.score-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.score-big-number {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.grade-stamp {
+  padding: 2px 8px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.verdict-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.verdict-copy {
+  font-size: 12.2px;
+  color: var(--ink-secondary);
+  margin: 6px 0;
+}
+
+.negotiation-box {
+  font-size: 12px;
+  padding: 7px 9px;
+  background: var(--vellum-elevated);
+  border-left: 3px solid var(--amber-warn);
+  border-radius: 2px;
+}
+
+.report-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.checklist-group-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  padding: 6px 0 4px;
+  border-bottom: 1px solid var(--line-blueprint);
+  margin-top: 8px;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 4px;
+  border-bottom: 1px dashed var(--line-blueprint);
+}
+
+.checklist-row-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.checklist-row-label:hover {
+  text-decoration: underline;
+}
+
+.checklist-mini-btns {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mini-check-btn {
+  border: 1px solid var(--line-blueprint-strong);
+  background: var(--vellum-panel);
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mini-check-btn.is-defect {
+  background: var(--stamp-vermilion);
+  border-color: var(--stamp-vermilion);
+  color: #fff;
+}
+
+.mini-check-btn.is-pass {
+  background: var(--seal-cyan);
+  border-color: var(--seal-cyan);
+  color: #fff;
+}
+
+.toast-banner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--ink-prussian);
+  color: var(--vellum-panel);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast-banner.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   7. Responsive Layout (<= 900px Mobile & Tablet)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .workspace-grid {
+    grid-template-columns: 288px minmax(0, 1fr) 340px;
+  }
+  .brand-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .studio-shell {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto auto;
+    overflow: visible;
+  }
+
+  .title-block-header {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    height: auto;
+  }
+
+  .header-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .workspace-grid {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .stage-pane {
+    order: 1;
+    height: 54dvh;
+    min-height: 360px;
+  }
+
+  .dossier-pane {
+    order: 2;
+    border-left: none;
+    border-top: 2px solid var(--ink-prussian);
+    max-height: none;
+  }
+
+  .directory-pane {
+    order: 3;
+    border-right: none;
+    border-top: 2px solid var(--ink-prussian);
+    max-height: 520px;
+  }
+}

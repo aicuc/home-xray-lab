@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN" data-studio-theme="vellum">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>透壁 (TouBi) · 3D 房屋隐蔽工程与反味 / 漏水 / 串串房透视排查沙盘</title>
+  <meta
+    name="description"
+    content="TouBi — Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Inspection Lab. 零依赖 3D 厨卫管线存水弯、公共烟道止逆阀、串串房甲醛刺客与15分钟看房排雷沙盘。"
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23183153'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%23f5f0e6' stroke-width='2.5'/%3E%3Cpath d='M18 22h28M32 22v24M20 34h24' stroke='%2320c997' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='22' r='5' fill='%23d9480f'/%3E%3C/svg%3E"
+  />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./src/vendor/three.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- 1. Top Architectural Title-Block Header -->
+    <header class="title-block-header">
+      <div class="brand-cluster">
+        <div class="architect-seal" aria-hidden="true">
+          <span>透壁</span>
+          <span>审图</span>
+        </div>
+        <div class="brand-titles">
+          <h1>透壁 TouBi · 3D 房屋隐蔽工程与「反味 / 漏水 / 串串房」透视沙盘</h1>
+          <div class="brand-subtitle">
+            <span class="dwg-code">DWG NO. TB-38X</span>
+            <span>Interactive 3D Home Plumbing, Odor Backflow &amp; Rental Hazard X-Ray Lab</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="mode-segmented" role="tablist" aria-label="3D 透视视图模式">
+          <button type="button" class="mode-btn" data-view-mode="surface" title="网红奶油原木风表象">
+            精装表象
+          </button>
+          <button type="button" class="mode-btn is-active" data-view-mode="plumbing" title="半透墙体暴露下水存水弯、烟道止逆阀与钢筋">
+            穿墙管线透视
+          </button>
+          <button type="button" class="mode-btn" data-view-mode="hazard" title="高亮密度板甲醛、劣质胶、返潮霉斑与缺地线隐患">
+            串串房隐患热力
+          </button>
+        </div>
+
+        <button type="button" id="checklistHeaderBtn" class="action-btn" title="打开15分钟看房实战打勾清单">
+          <span>📋 看房清单</span>
+          <span id="headerScorePill" class="score-pill">100分 · A</span>
+        </button>
+
+        <button type="button" id="quizToggleBtn" class="action-btn" title="开启实景租房侦探盲测挑战">
+          🕵️ 验房侦探盲测
+        </button>
+
+        <button
+          type="button"
+          id="studioThemeBtn"
+          class="action-btn icon-btn"
+          title="切换硫酸纸手稿 / 普鲁士蓝图暗色台面"
+          aria-label="切换界面主题"
+        >
+          蓝图夜览
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Main 3-Column Studio Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Symptom Reverse Search & Zone/Category Directory -->
+      <aside class="directory-pane" aria-label="症状反查与空间隐患目录">
+        <div class="pane-section-head">
+          <div class="section-kicker">
+            <span>SYMPTOM REVERSE SEARCH · 症状反查</span>
+            <span id="nodeCountLabel">38 / 38 节点</span>
+          </div>
+          <div class="search-box">
+            <input
+              type="search"
+              id="symptomSearchInput"
+              placeholder="搜症状/部位：反味、油烟、甲醛、漏水、马桶、插座…"
+              autocomplete="off"
+            />
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="清空搜索">
+              ×
+            </button>
+          </div>
+          <div class="symptom-chips" id="symptomChips">
+            <button type="button" class="symptom-chip" data-query="反味">反味</button>
+            <button type="button" class="symptom-chip" data-query="阴天">阴天臭味</button>
+            <button type="button" class="symptom-chip" data-query="油烟">油烟串味</button>
+            <button type="button" class="symptom-chip" data-query="甲醛">甲醛头晕</button>
+            <button type="button" class="symptom-chip" data-query="串串房">串串房</button>
+            <button type="button" class="symptom-chip" data-query="漏水">漏水起皮</button>
+            <button type="button" class="symptom-chip" data-query="马桶">马桶</button>
+            <button type="button" class="symptom-chip" data-query="插座">插座触电</button>
+          </div>
+        </div>
+
+        <div class="filter-bars">
+          <div class="zone-tabs" id="zoneTabs" role="tablist" aria-label="空间分区筛选">
+            <button type="button" class="zone-tab is-active" data-zone="all">全部空间</button>
+            <button type="button" class="zone-tab" data-zone="bathroom">卫生间</button>
+            <button type="button" class="zone-tab" data-zone="kitchen">厨房</button>
+            <button type="button" class="zone-tab" data-zone="living_bedroom">客卧阳台</button>
+          </div>
+          <div class="category-select-row">
+            <select id="categorySelect" aria-label="工程隐患大类筛选">
+              <option value="all">全部五大工程类别 (38)</option>
+            </select>
+            <select id="severitySelect" aria-label="严重等级筛选">
+              <option value="all">全部风险等级</option>
+              <option value="致命一票否决">致命一票否决</option>
+              <option value="高危隐患">高危隐患</option>
+              <option value="中度烦心">中度烦心</option>
+              <option value="低成本可修">低成本可修</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="node-list" id="nodeDirectoryList" role="list"></div>
+      </aside>
+
+      <!-- Center Column: 3D Cutaway Apartment & Particle Stage -->
+      <section class="stage-pane" id="stagePane" data-stage-mode="plumbing" aria-label="3D 房屋隐蔽工程剖面沙盘">
+        <div class="cad-corner tl"></div>
+        <div class="cad-corner tr"></div>
+        <div class="cad-corner bl"></div>
+        <div class="cad-corner br"></div>
+
+        <!-- Top Stage Camera & Legend HUD -->
+        <div class="stage-top-hud">
+          <div class="camera-bar" id="cameraQuickBar">
+            <button type="button" class="cam-chip is-active" data-cam-zone="all">全景轴测</button>
+            <button type="button" class="cam-chip" data-cam-zone="bathroom">卫生间沉箱</button>
+            <button type="button" class="cam-chip" data-cam-zone="kitchen">厨房烟道</button>
+            <button type="button" class="cam-chip" data-cam-zone="living_bedroom">串串房客卧</button>
+          </div>
+
+          <div class="stage-legend" aria-label="风险图例">
+            <span><i class="legend-dot" style="background:#e03131"></i>一票否决</span>
+            <span><i class="legend-dot" style="background:#f76707"></i>高危</span>
+            <span><i class="legend-dot" style="background:#f59f00"></i>中度</span>
+            <span><i class="legend-dot" style="background:#12b886"></i>低成本自修</span>
+          </div>
+        </div>
+
+        <!-- Blind-Test Detective Quiz Overlay -->
+        <div class="quiz-hud-panel" id="quizHudPanel" role="region" aria-label="验房侦探盲测面板">
+          <div class="quiz-hud-header">
+            <span class="quiz-case-badge" id="quizCaseBadge">CASE-01 / 08</span>
+            <span class="quiz-score-stat" id="quizScoreStat">得分 0 · 准确率 100%</span>
+            <button type="button" id="quizCloseBtn" class="mini-check-btn">退出盲测 ×</button>
+          </div>
+          <h2 class="quiz-title" id="quizTitle">案件加载中…</h2>
+          <p class="quiz-prompt" id="quizPrompt"></p>
+          <div class="quiz-clues-bar">
+            <div class="clue-tags" id="quizClueTags"></div>
+            <div class="quiz-nav-btns">
+              <button type="button" id="quizHintBtn" class="mini-check-btn">切换推荐透视</button>
+              <button type="button" id="quizPrevBtn" class="mini-check-btn">← 上一案</button>
+              <button type="button" id="quizNextBtn" class="mini-check-btn">下一案 →</button>
+            </div>
+          </div>
+          <div class="quiz-feedback-box" id="quizFeedbackBox" hidden></div>
+        </div>
+
+        <!-- Three.js Canvas Mount -->
+        <div class="viewport-canvas-wrap" id="viewportContainer"></div>
+        <div class="pin-tooltip" id="pinTooltip"></div>
+
+        <!-- Bottom Engineering Defect vs Standard Qualified Comparison Switch -->
+        <div class="stage-bottom-dock">
+          <div class="compare-switch" id="compareSwitch" role="group" aria-label="标准合格构造 vs 偷工减料缺陷对比">
+            <button type="button" class="compare-opt is-active" data-compare="defect">
+              ⚠ 偷工减料缺陷实况（粒子外溢）
+            </button>
+            <button type="button" class="compare-opt" data-compare="standard">
+              ✓ 标准合格构造对照（50mm水封/止逆阻断）
+            </button>
+          </div>
+          <div class="stage-scale-caption" id="stageStatusCaption">
+            SCALE 1:25 · 拖拽旋转 / 滚轮缩放 / 点击圆点透视病灶与流场
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Inspection & DIY Fix Dossier + 15-Minute Viewing Checklist Drawer -->
+      <aside class="dossier-pane" aria-label="节点验房处方与15分钟看房清单">
+        <div class="dossier-tabs" role="tablist">
+          <button
+            type="button"
+            class="dossier-tab is-active"
+            id="tabDossierBtn"
+            data-right-tab="dossier"
+            role="tab"
+            aria-selected="true"
+          >
+            🔍 节点透视卷宗
+          </button>
+          <button
+            type="button"
+            class="dossier-tab"
+            id="tabChecklistBtn"
+            data-right-tab="checklist"
+            role="tab"
+            aria-selected="false"
+          >
+            📋 15分钟看房打勾单
+          </button>
+        </div>
+
+        <!-- Tab 1: Node Inspection & DIY Fix Dossier -->
+        <div class="dossier-body" id="dossierBody"></div>
+
+        <!-- Tab 2: 15-Minute Viewing Checklist Drawer (#checklistDrawer) -->
+        <div class="checklist-drawer" id="checklistDrawer" hidden>
+          <div class="scorecard-hero">
+            <div class="section-kicker">
+              <span>LIVE HEALTH SCORECARD · 房屋健康评估</span>
+              <span id="checkedProgressText">已核验 0 / 38</span>
+            </div>
+            <div class="house-name-row">
+              <input
+                type="text"
+                id="houseNameInput"
+                placeholder="输入看房备注（如：翠湖苑 5栋902 南向一居）"
+              />
+            </div>
+            <div class="score-meter-row">
+              <div class="score-big-number" id="scoreNumberDisplay">100</div>
+              <div class="grade-stamp" id="gradeStampDisplay">GRADE A</div>
+              <div class="verdict-title" id="verdictTitleDisplay">安心优选 · 隐蔽工程健康</div>
+            </div>
+            <p class="verdict-copy" id="verdictAdviceDisplay"></p>
+            <div class="negotiation-box" id="negotiationTipDisplay"></div>
+          </div>
+
+          <div class="report-actions-bar">
+            <button type="button" id="copyReportBtn" class="action-btn">📄 复制纯文本验房报告</button>
+            <button type="button" id="downloadReportBtn" class="action-btn">⬇ 导出 .txt 报告</button>
+            <button type="button" id="resetChecklistBtn" class="action-btn">↺ 清空记录</button>
+          </div>
+
+          <div id="checklistGroupsContainer"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

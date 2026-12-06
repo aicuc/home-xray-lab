@@ -1,0 +1,2617 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "toubi-home-xray-lab",
+  "title": "透壁 (TouBi) · 3D 房屋隐蔽工程与反味/漏水/串串房透视排查数据集",
+  "subtitleEn": "TouBi — Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Dataset",
+  "stats": {
+    "totalNodes": 38,
+    "zones": 3,
+    "categories": 5,
+    "quizzes": 8
+  },
+  "zones": [
+    {
+      "id": "bathroom",
+      "label": "卫生间湿区",
+      "labelEn": "Bathroom & Wet Shaft",
+      "code": "ZONE-A",
+      "bounds": {
+        "xMin": -4.2,
+        "xMax": -1.3,
+        "zMin": -2.8,
+        "zMax": 2.8
+      },
+      "camera": {
+        "position": [
+          -6.2,
+          4.5,
+          4.4
+        ],
+        "target": [
+          -2.7,
+          0.9,
+          -0.4
+        ]
+      },
+      "summary": "涵盖台盆下水、淋浴地漏、马桶法兰圈、沉箱二次排水、DN110排污主立管及电热水器等电位系统。"
+    },
+    {
+      "id": "kitchen",
+      "label": "厨房烟气区",
+      "labelEn": "Kitchen, Flue & Gas",
+      "code": "ZONE-B",
+      "bounds": {
+        "xMin": -1.3,
+        "xMax": 1.5,
+        "zMin": -2.8,
+        "zMax": 0.4
+      },
+      "camera": {
+        "position": [
+          0.4,
+          4.4,
+          3.8
+        ],
+        "target": [
+          0.1,
+          1.3,
+          -2.1
+        ]
+      },
+      "summary": "涵盖公共烟道竖井、吊顶止逆阀、水槽溢水与洗碗机三通、厨下净水角阀及燃气表柜通风管路。"
+    },
+    {
+      "id": "living_bedroom",
+      "label": "客卧起居与阳台",
+      "labelEn": "Living, Bedroom & Balcony",
+      "code": "ZONE-C",
+      "bounds": {
+        "xMin": -1.3,
+        "xMax": 4.2,
+        "zMin": -2.8,
+        "zMax": 2.8
+      },
+      "camera": {
+        "position": [
+          6.5,
+          4.8,
+          5.8
+        ],
+        "target": [
+          1.8,
+          1,
+          0.2
+        ]
+      },
+      "summary": "涵盖网红“串串房”密度板衣柜、硬棕床垫、踢脚线玻璃胶、承重剪力墙钢筋、阳台配重墙及全屋强电回路。"
+    }
+  ],
+  "categories": [
+    {
+      "id": "drainage_odor",
+      "code": "CAT-01",
+      "label": "下水反臭重灾区",
+      "labelEn": "Drainage & Sewer Odor Backflow",
+      "accent": "#0ca678",
+      "defectAccent": "#5c940d",
+      "icon": "≈",
+      "description": "存水弯缺失、水封干涸、法兰偏心与楼上改管负压抽吸引发的厨卫下水道恶臭与蛾蚋滋生。"
+    },
+    {
+      "id": "kitchen_flue_gas",
+      "code": "CAT-02",
+      "label": "厨房烟道与燃气",
+      "labelEn": "Public Flue & Gas Safety",
+      "accent": "#e67700",
+      "defectAccent": "#d9480f",
+      "icon": "♨",
+      "description": "公共烟道止逆阀失效串油烟、燃气密闭柜爆燃隐患与厨下慢渗泡柜。"
+    },
+    {
+      "id": "chuanchuan_formaldehyde",
+      "code": "CAT-03",
+      "label": "串串房与甲醛刺客",
+      "labelEn": "Flip-Rental Formaldehyde & VOCs",
+      "accent": "#9c36b5",
+      "defectAccent": "#9c36b5",
+      "icon": "☣",
+      "description": "低价收购老破小极速翻新的“奶油风”障眼法：裸露密度板、脲醛胶棕垫、酸性玻璃胶与工业香薰掩味。"
+    },
+    {
+      "id": "seepage_structure",
+      "code": "CAT-04",
+      "label": "渗漏与建筑结构",
+      "labelEn": "Water Seepage & Structural Safety",
+      "accent": "#1971c2",
+      "defectAccent": "#1864ab",
+      "icon": "⛆",
+      "description": "背水面墙皮脱落、门槛石无止水墩、外窗倒灌以及私拆承重剪力墙/阳台配重墙的结构红线。"
+    },
+    {
+      "id": "electrical_acoustic",
+      "code": "CAT-05",
+      "label": "电路安全与隔音",
+      "labelEn": "Electrical Grounding & Acoustics",
+      "accent": "#c92a2a",
+      "defectAccent": "#c92a2a",
+      "icon": "⚡",
+      "description": "假地线、漏保失效、热水器等电位悬空、细线混接大功率回路与排污立管半夜瀑布噪音。"
+    }
+  ],
+  "severityLevels": {
+    "致命一票否决": {
+      "id": "veto",
+      "label": "致命一票否决",
+      "labelEn": "Walk-Away Veto",
+      "penalty": 35,
+      "color": "#b02518",
+      "bg": "rgba(176, 37, 24, 0.12)",
+      "advice": "涉及生命安全、结构违法或长周期重度甲醛污染，强烈建议直接放弃签约。"
+    },
+    "高危隐患": {
+      "id": "high",
+      "label": "高危隐患",
+      "labelEn": "High Hazard",
+      "penalty": 18,
+      "color": "#d9480f",
+      "bg": "rgba(217, 72, 15, 0.12)",
+      "advice": "维修需动硬装或协调物业/楼上邻居，签约前必须写入合同由房东限期整改。"
+    },
+    "中度烦心": {
+      "id": "medium",
+      "label": "中度烦心",
+      "labelEn": "Moderate Nuisance",
+      "penalty": 9,
+      "color": "#b36b00",
+      "bg": "rgba(179, 107, 0, 0.12)",
+      "advice": "影响居住舒适度但可请师傅局部修复，适合作为看房压价谈判筹码（¥100–300/月）。"
+    },
+    "低成本可修": {
+      "id": "low",
+      "label": "低成本可修",
+      "labelEn": "Low-Cost DIY Fix",
+      "penalty": 4,
+      "color": "#0ca678",
+      "bg": "rgba(12, 166, 120, 0.12)",
+      "advice": "租客可网购配件 10–20 分钟无损自修，退租还可带走或留用，无需因小失大错失好房。"
+    }
+  },
+  "viewModes": [
+    {
+      "id": "surface",
+      "label": "精装表象",
+      "labelEn": "Cream Surface",
+      "shortDesc": "模拟中介带看时的“网红奶油原木风”精装表象，管线与基材隐患均被柜体和墙漆遮蔽。"
+    },
+    {
+      "id": "plumbing",
+      "label": "穿墙管线透视",
+      "labelEn": "Plumbing & Rebar X-Ray",
+      "shortDesc": "墙体与楼板化为建筑半透蓝图玻璃，直观暴露排污立管、存水弯、止逆阀、沉箱与承重钢筋网。"
+    },
+    {
+      "id": "hazard",
+      "label": "串串房隐患热力",
+      "labelEn": "Formaldehyde & Seepage Thermal",
+      "shortDesc": "热力高亮密度板甲醛释放源、酸性玻璃胶、背水面潮霉晕圈与无地线高危插座。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "basin-straight-pipe",
+      "code": "D-01",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "洗手盆波纹管直插无存水弯",
+      "titleEn": "Vanity Straight Accordion Pipe Without U-Trap",
+      "severity": "低成本可修",
+      "hotTopic": "#卫生间一到阴天就反臭#",
+      "symptoms": [
+        "反味",
+        "阴天臭味",
+        "洗手盆反臭",
+        "下水道味",
+        "小飞虫",
+        "蛾蚋",
+        "卫生间异味"
+      ],
+      "particleType": "odor",
+      "recommendedView": "plumbing",
+      "mechanism": "阴雨天室外大气压降低，排污主立管内的硫化氢、氨气与甲烷正压上涌；直插式塑料波纹管内部没有 ≥50mm 水柱形成液态气封，且波纹褶皱极易挂满毛发皂垢发馊，臭气与蛾蚋幼虫直接顺管口涌入洗漱区。",
+      "standardSpec": "国标《建筑给水排水设计标准》GB 50015 规定卫生器具排水管必须设 ≥50mm 水封高度的 P弯/U型存水弯（或内置硅胶单向阀复合水封下水器）。",
+      "inspect30s": "蹲下拉开洗手盆底柜门，手机手电筒照向排水管：若是一根直来直去的白色螺纹软管且无U型弯折或透明水封仓，即为典型直排漏臭构造。",
+      "fixGuide": "无需找房东扯皮，网购一套“潜艇/九牧通用防臭翻板+50mm可视化U型水封下水管”（带溢水口配件），徒手拧下旧螺母10分钟即可无损替换。",
+      "estimatedCost": "¥28–58（租客10分钟无损自换）",
+      "hotspot": {
+        "x": -3.55,
+        "y": 0.46,
+        "z": -0.25
+      },
+      "flowOrigin": {
+        "x": -3.55,
+        "y": 0.24,
+        "z": -0.25
+      },
+      "flowDirection": {
+        "x": 0.22,
+        "y": 0.92,
+        "z": 0.15
+      },
+      "barrierPoint": {
+        "x": -3.55,
+        "y": 0.36,
+        "z": -0.25
+      },
+      "camera": {
+        "position": [
+          -1.85,
+          1.15,
+          0.95
+        ],
+        "target": [
+          -3.55,
+          0.42,
+          -0.25
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 4,
+      "severityId": "low"
+    },
+    {
+      "id": "basin-floor-gap",
+      "code": "D-02",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "台盆地排PVC立管口裸露未塞密封圈",
+      "titleEn": "Unsealed Gap Around Floor Drain Riser Pipe",
+      "severity": "低成本可修",
+      "hotTopic": "#卫生间一到阴天就反臭#",
+      "symptoms": [
+        "反味",
+        "柜内酸臭",
+        "洗手台柜发霉",
+        "蟑螂美洲大蠊",
+        "小飞虫"
+      ],
+      "particleType": "odor",
+      "recommendedView": "plumbing",
+      "mechanism": "很多装修工把 DN32 细排水软管随手插进地面 DN50 粗 PVC 立管就算完工，软管外壁与硬管内壁之间留有 8–15mm 环形月牙缝隙——即便换了存水弯，臭气和美洲大蠊仍从地面管口环缝源源不断钻进浴室柜！",
+      "standardSpec": "排水软管插入地面 DN50/DN40 立管处，必须嵌套高弹性多层变径硅胶防臭密封塞（或中性防霉玻璃胶严密收口），实现零环缝气密连接。",
+      "inspect30s": "打开浴室柜看地面那根白色粗PVC管口：用手指轻轻晃动插进去的排水软管，如果软管周围空荡荡能直接看到黑洞洞的管壁，100%漏臭进虫。",
+      "fixGuide": "量一下地面PVC管内径（通常为40mm或50mm），网购“变径硅胶防臭密封塞”套在软管末端用力塞紧地面管口即可彻底断绝环缝反味。",
+      "estimatedCost": "¥9.9–22（即插即封）",
+      "hotspot": {
+        "x": -3.55,
+        "y": 0.09,
+        "z": -0.25
+      },
+      "flowOrigin": {
+        "x": -3.55,
+        "y": 0.05,
+        "z": -0.25
+      },
+      "flowDirection": {
+        "x": 0.35,
+        "y": 0.85,
+        "z": 0.2
+      },
+      "barrierPoint": {
+        "x": -3.55,
+        "y": 0.09,
+        "z": -0.25
+      },
+      "camera": {
+        "position": [
+          -2.05,
+          0.78,
+          0.85
+        ],
+        "target": [
+          -3.55,
+          0.14,
+          -0.25
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 4,
+      "severityId": "low"
+    },
+    {
+      "id": "shower-drain-dry",
+      "code": "D-03",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "淋浴/干区地漏水封干涸与假防臭扣碗",
+      "titleEn": "Shallow Bell Floor Drain & Dried Water Seal",
+      "severity": "低成本可修",
+      "hotTopic": "#卫生间地漏反臭怎么根治#",
+      "symptoms": [
+        "地漏反味",
+        "淋浴间臭味",
+        "干区反臭",
+        "下水道臭气",
+        "阴天臭味"
+      ],
+      "particleType": "odor",
+      "recommendedView": "plumbing",
+      "mechanism": "老式浅扣碗地漏水封深度不足 10–15mm（远低于国标 50mm），不仅极易被管道气流吹穿，干区地漏两三天不进水就会完全蒸发干涸，沦为排污管直通室内的排气孔。",
+      "standardSpec": "湿区优先采用 ≥50mm 深水封地漏芯，干区或浅管位采用硅胶鸭嘴/磁吸重力 T 型自动闭合防臭内芯（无水状态亦能紧密闭气）。",
+      "inspect30s": "用钥匙或指甲挑起地漏金属盖板往里照：若只有一个浅浅塑料小帽（扣碗式）或管底干涸直接看到水泥豁口，说明毫无防臭能力。",
+      "fixGuide": "不要砸地砖！直接卡尺或硬币对比地漏孔径（常见40/50mm）与管深，网购即插式“T型磁吸硅胶防臭地漏芯”塞入原有地漏底座即可。",
+      "estimatedCost": "¥19–45（免砸砖即插内芯）",
+      "hotspot": {
+        "x": -2.05,
+        "y": 0.06,
+        "z": -2.15
+      },
+      "flowOrigin": {
+        "x": -2.05,
+        "y": -0.06,
+        "z": -2.15
+      },
+      "flowDirection": {
+        "x": 0.05,
+        "y": 0.96,
+        "z": 0.18
+      },
+      "barrierPoint": {
+        "x": -2.05,
+        "y": 0.02,
+        "z": -2.15
+      },
+      "camera": {
+        "position": [
+          -1.45,
+          1.25,
+          -0.65
+        ],
+        "target": [
+          -2.05,
+          0.08,
+          -2.15
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 4,
+      "severityId": "low"
+    },
+    {
+      "id": "toilet-flange-leak",
+      "code": "D-04",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "马桶法兰圈偏心老化与底座未封防霉胶",
+      "titleEn": "Off-Center Toilet Wax Flange & Unsealed Base Gap",
+      "severity": "中度烦心",
+      "hotTopic": "#卫生间总有股尿骚下水味#",
+      "symptoms": [
+        "马桶反味",
+        "尿骚味",
+        "马桶底座渗黄水",
+        "冲水溢水",
+        "卫生间恶臭"
+      ],
+      "particleType": "odor",
+      "recommendedView": "plumbing",
+      "mechanism": "马桶本身自带 S 型存水弯不会从水封反臭；真正的马桶臭源 90% 出在底部隐蔽的油泥法兰圈安装偏心、干裂错位，且马桶背部靠墙死角未打满防霉玻璃胶（或胶条发黑脱胶），冲水瞬间粪水气溶胶与沼气直接从底座缝隙喷出。",
+      "standardSpec": "马桶排污口与地面 DN110 排污管须使用加厚高分子硅胶+油泥复合法兰圈同心压实，底座四周（仅留极小泄水观察点或满打）须用 0 级防霉中性硅酮胶严密收边。",
+      "inspect30s": "手机开闪光灯伸到马桶后方靠墙底座缝隙拍照，再按冲水键观察：若底座胶圈发黑翘起、后背根本没打胶，或冲水时底座边缘有微弱潮气/气味涌出即中招。",
+      "fixGuide": "联系房东或请专业水电师傅拆抬马桶，铲除旧胶，更换高弹性硅胶大喇叭口法兰圈重新对孔压实，并用醇型0级防霉玻璃胶封死底座。",
+      "estimatedCost": "¥120–260（含师傅上门拆装与新法兰圈）",
+      "hotspot": {
+        "x": -3.45,
+        "y": 0.08,
+        "z": -1.45
+      },
+      "flowOrigin": {
+        "x": -3.45,
+        "y": 0.02,
+        "z": -1.45
+      },
+      "flowDirection": {
+        "x": 0.42,
+        "y": 0.82,
+        "z": 0.28
+      },
+      "barrierPoint": {
+        "x": -3.45,
+        "y": 0.03,
+        "z": -1.45
+      },
+      "camera": {
+        "position": [
+          -1.85,
+          0.95,
+          -0.45
+        ],
+        "target": [
+          -3.45,
+          0.18,
+          -1.45
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    },
+    {
+      "id": "toilet-shifter-clog",
+      "code": "D-05",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "马桶长距离扁管移位器积污反味易堵",
+      "titleEn": "Long Flat Toilet Offset Shifter Pipe Clogging",
+      "severity": "高危隐患",
+      "hotTopic": "#马桶移位三天两头堵#",
+      "symptoms": [
+        "马桶冲水慢",
+        "频繁堵塞",
+        "马桶咕噜冒泡",
+        "排污不畅",
+        "反味"
+      ],
+      "particleType": "odor",
+      "recommendedView": "plumbing",
+      "mechanism": "二房东为了在狭小卫生间硬塞干湿分离，常在地砖下暗埋超过 30–80cm 的扁平椭圆移位管且坡度不足 2%；扁管过水断面狭窄、弯头阻力极大，纸巾粪便长期挂壁发酵并引发排空负压反臭。",
+      "standardSpec": "地排马桶尽量原坑位直排；确需移位超过 15cm 时，应采用墙排吉博力水箱抬高坡度或在沉箱内用 DN110 圆管保持 ≥2.5% 顺水坡度。",
+      "inspect30s": "看房必做“两张抽纸冲水测试”：在马桶丢入两张普通卫生纸按下大冲水键，若水位高高涨起旋转缓慢、甚至快漫出边缘才勉强咽下去，底部大概率暗藏长距离移位扁管！",
+      "fixGuide": "因移位管深埋地砖水泥层下，无法低成本根治；租房遇到冲水极慢的移位马桶建议劝退或要求房东换超强虹吸/直冲大管径马桶。",
+      "estimatedCost": "¥1500–4000+（需砸砖改管，租房建议避坑）",
+      "hotspot": {
+        "x": -3.52,
+        "y": -0.14,
+        "z": -1.78
+      },
+      "flowOrigin": {
+        "x": -3.52,
+        "y": -0.14,
+        "z": -1.78
+      },
+      "flowDirection": {
+        "x": 0.25,
+        "y": 0.88,
+        "z": 0.22
+      },
+      "barrierPoint": {
+        "x": -3.52,
+        "y": -0.05,
+        "z": -1.6
+      },
+      "camera": {
+        "position": [
+          -1.95,
+          0.85,
+          -0.65
+        ],
+        "target": [
+          -3.52,
+          -0.06,
+          -1.72
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "washer-drain-overflow",
+      "code": "D-06",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "洗衣机排水管直插普通地漏溢水反臭",
+      "titleEn": "Washer Hose Shoved Into Open Floor Grate",
+      "severity": "低成本可修",
+      "hotTopic": "#一洗衣服满地泡沫臭水#",
+      "symptoms": [
+        "洗衣机溢水",
+        "地面冒泡沫",
+        "阳台卫生间反味",
+        "洗衣机地漏臭"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "滚筒洗衣机排水泵瞬时流量极大，若直接将软管怼进带水封芯的普通地漏，水流撞击挡板来不及排走便漫得满地脏泡沫；若拔掉地漏芯裸插，不洗衣服时排污管臭气又顺大敞口直灌室内。",
+      "standardSpec": "洗衣机位必须配备专用单向导流防溢水密封弯头（连接硅胶单向快排地漏芯），实现大排量泵压顺排与停机零缝隙密封。",
+      "inspect30s": "查看洗衣机旁地面排水口：若排水管只是松垮插在一个开了圆孔的金属算子里，周围毫无硅胶锁紧套，洗衣服必返泡沫且日常必反味。",
+      "fixGuide": "网购“洗衣机地漏专用防臭防溢水密封三通/弯头”（支持单管或与洗手盆双管共接），卡入地漏口旋紧锁母即可。",
+      "estimatedCost": "¥29–65（免工具卡扣快装）",
+      "hotspot": {
+        "x": -3.35,
+        "y": 0.12,
+        "z": 2.25
+      },
+      "flowOrigin": {
+        "x": -3.35,
+        "y": 0.05,
+        "z": 2.25
+      },
+      "flowDirection": {
+        "x": 0.3,
+        "y": 0.85,
+        "z": -0.25
+      },
+      "barrierPoint": {
+        "x": -3.35,
+        "y": 0.12,
+        "z": 2.25
+      },
+      "camera": {
+        "position": [
+          -1.75,
+          1.15,
+          3.15
+        ],
+        "target": [
+          -3.35,
+          0.22,
+          2.15
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 4,
+      "severityId": "low"
+    },
+    {
+      "id": "upstairs-pipe-siphon",
+      "code": "D-07",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "楼上私改排污管引发立管负压虹吸破封",
+      "titleEn": "Upstairs Illegal Pipe Remodel Causing Siphon Seal Loss",
+      "severity": "高危隐患",
+      "hotTopic": "#楼上私改管道导致家里恶臭#",
+      "symptoms": [
+        "冲水咕噜响",
+        "地漏水封被抽干",
+        "楼上冲水我家臭",
+        "反味",
+        "管道异响"
+      ],
+      "particleType": "odor",
+      "recommendedView": "plumbing",
+      "mechanism": "当楼上住户违规将阳台改厨卫、乱接三通或封死屋顶伸顶通气管时，楼上大水量冲厕下落如同活塞在 DN110 立管内制造剧烈负压，瞬间将你家存水弯里的 50mm 水柱吸干（伴随“咕噜咕噜”吞咽声），水封一旦归零，整栋楼粪管废气长驱直入！",
+      "standardSpec": "住宅排水立管严禁擅自拆改通气立管或违规增设大流量无通气横支管；高层住宅应设专用通气立管或吸气阀（AAV）平衡气压。",
+      "inspect30s": "安静听 5 分钟或请同行人在水盆猛放一盆水：若听到地漏/台盆传出沉闷“咕咚、咕噜”吸气声且水面剧烈上下晃动，说明立管气压失衡存在负压抽吸。",
+      "fixGuide": "租客自救可将地漏和台盆全部换装“磁吸/硅胶机械闭合防臭芯”（即便水被抽干，物理阀门依然紧闭防臭），并在台盆三通处加装微型单向吸气阀；买房则须联合产生物业核查楼上违建改管。",
+      "estimatedCost": "¥80–200（全套机械防抽吸芯自救）/ 物业维权整改",
+      "hotspot": {
+        "x": -3.55,
+        "y": 2.72,
+        "z": -2.2
+      },
+      "flowOrigin": {
+        "x": -3.72,
+        "y": 2.65,
+        "z": -2.28
+      },
+      "flowDirection": {
+        "x": 0.38,
+        "y": -0.78,
+        "z": 0.35
+      },
+      "barrierPoint": {
+        "x": -3.65,
+        "y": 2.7,
+        "z": -2.24
+      },
+      "camera": {
+        "position": [
+          -1.55,
+          2.95,
+          0.15
+        ],
+        "target": [
+          -3.65,
+          2.55,
+          -2.25
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "sunken-slab-stagnant",
+      "code": "D-08",
+      "zone": "bathroom",
+      "category": "drainage_odor",
+      "title": "卫生间下沉式沉箱积水腐败与二次排水缺失",
+      "titleEn": "Sunken Slab Stagnant Sewage & Missing Secondary Drain",
+      "severity": "高危隐患",
+      "hotTopic": "#卫生间瓷砖缝常年冒酸臭水#",
+      "symptoms": [
+        "砖缝冒水",
+        "酸腐霉臭",
+        "卫生间常年潮湿",
+        "换遍地漏还臭",
+        "沉箱积水"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "同层排水卫生间地砖下方是深约 35–40cm 的钢筋混凝土“沉箱”。若装修时未做底部找坡与“二次排水暗口”（或被建筑垃圾回填堵死），从瓷砖美缝渗下的洗澡水便在沉箱陶粒层长年死水发酵，臭气顺墙角与美缝裂隙全天候渗出！",
+      "standardSpec": "沉箱底板必须向立管方向做 ≥2% 找坡刷满柔性防水，并在最低点接入立管设置带细滤网的“二次排水暗地漏”，用轻质陶粒或架空模块回填。",
+      "inspect30s": "观察卫生间地面瓷砖缝（尤其距离淋浴区较远的干区墙角）：若连续晴天未用水，砖缝依然颜色深暗湿润、凑近有酸腐馊水味，说明地砖下沉箱已满水成“暗臭水池”。",
+      "fixGuide": "换地漏对此完全无效！轻度可做环氧彩砂密封瓷砖缝并在沉箱立管低位钻孔引流；重度需砸砖重做二次排水，租房看房发现砖缝返潮酸臭建议直接换房。",
+      "estimatedCost": "¥3000–8000（硬装大修项，看房见此直接劝退）",
+      "hotspot": {
+        "x": -2.65,
+        "y": -0.24,
+        "z": -1.35
+      },
+      "flowOrigin": {
+        "x": -2.65,
+        "y": -0.32,
+        "z": -1.35
+      },
+      "flowDirection": {
+        "x": 0.15,
+        "y": 0.94,
+        "z": 0.12
+      },
+      "barrierPoint": {
+        "x": -3.65,
+        "y": -0.3,
+        "z": -2.15
+      },
+      "camera": {
+        "position": [
+          -1.15,
+          0.72,
+          0.55
+        ],
+        "target": [
+          -2.75,
+          -0.2,
+          -1.45
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "balcony-rain-sewage-mix",
+      "code": "D-09",
+      "zone": "living_bedroom",
+      "category": "drainage_odor",
+      "title": "阳台雨污立管混接导致洗涤泡沫与臭气倒灌",
+      "titleEn": "Balcony Rainwater-Sewage Cross-Connection Backflow",
+      "severity": "高危隐患",
+      "hotTopic": "#阳台被楼上洗衣水淹了#",
+      "symptoms": [
+        "阳台冒泡",
+        "暴雨倒灌",
+        "阳台反臭",
+        "洗衣粉味",
+        "阳台积水"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "老小区或公寓楼上住户把阳台爆改成厨房或洗衣房，直接接入原本直排小区地面雨水井的“雨水立管”；低楼层阳台地漏一遇楼上排水或暴雨顶托，便狂冒油污泡沫且反出腐臭味。",
+      "standardSpec": "阳台洗衣废水必须接入专用废水立管（纳管进市政污水厂），严禁雨污混接；低楼层阳台地漏应加装防倒灌单向止回阀芯。",
+      "inspect30s": "走到阳台角落观察白色PVC立管与地漏周边：若有干涸的白色洗衣粉水垢圈、油腻痕迹，或阳台被上一任租客用水泥封死了地漏（往往是因为曾倒灌过！），务必高度警惕。",
+      "fixGuide": "2–3层低楼层租房优先询问物业是否做过雨污分流；若只需防臭防小股反水，可加装硅胶大排量单向防倒灌地漏芯。",
+      "estimatedCost": "¥45–120（防倒灌芯）/ 低楼层严重混接建议避坑",
+      "hotspot": {
+        "x": 3.88,
+        "y": 0.68,
+        "z": 2.55
+      },
+      "flowOrigin": {
+        "x": 3.88,
+        "y": 0.25,
+        "z": 2.55
+      },
+      "flowDirection": {
+        "x": -0.35,
+        "y": 0.82,
+        "z": -0.3
+      },
+      "barrierPoint": {
+        "x": 3.88,
+        "y": 0.35,
+        "z": 2.55
+      },
+      "camera": {
+        "position": [
+          2.15,
+          1.55,
+          4.35
+        ],
+        "target": [
+          3.82,
+          0.55,
+          2.5
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "下水反臭重灾区",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "flue-valve-missing",
+      "code": "K-01",
+      "zone": "kitchen",
+      "category": "kitchen_flue_gas",
+      "title": "公共烟道止逆阀缺失 / 塑料叶片油垢卡死装反",
+      "titleEn": "Missing or Jammed Public Flue Check Valve",
+      "severity": "中度烦心",
+      "hotTopic": "#不做饭家里却全是油烟味#",
+      "symptoms": [
+        "油烟味",
+        "别人家炒菜味",
+        "辣椒味",
+        "厨房反味",
+        "不开火有油烟"
+      ],
+      "particleType": "smoke",
+      "recommendedView": "plumbing",
+      "mechanism": "整栋楼 20–30 户共用一根垂直排烟竖井，晚间做饭高峰烟道内油烟压力剧增；虽然油烟机出风口自带简易挡片，但挡片极易被陈年油垢粘死半开，若墙体烟道口未加装高品质金属密封止逆阀（甚至装修工把止逆阀方向装反），浓烈油烟便顺铝箔烟管倒灌进厨房！",
+      "standardSpec": "厨房铝扣板吊顶内的公共烟道开口处，必须安装带硅胶密封圈与重力/弹簧自动复位的全金属防火烟道止逆阀，并与烟管用锡箔胶带缠紧锁死。",
+      "inspect30s": "站在小凳上轻轻向上推开油烟机正上方的一块方形铝扣板（免工具可推开！），手电筒一照：若铝箔波纹管直接插进水泥洞，或用的是几块钱发黄滴油的薄塑料止逆阀，做饭点必串烟！",
+      "fixGuide": "网购“潜水艇/郁金香全金属双硅胶密封防火止逆阀”（约¥69–119），请师傅或自己拆下铝扣板用免钉胶+螺丝固定底座，彻底根治邻里油烟倒灌。",
+      "estimatedCost": "¥75–180（含金属防火止逆阀配件）",
+      "hotspot": {
+        "x": -0.74,
+        "y": 2.42,
+        "z": -2.4
+      },
+      "flowOrigin": {
+        "x": -0.88,
+        "y": 2.42,
+        "z": -2.42
+      },
+      "flowDirection": {
+        "x": 0.72,
+        "y": -0.35,
+        "z": 0.58
+      },
+      "barrierPoint": {
+        "x": -0.76,
+        "y": 2.42,
+        "z": -2.4
+      },
+      "camera": {
+        "position": [
+          0.65,
+          2.55,
+          -0.55
+        ],
+        "target": [
+          -0.74,
+          2.38,
+          -2.38
+        ]
+      },
+      "zoneLabel": "厨房烟气区",
+      "categoryLabel": "厨房烟道与燃气",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    },
+    {
+      "id": "flue-ceiling-gap",
+      "code": "K-02",
+      "zone": "kitchen",
+      "category": "kitchen_flue_gas",
+      "title": "吊顶内烟道瓷砖开孔未打胶发泡密封漏烟",
+      "titleEn": "Unsealed Gap Around Flue Wall Collar Above Ceiling",
+      "severity": "中度烦心",
+      "hotTopic": "#换了油烟机还是满屋油烟味#",
+      "symptoms": [
+        "吊顶漏油烟",
+        "厨房顶灯发黄油腻",
+        "油烟味",
+        "换止逆阀还串味"
+      ],
+      "particleType": "smoke",
+      "recommendedView": "plumbing",
+      "mechanism": "最隐蔽的装修改造盲区：厨房贴瓷砖通常只贴到铝扣板吊顶下方，吊顶上方的烟道水泥墙面粗糙不平且开孔偏大，止逆阀底座与粗糙红砖之间留有指头粗的缝隙——油烟根本不走烟管，直接从底座外圈涌满整个吊顶夹层，再顺筒灯和扣板缝飘满全屋！",
+      "standardSpec": "吊顶上方烟道口须先用水泥砂浆抹平或贴一圈“烟道伴侣瓷砖贴片”，再用阻燃聚氨酯发泡胶填实墙洞缝隙，外圈满打耐高温结构胶固定止逆阀底座。",
+      "inspect30s": "推开厨房铝扣板闻一下吊顶夹层空气，并摸一下扣板背面：若扣板背面有一层黏糊糊黄褐色油膜，说明烟道墙洞外圈严重漏烟！",
+      "fixGuide": "购买“不锈钢烟道口贴片伴侣 + 耐高温锡箔胶带 + 密封玻璃胶”，先把粗糙墙洞找平贴紧，再装回金属止逆阀即可100%封死夹层漏烟。",
+      "estimatedCost": "¥45–120（烟道贴片+锡箔胶密封改造）",
+      "hotspot": {
+        "x": -0.86,
+        "y": 2.56,
+        "z": -2.28
+      },
+      "flowOrigin": {
+        "x": -0.9,
+        "y": 2.56,
+        "z": -2.38
+      },
+      "flowDirection": {
+        "x": 0.45,
+        "y": -0.25,
+        "z": 0.85
+      },
+      "barrierPoint": {
+        "x": -0.86,
+        "y": 2.56,
+        "z": -2.32
+      },
+      "camera": {
+        "position": [
+          0.5,
+          2.75,
+          -0.6
+        ],
+        "target": [
+          -0.86,
+          2.5,
+          -2.32
+        ]
+      },
+      "zoneLabel": "厨房烟气区",
+      "categoryLabel": "厨房烟道与燃气",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    },
+    {
+      "id": "upstairs-flue-remodel",
+      "code": "K-03",
+      "zone": "kitchen",
+      "category": "kitchen_flue_gas",
+      "title": "楼上私拆公共烟道副烟道引发全楼高压倒灌",
+      "titleEn": "Upstairs Illegal Sub-Flue Demolition Causing Backpressure",
+      "severity": "高危隐患",
+      "hotTopic": "#楼上砸烟道害苦整栋楼#",
+      "symptoms": [
+        "油烟机排不出去",
+        "开烟机震动轰鸣",
+        "全天浓重油烟",
+        "烟管鼓胀"
+      ],
+      "particleType": "smoke",
+      "recommendedView": "plumbing",
+      "mechanism": "现代住宅多采用“主副双腔烟道”利用射流文丘里效应拔风；若楼上住户为多腾出 15cm 橱柜空间私自砸毁副烟道隔板，热烟气上升通道截断形成涡流高压堵点，导致楼下住户连开大吸力油烟机都顶不进去、烟管被吹得鼓胀倒灌！",
+      "standardSpec": "严禁任何住户拆改、缩径或打穿公共排烟竖井主副隔板（属房屋共用设施破坏违法行为）。",
+      "inspect30s": "打开油烟机开到最大爆炒档，拿一张单层餐巾纸贴在滤油网吸风口，同时听烟管声音：若纸巾吸不住掉落、烟管剧烈嗡嗡喘振憋气，极可能是烟道堵塞或楼上违拆烟道！",
+      "fixGuide": "单靠普通止逆阀难以对抗高压憋气，需更换高风压（≥900–1100Pa静压）变频巡航油烟机并向物业/城管举报核查楼上烟道恢复。",
+      "estimatedCost": "物业责令楼上恢复 / 换高静压烟机 ¥1800+",
+      "hotspot": {
+        "x": -0.92,
+        "y": 2.92,
+        "z": -2.42
+      },
+      "flowOrigin": {
+        "x": -0.92,
+        "y": 2.92,
+        "z": -2.42
+      },
+      "flowDirection": {
+        "x": 0.3,
+        "y": -0.85,
+        "z": 0.35
+      },
+      "barrierPoint": {
+        "x": -0.92,
+        "y": 2.78,
+        "z": -2.42
+      },
+      "camera": {
+        "position": [
+          0.65,
+          3.15,
+          -0.35
+        ],
+        "target": [
+          -0.9,
+          2.8,
+          -2.4
+        ]
+      },
+      "zoneLabel": "厨房烟气区",
+      "categoryLabel": "厨房烟道与燃气",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "gas-cabinet-unvented",
+      "code": "K-04",
+      "zone": "kitchen",
+      "category": "kitchen_flue_gas",
+      "title": "燃气表与阀门私封密闭橱柜无百叶通风孔",
+      "titleEn": "Gas Meter Sealed Inside Unventilated Cabinet",
+      "severity": "高危隐患",
+      "hotTopic": "#燃气安检不合格被停气#",
+      "symptoms": [
+        "燃气味",
+        "橱柜闷味",
+        "燃气无法开通",
+        "安全隐患",
+        "无通风百叶"
+      ],
+      "particleType": "smoke",
+      "recommendedView": "plumbing",
+      "mechanism": "天然气活接丝口若有极其微量的慢性渗漏，在开放空间可迅速消散；一旦二房东为了美观用整块无孔密度板柜门将燃气表严密封死，柜内甲烷浓度极易达到 5%–15% 爆炸极限，开关厨房电器微弱电火花即可引发爆燃！",
+      "standardSpec": "国标《城镇燃气技术规范》GB 50494 强制规定：装有燃气表具和阀门的橱柜门必须设置有效通风面积充足的上下对流百叶窗或透气网孔，严禁同柜放置插座电源。",
+      "inspect30s": "打开厨房燃气表所在底柜：第一看柜门有没有透气百叶孔，第二看同一格柜子里面有没有违规接洗碗机/小厨宝插线板（气电同柜大忌）！",
+      "fixGuide": "签约前要求房东在燃气柜门开孔加装铝合金透气网片（成本仅¥20），并将同柜插座移出隔离，预约燃气公司免费上门用激光检漏仪复检。",
+      "estimatedCost": "¥20–80（柜门开孔装铝合金透气百叶）",
+      "hotspot": {
+        "x": 1.2,
+        "y": 0.48,
+        "z": -2.05
+      },
+      "flowOrigin": {
+        "x": 1.2,
+        "y": 0.45,
+        "z": -2.22
+      },
+      "flowDirection": {
+        "x": -0.15,
+        "y": 0.45,
+        "z": 0.88
+      },
+      "barrierPoint": {
+        "x": 1.2,
+        "y": 0.48,
+        "z": -1.98
+      },
+      "camera": {
+        "position": [
+          0.35,
+          1.25,
+          -0.55
+        ],
+        "target": [
+          1.18,
+          0.5,
+          -2.15
+        ]
+      },
+      "zoneLabel": "厨房烟气区",
+      "categoryLabel": "厨房烟道与燃气",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "gas-hose-expired",
+      "code": "K-05",
+      "zone": "kitchen",
+      "category": "kitchen_flue_gas",
+      "title": "燃气老旧橡胶软管龟裂超期 / 违规穿墙无套管",
+      "titleEn": "Expired Cracked Rubber Gas Hose Passing Through Partition",
+      "severity": "致命一票否决",
+      "hotTopic": "#老旧燃气软管鼠咬漏气#",
+      "symptoms": [
+        "臭鸡蛋燃气味",
+        "黄黑胶管发硬",
+        "灶具无熄火保护",
+        "燃气漏气"
+      ],
+      "particleType": "smoke",
+      "recommendedView": "plumbing",
+      "mechanism": "老式 PVC/橡胶燃气软管寿命仅 18 个月，沾染厨房油污后迅速硬化开裂，且极易被蟑螂老鼠啃咬穿孔；若软管直接穿过橱柜隔板或墙体暗埋，一旦断裂漏气难以察觉，属头号居家安全红线！",
+      "standardSpec": "现行国家规范强制要求家用燃气具连接采用耐鼠咬、耐高温、寿命达 8–10 年的“金属包覆不锈钢波纹软管”配自闭阀，且灶具须带热电偶熄火保护针。",
+      "inspect30s": "弯腰看燃气灶正下方连接管，再看炉头：1）若是发黏发硬的普通黑/黄色胶皮管；2）炉头只有一根白色点火针、缺少第二根黄铜色感温熄火保护针——当场拒签或要求未入住前换新！",
+      "fixGuide": "直接拨打当地燃气集团官方热线（通常政府有免费或几十元惠民换管补贴），更换认证不锈钢波纹管 + 管道燃气自闭阀，切勿自行购买杂牌接头！",
+      "estimatedCost": "¥0–150（预约官方燃气公司更换波纹管+自闭阀）",
+      "hotspot": {
+        "x": 1.05,
+        "y": 0.72,
+        "z": -2.35
+      },
+      "flowOrigin": {
+        "x": 1.05,
+        "y": 0.72,
+        "z": -2.35
+      },
+      "flowDirection": {
+        "x": -0.35,
+        "y": 0.75,
+        "z": 0.55
+      },
+      "barrierPoint": {
+        "x": 1.15,
+        "y": 0.72,
+        "z": -2.35
+      },
+      "camera": {
+        "position": [
+          0.15,
+          1.35,
+          -0.85
+        ],
+        "target": [
+          1.05,
+          0.72,
+          -2.35
+        ]
+      },
+      "zoneLabel": "厨房烟气区",
+      "categoryLabel": "厨房烟道与燃气",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "kitchen-sink-overflow",
+      "code": "K-06",
+      "zone": "kitchen",
+      "category": "kitchen_flue_gas",
+      "title": "厨房水槽溢水口黑霉腐臭与洗碗机三通反味",
+      "titleEn": "Kitchen Sink Overflow Mold & Dishwasher Branch Backflow",
+      "severity": "低成本可修",
+      "hotTopic": "#厨房水槽洗碗总有一股泔水馊味#",
+      "symptoms": [
+        "水槽馊味",
+        "洗菜闻到臭味",
+        "厨房下水反味",
+        "溢水孔发黑"
+      ],
+      "particleType": "odor",
+      "recommendedView": "plumbing",
+      "mechanism": "厨房水槽侧上方的方形“溢水孔”背后连着一根细透明波纹管，洗碗油汤飞溅进去长年不见光，管壁结满厚厚黑色油脂生物膜腐败发臭；此外若溢水支管或洗碗机排水三通接在存水弯“下方”（靠市政管一侧），下水道废气便直接从溢水孔吹向洗菜人面部！",
+      "standardSpec": "溢水软管与洗碗机/净水器浓水支管必须接入 U 型水封存水弯的“上游（靠水槽侧）”或自带单向止逆硅胶阀，定期灌注过碳酸钠清洁溢水通道。",
+      "inspect30s": "低头凑近厨房水槽侧面那个长方形溢水小孔闻一下，再开厨下柜门看那根细软管：若软管内壁乌黑发绿，或接口位于存水弯水封后端，臭源立判！",
+      "fixGuide": "用尖嘴瓶将 60℃ 温水化开的“过碳酸钠（爆炸盐）+ 管道疏通啫喱”灌入溢水孔冲刷黑垢；若三通位置接错，网购一套“防反味厨房集成下水管总成”重接。",
+      "estimatedCost": "¥15–59（清洁除霉或更换防臭集成下水套管）",
+      "hotspot": {
+        "x": 0.58,
+        "y": 0.58,
+        "z": -2.22
+      },
+      "flowOrigin": {
+        "x": 0.58,
+        "y": 0.42,
+        "z": -2.22
+      },
+      "flowDirection": {
+        "x": 0.1,
+        "y": 0.9,
+        "z": 0.4
+      },
+      "barrierPoint": {
+        "x": 0.58,
+        "y": 0.48,
+        "z": -2.22
+      },
+      "camera": {
+        "position": [
+          -0.25,
+          1.25,
+          -0.75
+        ],
+        "target": [
+          0.58,
+          0.52,
+          -2.25
+        ]
+      },
+      "zoneLabel": "厨房烟气区",
+      "categoryLabel": "厨房烟道与燃气",
+      "severityPenalty": 4,
+      "severityId": "low"
+    },
+    {
+      "id": "under-sink-valve-seep",
+      "code": "K-07",
+      "zone": "kitchen",
+      "category": "kitchen_flue_gas",
+      "title": "厨下锌合金劣质角阀锈断渗水与净水滤瓶暗裂",
+      "titleEn": "Corroded Zinc-Alloy Angle Valve & Filter Housing Micro-Leak",
+      "severity": "中度烦心",
+      "hotTopic": "#角阀断在墙里水漫金山赔楼下三万#",
+      "symptoms": [
+        "橱柜底板发霉泡胀",
+        "角阀绿锈水珠",
+        "厨下潮湿漏水",
+        "水压小"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "串串房与老房常使用 5 块钱一个的镀铬“锌合金渣渣角阀”，受自来水余氯腐蚀两年后根部脆化如饼干，轻微触碰甚至半夜水锤冲击即齐根断在墙内内丝弯头里，高压自来水喷涌几小时就能泡毁全屋地板并渗穿楼下客厅吊顶！",
+      "standardSpec": "全屋冷热水角阀须采用国标 H59 加厚精铜或 304 不锈钢球阀芯角阀，厨下透明前置净水瓶须避光防冻并检查 O 型橡胶圈无渗滴。",
+      "inspect30s": "打开水槽底柜，拿一张干燥餐巾纸依次擦拭墙面冷热两个角阀根部与编织软管螺母：若纸巾瞬间变湿，或看到角阀根部结满白绿色碱性盐霜锈瘤，千万别用力拧，立即报修！",
+      "fixGuide": "入住前拍照留证，要求房东提前更换掉锈蚀锌合金角阀（关闭水表总阀操作，若已锈脆需备好“断丝取出器”），避免居住期间爆管背锅赔偿。",
+      "estimatedCost": "¥60–180（更换一对精铜加厚角阀+304波纹管）",
+      "hotspot": {
+        "x": 0.42,
+        "y": 0.34,
+        "z": -2.38
+      },
+      "flowOrigin": {
+        "x": 0.42,
+        "y": 0.34,
+        "z": -2.38
+      },
+      "flowDirection": {
+        "x": -0.2,
+        "y": -0.82,
+        "z": 0.45
+      },
+      "barrierPoint": {
+        "x": 0.42,
+        "y": 0.34,
+        "z": -2.38
+      },
+      "camera": {
+        "position": [
+          -0.35,
+          0.95,
+          -0.95
+        ],
+        "target": [
+          0.42,
+          0.36,
+          -2.35
+        ]
+      },
+      "zoneLabel": "厨房烟气区",
+      "categoryLabel": "厨房烟道与燃气",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    },
+    {
+      "id": "wardrobe-raw-mdf",
+      "code": "F-01",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "网红通顶贴皮裸露密度板衣柜（头号甲醛刺客）",
+      "titleEn": "Unsealed Raw MDF / Particleboard Flip-Rental Wardrobe",
+      "severity": "致命一票否决",
+      "hotTopic": "#租到串串房全身过敏#",
+      "symptoms": [
+        "甲醛",
+        "头晕嗓子疼",
+        "眼睛刺痛流泪",
+        "全身起红疹荨麻疹",
+        "衣柜刺鼻味",
+        "串串房"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "炒房客/二房东批量采购最廉价的“工程级密度板/再生刨花板”制作极简奶油风通顶大衣柜，板材使用大量高游离甲醛的“脲醛树脂胶”压制，且背板、层板打孔处与抽屉底板完全不封边——室内温度一超 23℃（夏季或开暖气），脲醛胶持续水解释放高浓度甲醛长达 3–15 年！",
+      "standardSpec": "居住空间定制柜体须采用国标 GB/T 39600 ENF 级（≤0.025mg/m³）或 E0 级无醛MDI胶多层实木/欧松板，且六面激光或PUR严密封边（含排孔塞与背板槽）。",
+      "inspect30s": "看房必查三处死角：1）打开衣柜门把头探进去深吸一口气，若辣眼睛或呛嗓子立退；2）看金属铰链杯孔、层板托小圆孔或拉出抽屉翻看底板背面——若露出棕黄色像压缩纸壳粉末一样的粗糙裸露板芯，100%劣质密度板！",
+      "fixGuide": "通风、绿植、活性炭对数平米裸露密度板的持续释放几乎杯水车薪！看房发现此类全新刺鼻大衣柜务必“致命一票否决”，切勿拿白血病与免疫系统冒险！",
+      "estimatedCost": "切勿签约 · 直接走人（专业除醛亦难根治胶源）",
+      "hotspot": {
+        "x": 3.55,
+        "y": 1.45,
+        "z": -1.55
+      },
+      "flowOrigin": {
+        "x": 3.65,
+        "y": 1.45,
+        "z": -1.55
+      },
+      "flowDirection": {
+        "x": -0.88,
+        "y": 0.15,
+        "z": 0.35
+      },
+      "barrierPoint": {
+        "x": 3.62,
+        "y": 1.45,
+        "z": -1.55
+      },
+      "camera": {
+        "position": [
+          1.35,
+          1.85,
+          0.35
+        ],
+        "target": [
+          3.55,
+          1.4,
+          -1.55
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "baseboard-acid-glue",
+      "code": "F-02",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "踢脚线与柜边满打厚重劣质酸性玻璃胶",
+      "titleEn": "Thick Cheap Acidic Silicone Sealant Along Baseboards",
+      "severity": "高危隐患",
+      "hotTopic": "#怎么一眼识别夺命串串房#",
+      "symptoms": [
+        "酸臭刺鼻",
+        "甲醛",
+        "TVOC超标",
+        "头晕恶心",
+        "胶条发黄开裂",
+        "串串房"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "串串房施工队为了 7 天极速交房不做墙面找平，墙脚与PVC踢脚线、衣柜与歪斜墙面之间留有 1–2cm 大豁口，直接用几块钱一管、掺有大量白油溶剂与苯系物的劣质酸性玻璃胶厚厚糊满全屋，散发强烈醋酸与芳香烃毒气！",
+      "standardSpec": "室内收口应先做墙面石膏找平实现极窄缝隙，收边胶须选用有法国 A+ 或国标绿色十环认证的醇型中性环保美容收边胶。",
+      "inspect30s": "低头看全屋踢脚线上沿、窗台边和衣柜靠墙立边：若胶条涂得像“毛毛虫”一样宽厚粗糙、指甲一按发软黏手或刚入住几周就泛黄刺鼻，典型极速翻新串串房铁证！",
+      "fixGuide": "未签约尽量避开全屋新打劣质胶房源；若已入住，可用美工刀彻底铲除全屋劣质旧胶条通风散味后，自购瓦克/道康宁醇型无味环保胶重打。",
+      "estimatedCost": "¥150–400（全屋铲除劣质胶重打环保醇型胶）",
+      "hotspot": {
+        "x": 3.92,
+        "y": 0.12,
+        "z": -0.35
+      },
+      "flowOrigin": {
+        "x": 3.98,
+        "y": 0.1,
+        "z": -0.35
+      },
+      "flowDirection": {
+        "x": -0.75,
+        "y": 0.62,
+        "z": 0.12
+      },
+      "barrierPoint": {
+        "x": 3.95,
+        "y": 0.1,
+        "z": -0.35
+      },
+      "camera": {
+        "position": [
+          2.15,
+          0.85,
+          0.65
+        ],
+        "target": [
+          3.92,
+          0.15,
+          -0.35
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "fresh-paint-mold-cover",
+      "code": "F-03",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "刚刷劣质工程乳胶漆强行遮盖墙体黑曲霉斑",
+      "titleEn": "Cheap Engineering Latex Paint Masking Active Black Mold",
+      "severity": "致命一票否决",
+      "hotTopic": "#搬进新租的房咳了一个月发现墙皮下全是黑霉#",
+      "symptoms": [
+        "反复咳嗽哮喘",
+        "霉味混油漆味",
+        "墙皮鼓包",
+        "鼻炎发作",
+        "串串房"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "背靠卫生间或北向外墙的老破小原本大面积渗水长满致病“黑曲霉（Aspergillus niger）”，不良二房东不修防水、不铲除霉变腻子层，直接滚刷一层十几块钱一桶的高VOC工程漆盖住——漆膜下潮湿霉菌疯狂繁殖，霉菌毒素孢子与漆面VOC双重攻击肺部与鼻黏膜！",
+      "standardSpec": "霉变墙体必须先根治水源，彻底铲除发霉腻子至红砖/砂浆层，涂刷防霉杀菌底漆、批刮耐水腻子并涂刷低VOC净味内墙漆。",
+      "inspect30s": "手机手电筒紧贴墙面打出“平行侧射光”扫视卧室靠卫隔墙与窗下墙角：若漆面洁白但侧光下满是麻点、水波纹、软鼓包，且墙脚踢脚线背后隐约透出灰黑色斑点，必定是“带霉强刷”！",
+      "fixGuide": "黑曲霉孢子可诱发过敏性支气管肺曲霉病且无法靠擦表面解决，看房识破后务必一票否决拒租！",
+      "estimatedCost": "切勿签约 · 直接走人（霉菌+VOC双重健康风险）",
+      "hotspot": {
+        "x": -1.2,
+        "y": 0.72,
+        "z": -0.95
+      },
+      "flowOrigin": {
+        "x": -1.24,
+        "y": 0.72,
+        "z": -0.95
+      },
+      "flowDirection": {
+        "x": 0.88,
+        "y": 0.35,
+        "z": 0.25
+      },
+      "barrierPoint": {
+        "x": -1.26,
+        "y": 0.72,
+        "z": -0.95
+      },
+      "camera": {
+        "position": [
+          0.45,
+          1.35,
+          0.25
+        ],
+        "target": [
+          -1.22,
+          0.75,
+          -0.95
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "aroma-camouflage",
+      "code": "F-04",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "桌面工业无火香薰/浓香空气清新剂嗅觉障眼法",
+      "titleEn": "Heavy Industrial Reed Diffuser Masking Toxic Odors",
+      "severity": "高危隐患",
+      "hotTopic": "#看房闻到浓香薰快跑#",
+      "symptoms": [
+        "浓烈香精味",
+        "白桃栀子花劣质香",
+        "看房十分钟头晕",
+        "掩盖异味",
+        "串串房"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "看房实战第一黄金铁律：凡是空置待租房里特意摆着全新插满藤条的廉价无火香薰、厕所点着浓香固体清香剂，95% 是为了利用高浓度人工合成香精使租客在进门前 3 分钟内产生“嗅觉疲劳钝化”，从而掩盖刚翻新的刺鼻胶水味或顽固下水道恶臭！",
+      "standardSpec": "健康合规待租房应保持自然通风无异味；规范看房流程应在关闭门窗密闭 12 小时后进入实测空气质量（GB/T 18883 甲醛 ≤0.08mg/m³）。",
+      "inspect30s": "一进门闻到甜腻香薰味，立即把香薰瓶拿到门外走廊，关上窗户只开衣柜和厨卫柜门闷 10 分钟再进去闻；或者提出“今晚关窗密闭一夜，明早我带甲醛检测盒复看”，心虚的串串房中介当场就会找借口推脱！",
+      "fixGuide": "切勿当天冲动交定金！网购 20 元酚试剂分光比色甲醛自测盒（认准CMA原理试剂盒而非几块钱不准的电子小表），密闭12小时实测不超标再签约。",
+      "estimatedCost": "¥15–35（酚试剂甲醛检测盒密闭复测防坑）",
+      "hotspot": {
+        "x": 1.85,
+        "y": 0.62,
+        "z": -0.15
+      },
+      "flowOrigin": {
+        "x": 1.85,
+        "y": 0.62,
+        "z": -0.15
+      },
+      "flowDirection": {
+        "x": 0.15,
+        "y": 0.92,
+        "z": 0.25
+      },
+      "barrierPoint": {
+        "x": 1.85,
+        "y": 0.58,
+        "z": -0.15
+      },
+      "camera": {
+        "position": [
+          0.45,
+          1.45,
+          1.35
+        ],
+        "target": [
+          1.85,
+          0.58,
+          -0.15
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "coir-mattress-glue",
+      "code": "F-05",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "廉价塑封硬棕床垫（高浓度脲醛胶水粘结层）",
+      "titleEn": "Cheap Urea-Formaldehyde Glued Coconut Coir Mattress",
+      "severity": "致命一票否决",
+      "hotTopic": "#床垫甲醛超标十倍没撕膜也没用#",
+      "symptoms": [
+        "睡觉鼻塞喉咙痛",
+        "起床头昏脑涨",
+        "皮肤瘙痒",
+        "床垫酸刺味",
+        "甲醛"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "二房东最爱配 200 元一张的全新“椰棕硬床垫”（甚至连塑料薄膜都没撕让你误以为全新干净）：实则塑料膜根本挡不住小分子甲醛穿透，内部是用大量劣质脲醛胶水把碎椰棕甚至玉米秸秆粘硬的“毒胶饼”，人每晚贴着它呼吸 8 小时，危害甚至超过远处的柜子！",
+      "standardSpec": "合格棕垫须采用高温热压无胶 3E 椰梦维或天然黄麻（执行 GB/T 26706 标准），内芯洁白有弹性、凑近只有淡淡植物纤维味无酸刺感。",
+      "inspect30s": "掀起租房床单看床垫侧边：1）若有拉链，务必拉开 5cm 看里面的棕丝——如果棕丝呈深褐硬块、手指一抠掉透明胶渣且刺鼻，立即排雷！2）连拉链都缝死不敢让人看内芯的超薄硬垫，直接要求房东拉走！",
+      "fixGuide": "若房子其他硬装是老房没问题、唯独房东刚配了一张廉价新床垫，要求房东搬走该床垫，自己网购有质检报告的独立袋装弹簧垫或纯棉褥子即可完美避险！",
+      "estimatedCost": "要求房东搬走毒床垫 / 自购合规床垫 ¥500–900",
+      "hotspot": {
+        "x": 2.85,
+        "y": 0.48,
+        "z": 0.65
+      },
+      "flowOrigin": {
+        "x": 2.85,
+        "y": 0.48,
+        "z": 0.65
+      },
+      "flowDirection": {
+        "x": -0.15,
+        "y": 0.95,
+        "z": -0.1
+      },
+      "barrierPoint": {
+        "x": 2.85,
+        "y": 0.42,
+        "z": 0.65
+      },
+      "camera": {
+        "position": [
+          1.15,
+          1.55,
+          2.25
+        ],
+        "target": [
+          2.85,
+          0.45,
+          0.65
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "spc-floor-over-damp",
+      "code": "F-06",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "老地面不找平直接快铺劣质复合地板/胶水地板革",
+      "titleEn": "Cheap Laminate / Glued Vinyl Laid Over Uneven Damp Subfloor",
+      "severity": "高危隐患",
+      "hotTopic": "#串串房地板踩一脚冒一阵白灰#",
+      "symptoms": [
+        "踩地板冒灰",
+        "地面软塌异响",
+        "木地板接缝发黑",
+        "土腥味",
+        "甲醛"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "老房原本地砖碎裂潮湿，串串房为了省找平费，直接在脏旧地面刷一层刺鼻黄胶贴 PVC 地板革，或铺最薄的高醛工程强化复合地板——人走在上面像踩跷跷板一样“噗噗”往外喷水泥粉尘与甲醛气体，底部潮气焖在夹层长满霉菌！",
+      "standardSpec": "木地板铺装前基层水泥地面平整度误差须 ≤3mm/2m 并完全干燥，铺设防潮PE膜+环保静音垫，板材达 ENF/E0 级锁扣拼接无需胶水。",
+      "inspect30s": "穿着鞋在卧室门框过渡压条、床尾和窗边重重踩踏走两圈：若感觉脚下明显上下塌陷超过 5mm、接缝处“噗”地冒出白灰，或掀开角落压条看到发黑粘胶，立即识破快装翻新套路！",
+      "fixGuide": "全屋重铺地板无法租后小修，看房遇到踩踏冒灰的快装胶水地板革/劣质工程复合板建议直接放弃。",
+      "estimatedCost": "硬装基层缺陷 · 建议看房直接筛除",
+      "hotspot": {
+        "x": 1.95,
+        "y": 0.05,
+        "z": 1.45
+      },
+      "flowOrigin": {
+        "x": 1.95,
+        "y": 0.02,
+        "z": 1.45
+      },
+      "flowDirection": {
+        "x": 0.1,
+        "y": 0.96,
+        "z": -0.12
+      },
+      "barrierPoint": {
+        "x": 1.95,
+        "y": 0.04,
+        "z": 1.45
+      },
+      "camera": {
+        "position": [
+          0.45,
+          1.15,
+          2.85
+        ],
+        "target": [
+          1.95,
+          0.08,
+          1.45
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "blackout-curtain-coating",
+      "code": "F-07",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "未水洗银胶涂层遮光窗帘暴晒挥发异味",
+      "titleEn": "Unwashed Silver-Coated Blackout Curtain Emitting VOCs in Sun",
+      "severity": "低成本可修",
+      "hotTopic": "#太阳一晒卧室窗帘臭得头疼#",
+      "symptoms": [
+        "晒太阳一股鱼腥酸臭",
+        "窗帘刺鼻",
+        "午睡头晕",
+        "织物甲醛"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "出租房标配的几十元全遮光窗帘背面常涂有一层廉价发泡“银胶/白胶”防晒涂层，且出厂后直接挂上从未水洗；一旦南向/西晒阳光直射，窗帘表面升温至 50℃+，涂层交联剂裂解散发出浓烈的鱼腥胺味与游离甲醛！",
+      "standardSpec": "卧室窗帘应优选物理黑丝梭织遮光布（符合 GB 18401 B类直接接触皮肤纺织品标准，无化学胶涂层），新窗帘挂装前充分水洗去除浮色与浆料。",
+      "inspect30s": "走到窗边翻看窗帘背面：若是亮闪闪硬邦邦的银色塑料涂层或发黏白胶，凑近闻有股酸鱼腥味，夏天暴晒必成毒气布！",
+      "fixGuide": "非常容易自救！如果只是普通混纺布，拆下加食盐泡洗两遍（因为甲醛极易溶于水）；若是劣质银胶涂层洗了会掉渣，花 ¥80 网购一副物理黑丝遮光帘换上，退租再把房东旧窗帘挂回去即可。",
+      "estimatedCost": "¥0 水洗除醛 / ¥79–139 自换物理黑丝遮光帘",
+      "hotspot": {
+        "x": 3.96,
+        "y": 1.82,
+        "z": 1.35
+      },
+      "flowOrigin": {
+        "x": 4.02,
+        "y": 1.82,
+        "z": 1.35
+      },
+      "flowDirection": {
+        "x": -0.85,
+        "y": -0.15,
+        "z": -0.25
+      },
+      "barrierPoint": {
+        "x": 3.98,
+        "y": 1.82,
+        "z": 1.35
+      },
+      "camera": {
+        "position": [
+          2.15,
+          1.95,
+          2.55
+        ],
+        "target": [
+          3.96,
+          1.75,
+          1.35
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 4,
+      "severityId": "low"
+    },
+    {
+      "id": "wallpaper-starch-fake",
+      "code": "F-08",
+      "zone": "living_bedroom",
+      "category": "chuanchuan_formaldehyde",
+      "title": "整屋廉价PVC工程墙纸与劣质胶水闷湿长霉",
+      "titleEn": "Full-Room Cheap PVC Wallpaper Trapping Mold & Glue VOCs",
+      "severity": "高危隐患",
+      "hotTopic": "#撕开出租房精美墙纸当场吐了#",
+      "symptoms": [
+        "墙纸翘边黑点",
+        "闷臭塑料味",
+        "墙面发软出水",
+        "过敏性鼻炎",
+        "串串房"
+      ],
+      "particleType": "formaldehyde",
+      "recommendedView": "hazard",
+      "mechanism": "老房子墙面开裂渗水懒得铲墙刮腻子，二房东最爱花几百块贴满整屋“网红亚麻纹PVC塑料壁纸”——不透气的PVC膜把墙体潮气死死闷在里面，加上劣质工业化学浆糊作为霉菌培养基，半年后壁纸背面整片连成黑绿色菌毯！",
+      "standardSpec": "老房翻新优先采用透气性好的环保乳胶漆；确需贴壁布须确保墙体含水率 <8%，并使用可食用级改性植物淀粉糯米胶。",
+      "inspect30s": "重点寻找插座面板四周、空调管穿墙洞下方或墙角踢脚线交界处的墙纸接缝：用指甲轻轻揭起一毫米翘边往里瞄，若看到灰黑色霉斑或闻到酸腐塑料味，切勿承租！",
+      "fixGuide": "整屋发霉PVC墙纸撕除后必须重做全屋墙面基层，租客无法自行低成本处理，看房遇到新贴满屋廉价塑料壁纸的老破小务必打十二分精神排查！",
+      "estimatedCost": "全屋铲除刷漆 ¥3000+ · 租房见此直接避坑",
+      "hotspot": {
+        "x": 2.95,
+        "y": 1.62,
+        "z": -2.68
+      },
+      "flowOrigin": {
+        "x": 2.95,
+        "y": 1.62,
+        "z": -2.72
+      },
+      "flowDirection": {
+        "x": -0.1,
+        "y": -0.15,
+        "z": 0.95
+      },
+      "barrierPoint": {
+        "x": 2.95,
+        "y": 1.62,
+        "z": -2.68
+      },
+      "camera": {
+        "position": [
+          2.45,
+          1.85,
+          -0.65
+        ],
+        "target": [
+          2.95,
+          1.6,
+          -2.68
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "串串房与甲醛刺客",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "bath-waterproof-low",
+      "code": "S-01",
+      "zone": "bathroom",
+      "category": "seepage_structure",
+      "title": "淋浴墙防水未刷满1.8m致隔壁卧室背水面脱落",
+      "titleEn": "Shower Wall Waterproofing Below 1.8m Causing Bedroom Dampness",
+      "severity": "高危隐患",
+      "hotTopic": "#卧室衣柜背板全烂了原来是卫生间漏水#",
+      "symptoms": [
+        "墙根起皮",
+        "墙面掉白粉碱花",
+        "隔壁衣柜发霉",
+        "漏水",
+        "背水面返潮"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "偷工减料装修队只在卫生间地面往上刷 30cm 防水涂料；每天花洒热水喷淋在 1.0–1.8m 高度的瓷砖缝隙后，水汽通过多孔轻质砖毛细管横向穿透整堵隔墙，把紧贴这堵墙的卧室墙裙泡得起泡长白毛（泛碱），连靠墙衣柜里的冬衣全部发霉报废！",
+      "standardSpec": "国标《住宅室内防水工程技术规范》JGJ 298 规定：卫生间淋浴区墙面防水层高度不得低于 1.8m（轻质隔墙及靠卧室衣柜墙面建议满刷至顶 2.4m），闭水试验 ≥48 小时。",
+      "inspect30s": "看完卫生间花洒位置后，立刻走到这堵墙背面的卧室/走廊对应位置：摸一摸距地 0.1–1.2m 的墙皮是否冰凉潮软、有无起皮粉化，若有靠墙衣柜务必打开柜门摸一下衣柜背板是否潮湿变形！",
+      "fixGuide": "在背水面刷防水是无效的（水压会把防水膜顶破）！必须在卫生间迎水面铲砖重刷1.8m防水或做免砸砖渗透结晶高压注胶阻水；看房发现严重泛碱掉皮需房东先修好再签。",
+      "estimatedCost": "¥600–3500（免砸砖砖缝渗透防水或局部重贴砖）",
+      "hotspot": {
+        "x": -1.34,
+        "y": 1.15,
+        "z": -1.85
+      },
+      "flowOrigin": {
+        "x": -1.36,
+        "y": 1.15,
+        "z": -1.85
+      },
+      "flowDirection": {
+        "x": 0.92,
+        "y": -0.25,
+        "z": 0.15
+      },
+      "barrierPoint": {
+        "x": -1.38,
+        "y": 1.15,
+        "z": -1.85
+      },
+      "camera": {
+        "position": [
+          0.35,
+          1.65,
+          -0.45
+        ],
+        "target": [
+          -1.32,
+          1.1,
+          -1.8
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "window-sill-backflow",
+      "code": "S-02",
+      "zone": "living_bedroom",
+      "category": "seepage_structure",
+      "title": "外窗框外高内低无滴水线 / 排水孔堵塞雨水倒灌",
+      "titleEn": "Window Sill Reverse Slope & Clogged Weep Holes Rain Backflow",
+      "severity": "中度烦心",
+      "hotTopic": "#一场台风暴雨卧室飘窗变鱼塘#",
+      "symptoms": [
+        "窗台漏水",
+        "飘窗墙角发黄发霉",
+        "下雨进水",
+        "窗框胶条开裂"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "老旧铝合金/断桥铝窗外侧轨道下方的长条形“排水孔”被泥沙柳絮堵死，且外窗台水泥抹灰做成“外高内低”反坡、外墙上沿缺鹰嘴滴水线——一下大雨，轨道积水漫过内挡板加上结构胶老化开裂，雨水顺窗台内壁淌湿床头与木地板！",
+      "standardSpec": "外窗台必须保持 ≥5%“内高外低”顺水坡度，窗框底部外侧排水孔畅通并配防风帽，窗框外口满打耐候硅酮结构密封胶。",
+      "inspect30s": "推开窗户往外轨道槽倒半杯矿泉水测试：看水能不能在 5 秒内欢快地从外侧排水小孔流到窗外？再看室内窗台左右两个下阴角是否有黄褐色地图状水渍圈！",
+      "fixGuide": "排水孔堵塞可用回形针/细铁丝配合注射器冲通；若是窗框外侧耐候胶老化渗水，要求房东请高空防水师傅在窗外补打一圈耐候密封胶即可解决。",
+      "estimatedCost": "¥0 自通排水孔 / ¥200–450 窗外重打耐候结构胶",
+      "hotspot": {
+        "x": 4.1,
+        "y": 0.92,
+        "z": 0.85
+      },
+      "flowOrigin": {
+        "x": 4.18,
+        "y": 0.95,
+        "z": 0.85
+      },
+      "flowDirection": {
+        "x": -0.88,
+        "y": -0.38,
+        "z": 0.1
+      },
+      "barrierPoint": {
+        "x": 4.15,
+        "y": 0.94,
+        "z": 0.85
+      },
+      "camera": {
+        "position": [
+          2.25,
+          1.55,
+          1.85
+        ],
+        "target": [
+          4.08,
+          0.95,
+          0.85
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    },
+    {
+      "id": "exterior-wall-crack",
+      "code": "S-03",
+      "zone": "living_bedroom",
+      "category": "seepage_structure",
+      "title": "顶楼/山墙外立面结构裂缝慢性渗水与水渍环",
+      "titleEn": "Top-Floor / Exterior Gable Wall Structural Crack Seepage",
+      "severity": "高危隐患",
+      "hotTopic": "#千万别随便租老小区不带阁楼的顶楼#",
+      "symptoms": [
+        "天花板黄水渍",
+        "外墙内侧长毛",
+        "阴雨天滴水",
+        "冬冷夏热漏雨"
+      ],
+      "particleType": "water",
+      "recommendedView": "hazard",
+      "mechanism": "顶楼屋面SBS沥青防水卷材经暴晒冻融 5–8 年后开裂，或建筑西晒山墙外保温层龟裂进水，雨水沿现浇楼板施工冷缝横向窜水数米后，在室内天花板阴角形成层层叠叠的“年轮状黄褐色水渍环”。",
+      "standardSpec": "屋面及外墙防水质保期 5 年，出现贯通渗漏须在迎水面铲除老化卷材重铺防水或由物业启动住宅专项维修资金对外墙“蜘蛛人”高空补漏。",
+      "inspect30s": "仰头仔细观察全屋所有靠近外墙的天花板顶角线与石膏线：只要看到一圈圈浅黄色水迹（哪怕中介嘴硬说“那是以前漏过早修好了”），用手指甲刮一下边缘若发酥掉粉，一到雨季必复发！",
+      "fixGuide": "外墙与屋顶漏水个人无法在室内修好，申请物业动用公维基金往往排队数月；租房遇到顶楼天花板有明显多层新旧水渍环，建议直接避坑！",
+      "estimatedCost": "需物业高空外墙大修 · 租房买房均属高危减分项",
+      "hotspot": {
+        "x": 4.08,
+        "y": 2.32,
+        "z": 0.2
+      },
+      "flowOrigin": {
+        "x": 4.18,
+        "y": 2.45,
+        "z": 0.2
+      },
+      "flowDirection": {
+        "x": -0.78,
+        "y": -0.58,
+        "z": 0.12
+      },
+      "barrierPoint": {
+        "x": 4.16,
+        "y": 2.42,
+        "z": 0.2
+      },
+      "camera": {
+        "position": [
+          2.05,
+          2.25,
+          1.65
+        ],
+        "target": [
+          4.08,
+          2.3,
+          0.2
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "shear-wall-rebar-cut",
+      "code": "S-04",
+      "zone": "living_bedroom",
+      "category": "seepage_structure",
+      "title": "野蛮装修拆改承重剪力墙 / 横向开长槽切断主筋",
+      "titleEn": "Illegal Cutting of Load-Bearing Shear Wall & Steel Rebar",
+      "severity": "致命一票否决",
+      "hotTopic": "#私拆承重墙整栋楼200户紧急疏散#",
+      "symptoms": [
+        "承重墙被砸",
+        "墙面斜向贯通裂缝",
+        "门框变形关不上",
+        "切钢筋",
+        "结构安全"
+      ],
+      "particleType": "spark",
+      "recommendedView": "plumbing",
+      "mechanism": "钢筋混凝土剪力墙（通常厚 ≥200mm，户型图涂黑墙体）承担整栋高层的竖向荷载与抗震水平剪力；前任业主若私自在剪力墙新开门洞，或水电工图省事在混凝土墙面开超过 50cm 的深横槽切断双层双向受力主筋，会导致局部应力集中开裂，地震或沉降时危及整栋楼生命安全！",
+      "standardSpec": "国标《建筑抗震设计规范》GB 50011 及住建部令严禁拆改承重墙、梁、柱；混凝土墙面严禁开长横槽破坏钢筋保护层与受力主筋。",
+      "inspect30s": "向房东/中介索要原始房产证附图（户型图），核对涂黑加粗墙体是否还在原地！现场用指关节敲击墙面：承重混凝土墙声音沉闷实心且厚度 ≥20cm；若该位置被改成了储物壁龛或宽大门洞，立即一票否决！",
+      "fixGuide": "二手房买到拆改承重墙房源，现业主将承担住建执法强制碳纤维植筋加固恢复责任（动辄数万至数十万）且无法正常过户贷款；租房买房均属绝对红线！",
+      "estimatedCost": "切勿签约/购入 · 违法结构改动（加固恢复¥5万+）",
+      "hotspot": {
+        "x": 2.15,
+        "y": 1.25,
+        "z": -2.7
+      },
+      "flowOrigin": {
+        "x": 2.15,
+        "y": 1.25,
+        "z": -2.72
+      },
+      "flowDirection": {
+        "x": 0.05,
+        "y": 0.15,
+        "z": 0.95
+      },
+      "barrierPoint": {
+        "x": 2.15,
+        "y": 1.25,
+        "z": -2.7
+      },
+      "camera": {
+        "position": [
+          1.85,
+          1.65,
+          -0.65
+        ],
+        "target": [
+          2.15,
+          1.25,
+          -2.7
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "balcony-counterweight-removed",
+      "code": "S-05",
+      "zone": "living_bedroom",
+      "category": "seepage_structure",
+      "title": "私拆悬挑阳台窗下“配重墙”（半截矮墙）",
+      "titleEn": "Illegal Removal of Cantilevered Balcony Counterweight Half-Wall",
+      "severity": "致命一票否决",
+      "hotTopic": "#打通客厅阳台千万看清是不是配重墙#",
+      "symptoms": [
+        "阳台地面下沉裂缝",
+        "客厅阳台交界处漏风开裂",
+        "悬挑阳台晃动"
+      ],
+      "particleType": "spark",
+      "recommendedView": "plumbing",
+      "mechanism": "90–2010年代大量老住宅采用“悬挑式阳台”（阳台外侧无立柱梁支撑，像扁担一样挑出外墙），室内与阳台之间窗户下面的那半截厚砖墙叫做“配重墙”，像秤砣一样压住室内端防止外挑板倾覆！私自砸掉配重墙改法式大落地门洞，外挑阳台失去压重极易根部开裂甚至整体坍塌！",
+      "standardSpec": "悬挑结构阳台的窗下配重矮墙严禁任何形式的拆除、削薄或掏洞做柜子，必须完整保留原设计荷载。",
+      "inspect30s": "走到楼下抬头看该户阳台底部：如果是悬空挑出外墙没有两侧承重翼墙（凸阳台），再上楼看客厅通往阳台处原本窗下的半截矮墙是否被砸平打通、且交界地面有一条明显横向裂缝——若有，立刻走人！",
+      "fixGuide": "属于重大建筑结构安全隐患，无论租房还是二手房交易均应一票否决直接放弃！",
+      "estimatedCost": "切勿签约/购入 · 悬挑倾覆安全红线",
+      "hotspot": {
+        "x": 2.65,
+        "y": 0.55,
+        "z": 2.58
+      },
+      "flowOrigin": {
+        "x": 2.65,
+        "y": 0.55,
+        "z": 2.6
+      },
+      "flowDirection": {
+        "x": 0,
+        "y": 0.35,
+        "z": -0.92
+      },
+      "barrierPoint": {
+        "x": 2.65,
+        "y": 0.55,
+        "z": 2.58
+      },
+      "camera": {
+        "position": [
+          1.85,
+          1.45,
+          0.75
+        ],
+        "target": [
+          2.65,
+          0.55,
+          2.55
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "floor-tile-hollow",
+      "code": "S-06",
+      "zone": "living_bedroom",
+      "category": "seepage_structure",
+      "title": "客餐厅/厨卫瓷砖大面积空鼓松动翘边",
+      "titleEn": "Hollow Delaminated Floor & Wall Tiles Risking Cracking",
+      "severity": "中度烦心",
+      "hotTopic": "#冬天一开暖气客厅瓷砖砰砰炸裂拱起#",
+      "symptoms": [
+        "踩砖咯吱响",
+        "地砖空鼓",
+        "墙砖脱落风险",
+        "瓷砖崩角"
+      ],
+      "particleType": "spark",
+      "recommendedView": "surface",
+      "mechanism": "瓦工铺贴全瓷砖时未刷瓷砖背胶或水泥砂浆饱满度不足，导致瓷砖与找平层分离脱空（空鼓）；地砖空鼓在重物压迫或冬季地暖升温热胀冷缩时会整排拱起炸裂（租客极易被房东讹诈赔砖！），而卫生间大砖墙面空鼓更有坠落砸人风险！",
+      "standardSpec": "国标《建筑装饰装修工程质量验收标准》GB 50210 规定：单块瓷砖空鼓率不得超过 15%，整室空鼓砖数量不超过总数的 5%，主要通道严禁空鼓。",
+      "inspect30s": "随身掏出一枚 1 元硬币（或钥匙环），沿着客厅过道地砖四角和卫生间淋浴墙面轻轻滑敲：实心砖声音清脆紧实（“叮叮”），一旦发出空洞响亮的“咚咚”鼓声即为严重空鼓！",
+      "fixGuide": "租房入住交接时，务必用手机拍视频记录已有空鼓裂纹地砖发给房东/管家免责备案；买房收房则用美纹纸标记要求施工方灌注环氧渗透胶或撬砖重铺。",
+      "estimatedCost": "租房拍照免责备案 / 灌浆修复 ¥150–400",
+      "hotspot": {
+        "x": 0.25,
+        "y": 0.04,
+        "z": 1.65
+      },
+      "flowOrigin": {
+        "x": 0.25,
+        "y": 0.02,
+        "z": 1.65
+      },
+      "flowDirection": {
+        "x": 0,
+        "y": 0.98,
+        "z": 0.05
+      },
+      "barrierPoint": {
+        "x": 0.25,
+        "y": 0.04,
+        "z": 1.65
+      },
+      "camera": {
+        "position": [
+          0.35,
+          1.45,
+          3.35
+        ],
+        "target": [
+          0.25,
+          0.05,
+          1.65
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    },
+    {
+      "id": "threshold-stone-no-dam",
+      "code": "S-07",
+      "zone": "bathroom",
+      "category": "seepage_structure",
+      "title": "卫生间门槛石未做湿铺止水墩致门套走廊泡烂",
+      "titleEn": "Missing Threshold Water-Stop Dam Causing Doorframe Rot",
+      "severity": "高危隐患",
+      "hotTopic": "#卫生间门套下面像千层饼一样发黑烂透了#",
+      "symptoms": [
+        "卫生间门框底部发黑膨胀",
+        "门口木地板鼓包",
+        "门外墙角脱皮",
+        "漏水"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "你以为挡水条挡住了表面的水就没事？洗澡水顺着卫生间瓷砖砖缝渗入下方 4cm 厚的松散干硬性水泥砂浆结合层，若门槛石下方没做倒“U”型防水止水墩，砂浆层里的暗水就会像灯芯吸油（虹吸效应）一样绕过门槛石漫到门外，泡烂木质门套与走廊全屋地板！",
+      "standardSpec": "卫生间门口必须先用防水砂浆浇筑高出基层 20–30mm 的实心“止水坎”，四周连同侧立面刷满三遍柔性防水后，再采用湿铺法密实粘结门槛石，门套采用“石包门”或悬空打胶防潮。",
+      "inspect30s": "十秒必查点：站在卫生间门外，低头紧盯左、右两边门套线最底端 10cm 处，以及紧挨门槛石的第一排木地板——只要看到木皮发黑开花、地板接缝拱起发软，门槛暗渗无疑！",
+      "fixGuide": "轻度可在卫生间内侧门槛缝与湿区砖缝重做聚脲/环氧彩砂阻断明水下渗，并在门槛石内侧高压注浆封堵砂浆通道；入住前务必拍视频留存旧损证据防退租扣押金！",
+      "estimatedCost": "¥300–900（门槛高压注浆阻水+彩砂封缝）",
+      "hotspot": {
+        "x": -1.3,
+        "y": 0.04,
+        "z": 1.15
+      },
+      "flowOrigin": {
+        "x": -1.38,
+        "y": 0.02,
+        "z": 1.15
+      },
+      "flowDirection": {
+        "x": 0.9,
+        "y": 0.25,
+        "z": 0.15
+      },
+      "barrierPoint": {
+        "x": -1.3,
+        "y": 0.03,
+        "z": 1.15
+      },
+      "camera": {
+        "position": [
+          0.35,
+          1.05,
+          2.35
+        ],
+        "target": [
+          -1.3,
+          0.1,
+          1.15
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "ceiling-upstairs-leak",
+      "code": "S-08",
+      "zone": "bathroom",
+      "category": "seepage_structure",
+      "title": "厨卫铝扣板吊顶内楼上防水失效滴水结白华",
+      "titleEn": "Upstairs Slab Waterproof Failure Leaking Above Ceiling Tiles",
+      "severity": "高危隐患",
+      "hotTopic": "#洗澡时头顶铝扣板滴下一滴冰凉臭水#",
+      "symptoms": [
+        "吊顶滴水",
+        "浴霸短路跳闸",
+        "铝扣板生锈水渍",
+        "楼上漏水"
+      ],
+      "particleType": "water",
+      "recommendedView": "plumbing",
+      "mechanism": "最容易在看房时漏检的盲区：铝扣板吊顶严严实实挡住了上方原建筑楼板，其实楼上邻居马桶根部或地漏穿楼板管根早已渗漏多年，顶板挂满白色碳酸钙钟乳石结晶（白华）并往下滴脏水，积在扣板与浴霸电器盒上，随时引发短路跳闸与恶臭！",
+      "standardSpec": "穿楼板立管根部须做“堵漏王”圆弧R角加强并涂刷多层防水涂料；吊顶内顶板及管根应完全干燥、无白华盐析与水珠。",
+      "inspect30s": "看厨卫绝不能只看地面！踩上马桶盖或小凳，徒手往上顶开一块铝扣板，打开手机手电筒照向水泥天花板与白色PVC管穿楼板的根部：有没有湿漉漉的水珠、白色冰柱状结晶或接水塑料盆（前租客留下的无奈铁证）！",
+      "fixGuide": "属于楼上相邻权侵权责任，修起来极度扯皮（需楼上配合闭水试验修防水，切勿相信在自家天花板打针注胶能长期管用）；看房掀开吊顶发现正在滴水，果断换下一套！",
+      "estimatedCost": "需楼上邻居砸砖/注胶维修 · 扯皮成本极高建议劝退",
+      "hotspot": {
+        "x": -2.35,
+        "y": 2.68,
+        "z": -1.95
+      },
+      "flowOrigin": {
+        "x": -2.35,
+        "y": 2.74,
+        "z": -1.95
+      },
+      "flowDirection": {
+        "x": 0.05,
+        "y": -0.96,
+        "z": 0.1
+      },
+      "barrierPoint": {
+        "x": -2.35,
+        "y": 2.72,
+        "z": -1.95
+      },
+      "camera": {
+        "position": [
+          -1.15,
+          2.35,
+          -0.35
+        ],
+        "target": [
+          -2.35,
+          2.62,
+          -1.95
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "渗漏与建筑结构",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "outlet-missing-ground",
+      "code": "E-01",
+      "zone": "living_bedroom",
+      "category": "electrical_acoustic",
+      "title": "全屋三孔插座缺地线（假地线）或零火线接反",
+      "titleEn": "Missing PE Ground Wire or Reversed Live-Neutral Outlets",
+      "severity": "高危隐患",
+      "hotTopic": "#摸电脑金属外壳麻手一查全屋没接地线#",
+      "symptoms": [
+        "电器外壳麻手",
+        "缺地线",
+        "洗衣机漏电",
+        "零火接反",
+        "关灯微亮频闪"
+      ],
+      "particleType": "spark",
+      "recommendedView": "hazard",
+      "mechanism": "老旧小区改造或串串房野路子电工为省一根 2.5mm² 黄绿铜线，所有三孔插座最上方接地桩头全部空置（假三孔），甚至把零线与火线接反（导致开关关断零线，换灯泡或电器待机依然带 220V 高压火线），一旦洗衣机/冰箱绝缘破损，金属外壳直接带电伤人！",
+      "standardSpec": "国标《住宅建筑电气设计规范》JGJ 242 要求：单相三孔插座严格遵循“左零（N）右火（L）上接地（PE）”，保护接地线须全程贯通可靠接入大楼接地母排。",
+      "inspect30s": "网购一个 12 元“相位验电插头（插座检测仪）”看房随身揣兜里：往厨房、卫生间、床头三孔插座一插，三个指示灯立判“接线正确 / 缺地线 / 零火反接”！没带工具时看关灯后LED吸顶灯是否还在微弱发幽光（零火接反典型症状）。",
+      "fixGuide": "零火接反可请电工 5 分钟调换桩头线序；若整栋老房无入户 PE 主地线且房内使用电热水器，务必谨慎评估或确保总配电箱装有高灵敏 30mA 电磁式漏电保护器！",
+      "estimatedCost": "¥12 验电器秒查 / 调线序 ¥50–100",
+      "hotspot": {
+        "x": 0.65,
+        "y": 0.42,
+        "z": 2.68
+      },
+      "flowOrigin": {
+        "x": 0.65,
+        "y": 0.42,
+        "z": 2.68
+      },
+      "flowDirection": {
+        "x": 0,
+        "y": 0.55,
+        "z": -0.82
+      },
+      "barrierPoint": {
+        "x": 0.65,
+        "y": 0.42,
+        "z": 2.68
+      },
+      "camera": {
+        "position": [
+          0.55,
+          1.15,
+          1.05
+        ],
+        "target": [
+          0.65,
+          0.45,
+          2.68
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "电路安全与隔音",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "water-heater-equipotential",
+      "code": "E-02",
+      "zone": "bathroom",
+      "category": "electrical_acoustic",
+      "title": "电热水器无防电墙且卫生间局部等电位箱悬空",
+      "titleEn": "Water Heater Without Anti-Shock Wall & Disconnected Equipotential Box",
+      "severity": "致命一票否决",
+      "hotTopic": "#出租屋洗澡触电悲剧敲响警钟#",
+      "symptoms": [
+        "花洒水麻手",
+        "老杂牌电热水器",
+        "等电位线剪断",
+        "洗澡触电隐患"
+      ],
+      "particleType": "spark",
+      "recommendedView": "hazard",
+      "mechanism": "储水式电热水器镁棒消耗殆尽后，自来水直接腐蚀击穿 220V 发热管芯使整桶水带电！若机器是超期服役 8 年以上无“防电墙”的老古董，加上装修工嫌麻烦把卫生间墙角“等电位联结端子箱（LEB）”里的黄绿铜线剪断悬空，人赤脚站在湿地上淋浴时，身体瞬间成为电流入地唯一通道！",
+      "standardSpec": "储水式电热水器寿命一般 8 年（GB 4706.12），须自带物理防电墙 + 漏保插头；卫生间局部等电位箱应与插座PE线、金属管件及钢筋网可靠连通使电位差归零。",
+      "inspect30s": "看卫生间热水器三眼：1）看机身侧面铭牌出厂日期（超过 8 年直接判报废）及冷热水管接口是否有长塑料段“防电墙”标志；2）按下热水器插头上的“试验/Test”键看是否立刻断电熄灯；3）严守铁律：老破小洗澡前顺手拔掉电热水器插头！",
+      "fixGuide": "遇到超期服役杂牌热水器且插头漏保按不动，不换新机绝不入住！即便机器合格，在老旧出租屋养成“烧好水、拔插头再开洗”习惯可 100% 物理免疫机身漏电。",
+      "estimatedCost": "致命安全红线 · 要求房东更换品牌防电墙新机（¥800–1300）",
+      "hotspot": {
+        "x": -3.82,
+        "y": 1.78,
+        "z": 0.72
+      },
+      "flowOrigin": {
+        "x": -3.82,
+        "y": 1.78,
+        "z": 0.72
+      },
+      "flowDirection": {
+        "x": 0.85,
+        "y": -0.35,
+        "z": 0.2
+      },
+      "barrierPoint": {
+        "x": -3.82,
+        "y": 1.78,
+        "z": 0.72
+      },
+      "camera": {
+        "position": [
+          -1.85,
+          1.95,
+          1.65
+        ],
+        "target": [
+          -3.82,
+          1.78,
+          0.72
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "电路安全与隔音",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "ac-wire-undersized",
+      "code": "E-03",
+      "zone": "living_bedroom",
+      "category": "electrical_acoustic",
+      "title": "空调/厨房回路用1.5mm²细铜线混接发热跳闸",
+      "titleEn": "Undersized 1.5mm² Wire Sharing High-Power AC & Kitchen Loads",
+      "severity": "高危隐患",
+      "hotTopic": "#夏天开着空调烧壶水全屋啪一下黑了#",
+      "symptoms": [
+        "频繁跳闸",
+        "插座发烫焦黑",
+        "空调开不了制热",
+        "电线糊味"
+      ],
+      "particleType": "spark",
+      "recommendedView": "hazard",
+      "mechanism": "群租隔断房或偷工减料翻新房没有单独拉 4mm² 空调专线和厨房专线，而是从原本照明用的 1.5mm² 细铜线（甚至老铝线）随便并线引出 16A 空调大插座——夏季空调压缩机满载叠加微波炉/吹风机，导线过载发热至 80℃+，轻则空开频繁跳闸，重则插座面板熔化引发电气火灾！",
+      "standardSpec": "照明回路 ≥1.5mm²，普通插座 ≥2.5mm²，厨房总回路、卫生间及大匹数空调独立专线须采用 ≥4.0mm² 阻燃铜芯线（BV/BVR）配匹配安培数断路器。",
+      "inspect30s": "仔细查看空调插座、厨房微波炉插座面板孔眼边缘：若有棕黄色烤焦熏黑变形痕迹，再打开入户门后的强电箱看总共只有两三个老旧小空开（全屋没分路），夏天必跳闸崩溃！",
+      "fixGuide": "无法重穿墙内暗线时，严禁私自把 16A 空开换成 32A 大空开（会导致电线烧着了还不跳闸！），签约前摸清回路分路，避免租入老铝线未改造房源。",
+      "estimatedCost": "走明线槽补拉 4mm² 专线 ¥300–600 / 老铝线房建议劝退",
+      "hotspot": {
+        "x": 3.98,
+        "y": 2.22,
+        "z": 2.1
+      },
+      "flowOrigin": {
+        "x": 3.98,
+        "y": 2.22,
+        "z": 2.1
+      },
+      "flowDirection": {
+        "x": -0.82,
+        "y": -0.35,
+        "z": -0.35
+      },
+      "barrierPoint": {
+        "x": 3.98,
+        "y": 2.22,
+        "z": 2.1
+      },
+      "camera": {
+        "position": [
+          2.15,
+          2.25,
+          0.75
+        ],
+        "target": [
+          3.98,
+          2.18,
+          2.08
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "电路安全与隔音",
+      "severityPenalty": 18,
+      "severityId": "high"
+    },
+    {
+      "id": "breaker-no-rcd",
+      "code": "E-04",
+      "zone": "living_bedroom",
+      "category": "electrical_acoustic",
+      "title": "入户强电箱无漏电保护器（RCD）或测试键卡死失效",
+      "titleEn": "Distribution Panel Missing RCD Breaker or Dead Test Button",
+      "severity": "致命一票否决",
+      "hotTopic": "#配电箱上每月按一次那个小按钮救命用的#",
+      "symptoms": [
+        "无漏电保护",
+        "测试键按不动不跳闸",
+        "老式闸刀保险丝",
+        "触电风险"
+      ],
+      "particleType": "spark",
+      "recommendedView": "hazard",
+      "mechanism": "很多人把普通“空气开关（MCB）”误当成漏电保护器！普通空开只在短路或大电流过载时跳闸，哪怕人触电通过 50mA 致死电流，普通空开也纹丝不动！只有带“T（每月按一次）”按钮的 30mA 漏电保护断路器（RCBO/RCD）才能在 0.1 秒内切断漏电救命。",
+      "standardSpec": "住宅插座回路、厨卫湿区回路必须装设额定剩余动作电流 ≤30mA、动作时间 ≤0.1s 的漏电保护断路器，且“T”测试键灵活有效。",
+      "inspect30s": "打开玄关门后的强电配电箱盖：1）找有没有带黄色/蓝色方形小凸起按钮（写着“每月按一次”或“T”）的宽模块开关；2）经房东同意轻轻按一下“T”键——如果“啪”一声立刻跳闸断电说明灵敏有效；如果按下去毫无反应或全箱连一个“T”键都没有，全屋处于裸奔无漏保状态！",
+      "fixGuide": "要求房东请持证电工在配电箱更换施耐德/正泰正品 30mA 漏电保护断路器（材料仅几十元，半小时换好），未装好绝不入住！",
+      "estimatedCost": "¥80–220（更换正品 30mA 漏电保护空开）",
+      "hotspot": {
+        "x": -0.65,
+        "y": 1.78,
+        "z": 2.68
+      },
+      "flowOrigin": {
+        "x": -0.65,
+        "y": 1.78,
+        "z": 2.68
+      },
+      "flowDirection": {
+        "x": 0.15,
+        "y": -0.25,
+        "z": -0.92
+      },
+      "barrierPoint": {
+        "x": -0.65,
+        "y": 1.78,
+        "z": 2.68
+      },
+      "camera": {
+        "position": [
+          -0.45,
+          1.85,
+          0.95
+        ],
+        "target": [
+          -0.65,
+          1.75,
+          2.68
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "电路安全与隔音",
+      "severityPenalty": 35,
+      "severityId": "veto"
+    },
+    {
+      "id": "sewage-stack-no-insulation",
+      "code": "E-05",
+      "zone": "bathroom",
+      "category": "electrical_acoustic",
+      "title": "厨卫排污立管未包阻尼隔音棉半夜冲水如瀑布轰鸣",
+      "titleEn": "Uninsulated PVC Sewage Stack Midnight Waterfall Noise",
+      "severity": "中度烦心",
+      "hotTopic": "#楼上半夜两点冲马桶吵得神经衰弱#",
+      "symptoms": [
+        "冲水噪音大",
+        "半夜哗啦啦流水声",
+        "管道轰鸣",
+        "睡眠浅被吵醒"
+      ],
+      "particleType": "spark",
+      "recommendedView": "plumbing",
+      "mechanism": "普通壁厚 3.2mm 的硬质 PVC-U 排水立管管壁薄脆，楼上冲马桶水流夹杂固体撞击管壁和横支三通时，产生高达 60–72 分贝的中高频水流声与管壁共振；若装修包立管时没贴丁基橡胶阻尼片+高密波浪吸音棉，深夜万籁俱寂时犹如睡在瀑布底下！",
+      "standardSpec": "宜采用螺旋消音内肋管或铸铁柔性排水管；包立管红砖/轻钢龙骨封包前，必须满裹 2mm 丁基阻尼隔音毡 + 25mm 橡塑吸音棉（连同顶部横支弯头一起包严）。",
+      "inspect30s": "绝大多数水声其实是从天花板“吊顶上方没包隔音棉的横管弯头”传出来的！推开卫生间铝扣板看一眼顶上横着的粗白管：如果光秃秃裸露在外毫无黑色隔音海绵包裹，半夜冲水必吵！",
+      "fixGuide": "不用拆瓷砖包柱！只需网购自粘型“丁基橡胶阻尼隔音片 + 加厚铝箔波浪隔音棉”（约¥60），推开铝扣板把天花板上方裸露的楼上排水横管和三通严严实实裹上两层，噪音立刻立减 70%！",
+      "estimatedCost": "¥55–120（吊顶内横管自贴丁基阻尼隔音棉）",
+      "hotspot": {
+        "x": -3.85,
+        "y": 1.55,
+        "z": -2.3
+      },
+      "flowOrigin": {
+        "x": -3.85,
+        "y": 1.55,
+        "z": -2.3
+      },
+      "flowDirection": {
+        "x": 0.78,
+        "y": 0.15,
+        "z": 0.55
+      },
+      "barrierPoint": {
+        "x": -3.78,
+        "y": 1.55,
+        "z": -2.25
+      },
+      "camera": {
+        "position": [
+          -1.85,
+          1.85,
+          -0.55
+        ],
+        "target": [
+          -3.85,
+          1.55,
+          -2.3
+        ]
+      },
+      "zoneLabel": "卫生间湿区",
+      "categoryLabel": "电路安全与隔音",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    },
+    {
+      "id": "partition-wall-hollow-sound",
+      "code": "E-06",
+      "zone": "living_bedroom",
+      "category": "electrical_acoustic",
+      "title": "违规轻钢石膏板空心隔断墙（零隔音群租隐患）",
+      "titleEn": "Hollow Gypsum Partition Wall With Zero Acoustic Insulation",
+      "severity": "中度烦心",
+      "hotTopic": "#合租隔壁打个喷嚏手机震动都听得一清二楚#",
+      "symptoms": [
+        "隔音极差",
+        "敲墙咚咚空响",
+        "隔断房N+1",
+        "隔壁说话声清楚",
+        "消防隐患"
+      ],
+      "particleType": "spark",
+      "recommendedView": "surface",
+      "mechanism": "二房东将原客厅一分为二做成“N+1 隔断间”多收一份房租，为省钱用两张 9mm 薄石膏板夹空心轻钢龙骨，中间连岩棉都不塞——隔声量不足 28dB（正常谈话 55dB），不仅毫无隐私睡眠质量归零，一旦被街道网格消防巡查发现还面临限期强拆搬家风险！",
+      "standardSpec": "分户及卧室隔墙应为 ≥100–120mm 轻质砌块抹灰实心墙（隔声量 ≥45dB）；合规轻质隔墙须双层石膏板内填高密隔音岩棉且不得违规分割客厅消防采光面。",
+      "inspect30s": "走进合租次卧或观察客厅异常狭长不方正的墙面：用指关节沿四面墙逐一敲击——真砖墙沉闷硬实，而空心石膏板隔断一敲发出像纸箱鼓面一样的“砰砰”空响且墙面微颤！",
+      "fixGuide": "合租看房敲出空心石膏板隔断间（尤其窗户不规则或空调管跨房间穿墙），无论多便宜都强烈建议放弃，避免噪音折磨与中途清退风险。",
+      "estimatedCost": "违规隔断间 · 合租看房建议直接避开",
+      "hotspot": {
+        "x": 1.48,
+        "y": 1.35,
+        "z": 1.1
+      },
+      "flowOrigin": {
+        "x": 1.48,
+        "y": 1.35,
+        "z": 1.1
+      },
+      "flowDirection": {
+        "x": 0.85,
+        "y": 0.1,
+        "z": 0.15
+      },
+      "barrierPoint": {
+        "x": 1.48,
+        "y": 1.35,
+        "z": 1.1
+      },
+      "camera": {
+        "position": [
+          -0.35,
+          1.65,
+          2.25
+        ],
+        "target": [
+          1.48,
+          1.35,
+          1.1
+        ]
+      },
+      "zoneLabel": "客卧起居与阳台",
+      "categoryLabel": "电路安全与隔音",
+      "severityPenalty": 9,
+      "severityId": "medium"
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz-rainy-bathroom-stench",
+      "caseCode": "CASE-01",
+      "title": "阴雨天洗手台突现下水道臭味与小飞虫",
+      "prompt": "租客反馈：平时还好，但一到阴雨天或刮风前，卫生间洗手台附近就涌出一股浓烈下水道恶臭，镜前还总趴着黑色心形翅膀小飞虫（蛾蚋）。打开台盆柜看了一眼，发现一根白色塑料波纹管直接插进地面的PVC管口。请在 3D 沙盘中点击最核心的漏臭源头节点！",
+      "primaryTargetId": "basin-straight-pipe",
+      "acceptableIds": [
+        "basin-straight-pipe",
+        "basin-floor-gap"
+      ],
+      "recommendedView": "plumbing",
+      "clueTags": [
+        "阴天气压低",
+        "蛾蚋滋生",
+        "波纹管直插"
+      ],
+      "explanation": "洗手盆采用廉价波纹管直插且底部未加硅胶防臭塞，既无 50mm 水封阻隔硫化氢气体，管口缝隙又直通排污支管。更换带 50mm 存水弯下水器 + 变径硅胶密封塞（约 ¥35）即可立竿见影断绝反臭。"
+    },
+    {
+      "id": "quiz-chuanchuan-perfume-wardrobe",
+      "caseCode": "CASE-02",
+      "title": "奶油风新装修房里的浓烈白桃香薰",
+      "prompt": "周末看房遇到一套刚挂牌的“首次出租奶油风精装一居”，茶几上摆着两瓶满满的无火香薰，呆了十分钟感觉嗓子发干、眼睛微刺痛；凑近卧室整面通顶无拉手衣柜边缘，看到厚厚一圈发黄玻璃胶，柜门铰链孔里露出棕黄色碎末内芯。请在 3D 房间点击“一票否决”头号毒源！",
+      "primaryTargetId": "wardrobe-raw-mdf",
+      "acceptableIds": [
+        "wardrobe-raw-mdf",
+        "aroma-camouflage",
+        "baseboard-acid-glue"
+      ],
+      "recommendedView": "hazard",
+      "clueTags": [
+        "香薰掩味",
+        "眼干嗓子疼",
+        "铰链孔棕黄碎屑"
+      ],
+      "explanation": "这是典型的“串串房”甲醛刺客组合拳：用廉价工业香薰钝化嗅觉，实则通顶衣柜采用高脲醛胶裸露密度板/劣质颗粒板制作，甲醛释放周期长达 3–15 年，通风无法短期解决，务必一票否决直接走人！"
+    },
+    {
+      "id": "quiz-upstairs-flush-gurgle",
+      "caseCode": "CASE-03",
+      "title": "楼上一冲马桶，自家地漏就“咕噜咕噜”冒臭气",
+      "prompt": "热搜同款噩梦：明明刚给淋浴地漏灌满水，结果半夜听到楼上邻居冲水声后，自家卫生间地漏突然发出“咕噜咕噜”吸气声，紧接着臭味翻涌上来。请在 3D 管线透视模式下点击造成水封被瞬间抽干的罪魁祸首！",
+      "primaryTargetId": "upstairs-pipe-siphon",
+      "acceptableIds": [
+        "upstairs-pipe-siphon",
+        "shower-drain-dry"
+      ],
+      "recommendedView": "plumbing",
+      "clueTags": [
+        "冲水咕噜响",
+        "负压虹吸破封",
+        "楼上私改管路"
+      ],
+      "explanation": "楼上装修私自改动排污支管或封堵通气立管后，大股水流高速下落会在立管局部形成强负压（虹吸抽吸），把你家地漏存水弯里的水瞬间吸走破封。应急可换“磁吸/重力T型闭合防臭芯”（无水也能机械闭合阻气），并联动产生物业排查管道。"
+    },
+    {
+      "id": "quiz-kitchen-chili-smoke",
+      "caseCode": "CASE-04",
+      "title": "从不开火做饭，满屋却是邻居家爆炒辣椒味",
+      "prompt": "平时只点外卖从不开火，但每晚 18:30 做饭高峰期，厨房甚至客厅都弥漫着浓重的爆炒辣椒油烟味，打开自家油烟机反而更呛。推开厨房铝扣板吊顶检修口往上看，烟管直接塞进墙洞。请点击需要立刻检修的节点！",
+      "primaryTargetId": "flue-valve-missing",
+      "acceptableIds": [
+        "flue-valve-missing",
+        "flue-ceiling-gap",
+        "upstairs-flue-remodel"
+      ],
+      "recommendedView": "plumbing",
+      "clueTags": [
+        "做饭高峰串油烟",
+        "吊顶内漏烟",
+        "止逆阀失效"
+      ],
+      "explanation": "公共烟道在晚高峰处于正压状态，若吊顶内未安装金属密封烟道止逆阀（或塑料旧阀油垢卡死无法闭合、墙洞瓷砖圈未打胶密封），邻居家油烟就会顺烟管和吊顶缝隙倒灌全屋。"
+    },
+    {
+      "id": "quiz-bedroom-wall-peeling",
+      "caseCode": "CASE-05",
+      "title": "卧室靠墙踢脚线发黑鼓包，翻新漆下藏黑霉",
+      "prompt": "看房时发现卧室与卫生间共用的那堵隔墙下半截颜色比别处更白（像是刚补过漆），用手电筒侧光一照全是细小鼓包，凑近墙角闻到一股湿冷土腥霉味。请在 3D 沙盘点击导致这面墙反复霉变的隐蔽工程根源（或遮盖点）！",
+      "primaryTargetId": "bath-waterproof-low",
+      "acceptableIds": [
+        "bath-waterproof-low",
+        "fresh-paint-mold-cover",
+        "threshold-stone-no-dam"
+      ],
+      "recommendedView": "hazard",
+      "clueTags": [
+        "背水面起皮",
+        "侧光鼓包",
+        "防水高度不足"
+      ],
+      "explanation": "淋浴区墙面防水层未按国标刷满 1.8m 高度（或漏刷），洗澡水汽长年穿透砌体渗透到隔壁卧室“背水面”，串串房二房东往往只刮腻子刷劣质漆遮盖，入住一两个月就会再次爆皮长满黑曲霉。"
+    },
+    {
+      "id": "quiz-shower-tingle-shock",
+      "caseCode": "CASE-06",
+      "title": "老小区储水式电热水器与悬空的黄绿线",
+      "prompt": "看一套老小区翻新房，卫生间挂着一台没有品牌标识的老旧圆桶电热水器，进出水口直接连金属软管无隔电管段，洗手台下方墙面小盒子里有一根黄绿双色铜线悬空没接。请在 3D 沙盘点击这个致命触电隐患点！",
+      "primaryTargetId": "water-heater-equipotential",
+      "acceptableIds": [
+        "water-heater-equipotential",
+        "outlet-missing-ground",
+        "breaker-no-rcd"
+      ],
+      "recommendedView": "hazard",
+      "clueTags": [
+        "无防电墙",
+        "等电位端子悬空",
+        "洗澡触电红线"
+      ],
+      "explanation": "储水式电热水器加热管一旦老化击穿漏电，若无“防电墙”物理衰减电阻且卫生间局部等电位联结（LEB）悬空失效、插座缺地线，花洒水流将直接带电危及生命！属于看房致命一票否决项。"
+    },
+    {
+      "id": "quiz-gas-sealed-cabinet",
+      "caseCode": "CASE-07",
+      "title": "为了美观全密封的燃气表地柜与发硬黄胶管",
+      "prompt": "房东炫耀厨房橱柜刚换了全新无孔平板门，打开水槽旁密不透风的柜门，一股淡淡臭鸡蛋加橡胶味扑面而来——燃气表被严严实实封在柜内，一根发硬开裂的黄色橡胶管直接穿过橱柜背板孔洞。请点击燃气高危节点！",
+      "primaryTargetId": "gas-hose-expired",
+      "acceptableIds": [
+        "gas-hose-expired",
+        "gas-cabinet-unvented"
+      ],
+      "recommendedView": "plumbing",
+      "clueTags": [
+        "密闭无百叶",
+        "橡胶管龟裂穿墙",
+        "燃气积聚风险"
+      ],
+      "explanation": "燃气表具橱柜严禁完全密闭（必须留百叶通风口），且老式橡胶软管使用寿命仅 18 个月、严禁穿墙穿柜板，鼠咬或老化微漏积聚在密闭柜内遇到电火花极易爆燃。必须更换为燃气公司认证的不锈钢波纹管并加装百叶。"
+    },
+    {
+      "id": "quiz-cut-shear-wall",
+      "caseCode": "CASE-08",
+      "title": "为了显敞亮新开的墙体宽门洞与裸露断筋",
+      "prompt": "看一套二手学区房，房东说把原本暗厅旁厚达 24cm 的混凝土墙打通了一半做开放式吧台，敲击断面声音极其沉闷坚硬，切口边缘还能看到被切割机齐根切断的粗螺纹钢筋头。请在 3D 沙盘点击该违法结构破坏点！",
+      "primaryTargetId": "shear-wall-rebar-cut",
+      "acceptableIds": [
+        "shear-wall-rebar-cut",
+        "balcony-counterweight-removed"
+      ],
+      "recommendedView": "plumbing",
+      "clueTags": [
+        "24cm混凝土厚墙",
+        "切断螺纹主筋",
+        "结构安全红线"
+      ],
+      "explanation": "擅自拆除或开洞剪力承重墙、切断受力主筋严重破坏整栋住宅抗震结构安全，不仅存在安全隐患，接手业主还可能面临住建执法部门责令原样加固恢复及高额罚单，看房遇到务必一票否决！"
+    }
+  ]
+}

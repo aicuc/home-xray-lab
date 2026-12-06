@@ -1,0 +1,72 @@
+{
+  "name": "toubi-home-xray-lab",
+  "version": "1.0.0",
+  "description": "TouBi (透壁) — Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Inspection Lab + zero-dependency Three.js Web Component & 38-node dataset.",
+  "type": "module",
+  "main": "./src/lib/index.js",
+  "module": "./src/lib/index.js",
+  "types": "./src/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/index.js"
+    },
+    "./viewer": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/lib/home-xray-viewer.js"
+    },
+    "./scene": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/scene/xray-scene.js"
+    },
+    "./data": {
+      "types": "./src/lib/index.d.ts",
+      "import": "./src/data/index.js"
+    },
+    "./data.json": "./data/home-xray-lab.json"
+  },
+  "files": [
+    "src/data/",
+    "src/lib/",
+    "src/scene/",
+    "src/ui/",
+    "src/vendor/",
+    "data/home-xray-lab.json",
+    "licenses/",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "./src/lib/home-xray-viewer.js"
+  ],
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "check": "node scripts/check-integrity.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aicuc/home-xray-lab.git"
+  },
+  "homepage": "https://aicuc.github.io/home-xray-lab/",
+  "keywords": [
+    "home-inspection",
+    "plumbing",
+    "odor-backflow",
+    "rental-hazard",
+    "formaldehyde",
+    "architecture",
+    "threejs",
+    "webgl",
+    "web-component",
+    "xray",
+    "es-modules"
+  ],
+  "author": "aicuc",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
