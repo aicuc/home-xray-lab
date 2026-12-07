@@ -4,7 +4,7 @@
 
 **Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Inspection Lab**
 
-**[🇺🇸 English Documentation](./README.en.md) · [🇨🇳 简体中文](./README.md) · [🚀 在线体验 (中文)](https://aicuc.github.io/home-xray-lab/) · [🌐 Live Demo (English)](https://aicuc.github.io/home-xray-lab/?lang=en)**
+**[🇺🇸 English Documentation](./README.en.md) · [🇨🇳 简体中文](./README.md) · [🚀 在线体验 (中文)](https://toubi.hicuc.com/) · [🌐 Live Demo (English)](https://toubi.hicuc.com/?lang=en)**
 
 [![GitHub Stars](https://img.shields.io/github/stars/aicuc/home-xray-lab?style=flat-square&logo=github&color=183153)](https://github.com/aicuc/home-xray-lab/stargazers)
 [![CI](https://img.shields.io/github/actions/workflow/status/aicuc/home-xray-lab/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/aicuc/home-xray-lab/actions)
@@ -14,7 +14,7 @@
 
 <br />
 
-<a href="https://aicuc.github.io/home-xray-lab/">
+<a href="https://toubi.hicuc.com/">
   <img src="./assets/preview.png" alt="透壁 TouBi 3D 房屋隐蔽工程透视排查沙盘预览" width="100%" />
 </a>
 
@@ -150,11 +150,11 @@ console.log(report.score, report.grade, report.verdictTitle);
 
 | 项目名称 | 领域定位 | 在线体验 (Live Demo) | GitHub 仓库 |
 | :--- | :--- | :--- | :--- |
-| **透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房透视排查沙盘 | [aicuc.github.io/home-xray-lab](https://aicuc.github.io/home-xray-lab/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
-| **观穴 GuanXue** | 3D 人体经络与 361 穴位东方解剖透视交互图谱 | [aicuc.github.io/3d-acupoint-atlas](https://aicuc.github.io/3d-acupoint-atlas/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
-| **破门 PoMen** | 新能源汽车断电逃生、机械应急拉手与破窗救援图谱 | [aicuc.github.io/ev-escape-atlas](https://aicuc.github.io/ev-escape-atlas/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
-| **辨药 BianYao** | 家庭感冒/止痛 OTC 复方药同服成分叠加冲突雷达 | [aicuc.github.io/otc-conflict-radar](https://aicuc.github.io/otc-conflict-radar/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
-| **观构 GuanGou** | 中国古建筑木作斗栱 3D 逐层拆解与传力营造沙盘 | [aicuc.github.io/dougong-3d-atlas](https://aicuc.github.io/dougong-3d-atlas/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
+| **透壁 TouBi** | 3D 房屋隐蔽工程与反味/漏水/串串房透视排查沙盘 | [toubi.hicuc.com](https://toubi.hicuc.com/) | [aicuc/home-xray-lab](https://github.com/aicuc/home-xray-lab) |
+| **观穴 GuanXue** | 3D 人体经络与 361 穴位东方解剖透视交互图谱 | [xuewei.hicuc.com](https://xuewei.hicuc.com/) | [aicuc/3d-acupoint-atlas](https://github.com/aicuc/3d-acupoint-atlas) |
+| **破门 PoMen** | 新能源汽车断电逃生、机械应急拉手与破窗救援图谱 | [pomen.hicuc.com](https://pomen.hicuc.com/) | [aicuc/ev-escape-atlas](https://github.com/aicuc/ev-escape-atlas) |
+| **辨药 BianYao** | 家庭感冒/止痛 OTC 复方药同服成分叠加冲突雷达 | [bianyao.hicuc.com](https://bianyao.hicuc.com/) | [aicuc/otc-conflict-radar](https://github.com/aicuc/otc-conflict-radar) |
+| **观构 GuanGou** | 中国古建筑木作斗栱 3D 逐层拆解与传力营造沙盘 | [guangou.hicuc.com](https://guangou.hicuc.com/) | [aicuc/dougong-3d-atlas](https://github.com/aicuc/dougong-3d-atlas) |
 
 ---
 

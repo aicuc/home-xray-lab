@@ -6,7 +6,7 @@ Thank you for helping renters and homebuyers spot concealed residential hazards!
 
 ## 1. Zero-Code Way: Use the In-App Contributor Wizard (零代码最快贡献方式)
 
-1. Open the live app (<https://aicuc.github.io/home-xray-lab/>) and click **`➕ 贡献避坑点 / Add Hazard`** in the top bar.
+1. Open the live app (<https://toubi.hicuc.com/>) and click **`➕ 贡献避坑点 / Add Hazard`** in the top bar.
 2. Fill in the room zone, category, severity, symptom keywords, and **30-second non-destructive viewing test**.
 3. Click **`📝 Submit Pre-filled GitHub Issue`** (zero Git setup needed!), or click **`📋 Copy JSON`** + **`🍴 Fork & Edit nodes.js on GitHub`**.
 

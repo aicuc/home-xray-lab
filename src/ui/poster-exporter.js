@@ -294,7 +294,7 @@ export function renderScorecardPosterDataUrl(report, opts = {}) {
 
   ctx.fillStyle = '#f5f0e6';
   ctx.font = 'bold 13px Menlo, Consolas, monospace';
-  ctx.fillText('https://aicuc.github.io/home-xray-lab/', 44, H - 53);
+  ctx.fillText('https://toubi.hicuc.com/', 44, H - 53);
 
   ctx.fillStyle = '#99c9f7';
   ctx.font = '11.5px "PingFang SC", sans-serif';

@@ -332,8 +332,8 @@ export function computeHouseHealthReport(statusMap = {}, meta = {}) {
   lines.push(
     '------------------------------------------------------------',
     isEn
-      ? 'Generated via TouBi 3D Home X-Ray Lab (https://aicuc.github.io/home-xray-lab/) — For non-destructive screening only.'
-      : '免责声明：本报告由「透壁 TouBi 3D 房屋隐蔽工程排查沙盘」(aicuc.github.io/home-xray-lab) 生成，仅供看房现场初筛参考。'
+      ? 'Generated via TouBi 3D Home X-Ray Lab (https://toubi.hicuc.com/) — For non-destructive screening only.'
+      : '免责声明：本报告由「透壁 TouBi 3D 房屋隐蔽工程排查沙盘」(toubi.hicuc.com) 生成，仅供看房现场初筛参考。'
   );
 
   return {
