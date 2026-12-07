@@ -3,12 +3,14 @@ import {
   ENRICHED_NODES,
   UI_STRINGS,
   SEVERITY_EN,
+  computeFormaldehydeConcentration,
   getNodeById,
   searchNodesBySymptom
 } from './data/index.js';
 import { HomeXrayScene } from './scene/xray-scene.js';
 import { ChecklistStore } from './ui/checklist-store.js';
 import { DetectiveQuizEngine } from './ui/quiz-engine.js';
+import { LabSoundFX } from './ui/sound-fx.js';
 import { buildContributedNodeDraft } from './ui/contributor-wizard.js';
 import {
   GUIDED_TOUR_STOPS,
@@ -38,6 +40,109 @@ function resolveInitialLang() {
   return 'zh';
 }
 
+/**
+ * Generates an interactive architectural cross-section SVG schematic for the active node
+ * comparing Defect failure vs Code-Compliant physical barrier—zero prose required!
+ */
+function buildBlueprintSchematicSvg(node, isStd, isEn) {
+  const cat = node.category;
+  if (cat === 'drainage_odor') {
+    return isStd
+      ? `<svg viewBox="0 0 280 104" aria-label="50mm U-Trap Seal">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <path d="M70 14 V62 C70 84, 114 84, 114 60 V42 C114 30, 146 30, 146 44 V94" fill="none" stroke="#99e9f2" stroke-width="14" stroke-linecap="round"/>
+          <path d="M70 46 V62 C70 84, 114 84, 114 60 V46" fill="none" stroke="#0ca678" stroke-width="12"/>
+          <line x1="50" y1="46" x2="128" y2="46" stroke="#20c997" stroke-dasharray="3 2"/>
+          <text x="166" y="42" fill="#63e6be" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '✓ 50mm WATER SEAL' : '✓ ≥50mm 水封气密阻断'}</text>
+          <text x="166" y="62" fill="#99e9f2" font-size="10" font-family="monospace">${isEn ? '0% H2S Gas Escape' : '硫化氢沼气 0 穿透'}</text>
+        </svg>`
+      : `<svg viewBox="0 0 280 104" aria-label="Straight Pipe Odor Leak">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <path d="M96 16 V92" fill="none" stroke="#ffa94d" stroke-width="13" stroke-dasharray="6 3"/>
+          <circle cx="96" cy="46" r="4" fill="#a9e34b"/><circle cx="88" cy="30" r="5" fill="#94d82d"/><circle cx="106" cy="24" r="4" fill="#c0eb75"/>
+          <path d="M96 76 L96 20" stroke="#94d82d" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <text x="136" y="42" fill="#ffa94d" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '⚠ 0mm WATER SEAL' : '⚠ 无存水弯 + 环缝裸插'}</text>
+          <text x="136" y="62" fill="#c0eb75" font-size="10" font-family="monospace">${isEn ? 'H2S & Drain Flies Surge' : '阴天低压沼气直涌室内'}</text>
+        </svg>`;
+  }
+
+  if (cat === 'kitchen_flue_gas') {
+    return isStd
+      ? `<svg viewBox="0 0 280 104">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <rect x="34" y="8" width="44" height="88" fill="#1b263b" stroke="#74c0fc"/>
+          <rect x="78" y="34" width="76" height="24" fill="#183153" stroke="#63e6be"/>
+          <line x1="82" y1="34" x2="82" y2="58" stroke="#20c997" stroke-width="5"/>
+          <text x="48" y="54" fill="#ffa94d" font-size="12">↑↑</text>
+          <text x="164" y="44" fill="#63e6be" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '✓ DAMPER SNAPPED SHUT' : '✓ 金属止逆阀闭合锁死'}</text>
+          <text x="164" y="64" fill="#99e9f2" font-size="10" font-family="monospace">${isEn ? 'Flue Smoke Blocked' : '公用烟道油烟 100% 隔绝'}</text>
+        </svg>`
+      : `<svg viewBox="0 0 280 104">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <rect x="34" y="8" width="44" height="88" fill="#2b1d12" stroke="#ff922b"/>
+          <rect x="78" y="34" width="72" height="24" fill="#2b1d12" stroke="#ff6b6b" stroke-dasharray="4 2"/>
+          <circle cx="104" cy="46" r="6" fill="#ff922b" opacity="0.8"/><circle cx="128" cy="44" r="8" fill="#ffa94d" opacity="0.65"/>
+          <text x="158" y="44" fill="#ff922b" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '⚠ BACKFLOW LEAK' : '⚠ 缺止逆阀 / 吊顶漏烟'}</text>
+          <text x="158" y="64" fill="#ffd8a8" font-size="10" font-family="monospace">${isEn ? '+380Pa Flue Backpressure' : '晚高峰高压油烟倒灌全屋'}</text>
+        </svg>`;
+  }
+
+  if (cat === 'chuanchuan_formaldehyde') {
+    return isStd
+      ? `<svg viewBox="0 0 280 104">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <rect x="28" y="24" width="84" height="56" rx="3" fill="#12382f" stroke="#20c997" stroke-width="2.5"/>
+          <text x="44" y="56" fill="#63e6be" font-size="11" font-family="monospace" font-weight="bold">ENF ≤0.025</text>
+          <text x="130" y="44" fill="#63e6be" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '✓ 6-SIDE PUR SEALED' : '✓ ENF无醛胶六面封边'}</text>
+          <text x="130" y="64" fill="#99e9f2" font-size="10" font-family="monospace">${isEn ? 'Safe Even @ 35°C' : '高温关窗仍远低于0.08国标'}</text>
+        </svg>`
+      : `<svg viewBox="0 0 280 104">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <rect x="28" y="24" width="76" height="56" fill="#4a2545" stroke="#da77f2" stroke-dasharray="4 2"/>
+          <circle cx="116" cy="36" r="5" fill="#da77f2"/><circle cx="128" cy="54" r="7" fill="#be4bdb" opacity="0.75"/><circle cx="114" cy="68" r="4" fill="#f3d9fa"/>
+          <text x="144" y="44" fill="#f3d9fa" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '☣ RAW UF-RESIN CORE' : '☣ 裸露脲醛胶密度板/棕垫'}</text>
+          <text x="144" y="64" fill="#eebefa" font-size="10" font-family="monospace">${isEn ? '>23°C 3–15 Yr Off-Gas' : '>23°C 持续挥发 3–15 年'}</text>
+        </svg>`;
+  }
+
+  if (cat === 'electrical_acoustic') {
+    return isStd
+      ? `<svg viewBox="0 0 280 104">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <rect x="30" y="28" width="90" height="48" rx="6" fill="#183153" stroke="#63e6be"/>
+          <circle cx="50" cy="52" r="7" fill="#1e293b" stroke="#475569"/>
+          <circle cx="75" cy="52" r="7" fill="#20c997"/><circle cx="100" cy="52" r="7" fill="#20c997"/>
+          <text x="136" y="44" fill="#63e6be" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '✓ PE GROUND + 30mA RCD' : '✓ 左零右火上接地合格'}</text>
+          <text x="136" y="64" fill="#99e9f2" font-size="10" font-family="monospace">${isEn ? '0.1s Trip Protection' : '双绿灯亮 · 0.1s 漏保跳闸'}</text>
+        </svg>`
+      : `<svg viewBox="0 0 280 104">
+          <rect width="280" height="104" fill="#0d1b2a"/>
+          <rect x="30" y="28" width="90" height="48" rx="6" fill="#2b171c" stroke="#ff6b6b"/>
+          <circle cx="50" cy="52" r="7" fill="#ff4d4f"/><circle cx="75" cy="52" r="7" fill="#f59f00"/><circle cx="100" cy="52" r="7" fill="#ff4d4f"/>
+          <text x="136" y="44" fill="#ff8787" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '⚡ FAULT: NO PE / RCD' : '⚡ 假地线 / 漏保或隔音缺失'}</text>
+          <text x="136" y="64" fill="#ffc9c9" font-size="10" font-family="monospace">${isEn ? 'Shock / Noise Hazard' : '红灯报警 · 触电或共振高危'}</text>
+        </svg>`;
+  }
+
+  // seepage_structure
+  return isStd
+    ? `<svg viewBox="0 0 280 104">
+        <rect width="280" height="104" fill="#0d1b2a"/>
+        <rect x="64" y="14" width="16" height="76" fill="#334155"/>
+        <line x1="61" y1="16" x2="61" y2="88" stroke="#20c997" stroke-width="5"/>
+        <text x="104" y="44" fill="#63e6be" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '✓ 1.8m SEAL & INTACT REBAR' : '✓ 1.8m满刷防水 + 主筋完整'}</text>
+        <text x="104" y="64" fill="#99e9f2" font-size="10" font-family="monospace">${isEn ? 'Dry Wall & Seismic Safe' : '背水面干燥 · 抗震结构合规'}</text>
+      </svg>`
+    : `<svg viewBox="0 0 280 104">
+        <rect width="280" height="104" fill="#0d1b2a"/>
+        <rect x="64" y="14" width="16" height="76" fill="#334155"/>
+        <line x1="61" y1="70" x2="61" y2="88" stroke="#ff922b" stroke-width="5"/>
+        <circle cx="92" cy="48" r="14" fill="#15aabf" opacity="0.45"/>
+        <text x="118" y="44" fill="#74c0fc" font-size="11" font-family="monospace" font-weight="bold">${isEn ? '⚠ SEEPAGE / CUT REBAR' : '⚠ 防水不足暗渗 / 破坏结构'}</text>
+        <text x="118" y="64" fill="#99e9f2" font-size="10" font-family="monospace">${isEn ? 'Wicks Through Masonry' : '水汽穿墙起皮或结构受损'}</text>
+      </svg>`;
+}
+
 function initStudioApp() {
   const urlParams = new URLSearchParams(window.location.search);
   const initialModeParam = urlParams.get('mode');
@@ -49,6 +154,7 @@ function initStudioApp() {
 
   const checklistStore = new ChecklistStore();
   const quizEngine = new DetectiveQuizEngine();
+  const soundFx = new LabSoundFX();
 
   const uiState = {
     lang: resolveInitialLang(),
@@ -59,6 +165,8 @@ function initStudioApp() {
     rightTab: 'dossier',
     selectedNodeId: resolvedStartNode,
     studioTheme: 'vellum',
+    wideStage: false,
+    roomTempC: 22,
     tourTimer: null,
     tourIndex: 0
   };
@@ -66,6 +174,8 @@ function initStudioApp() {
   checklistStore.setLang(uiState.lang);
 
   // DOM References
+  const workspaceGrid = document.getElementById('workspaceGrid');
+  const wideStageBtn = document.getElementById('wideStageBtn');
   const viewportContainer = document.getElementById('viewportContainer');
   const stagePane = document.getElementById('stagePane');
   const pinTooltip = document.getElementById('pinTooltip');
@@ -74,7 +184,6 @@ function initStudioApp() {
   const sealTopText = document.getElementById('sealTopText');
   const sealBotText = document.getElementById('sealBotText');
   const appMainTitle = document.getElementById('appMainTitle');
-  const appSubTitle = document.getElementById('appSubTitle');
   const modeSurfaceBtn = document.getElementById('modeSurfaceBtn');
   const modePlumbingBtn = document.getElementById('modePlumbingBtn');
   const modeHazardBtn = document.getElementById('modeHazardBtn');
@@ -102,6 +211,7 @@ function initStudioApp() {
   const cmpStandardBtn = document.getElementById('cmpStandardBtn');
   const camChips = document.querySelectorAll('.cam-chip[data-cam-zone]');
   const guidedTourBtn = document.getElementById('guidedTourBtn');
+  const soundMuteBtn = document.getElementById('soundMuteBtn');
   const camOverviewBtn = document.getElementById('camOverviewBtn');
   const camBathBtn = document.getElementById('camBathBtn');
   const camKitchenBtn = document.getElementById('camKitchenBtn');
@@ -110,6 +220,15 @@ function initStudioApp() {
   const legHigh = document.getElementById('legHigh');
   const legMed = document.getElementById('legMed');
   const legLow = document.getElementById('legLow');
+
+  // Stress-Test Dock DOM
+  const stressDockTitle = document.getElementById('stressDockTitle');
+  const stressFlushBtn = document.getElementById('stressFlushBtn');
+  const stressFlueBtn = document.getElementById('stressFlueBtn');
+  const stressTempLabel = document.getElementById('stressTempLabel');
+  const roomTempSlider = document.getElementById('roomTempSlider');
+  const roomTempVal = document.getElementById('roomTempVal');
+  const hchoGaugeBadge = document.getElementById('hchoGaugeBadge');
 
   const tabDossierBtn = document.getElementById('tabDossierBtn');
   const tabChecklistBtn = document.getElementById('tabChecklistBtn');
@@ -185,9 +304,13 @@ function initStudioApp() {
       initialCompareMode: 'defect',
       initialNodeId: uiState.selectedNodeId,
       flyOnInit: Boolean(explicitNodeParam),
-      onNodeSelect: (node) => {
+      onNodeSelect: (node, meta = {}) => {
         if (!node) return;
         uiState.selectedNodeId = node.id;
+
+        if (meta.spotTool) {
+          soundFx.playSpotTool(node.toolType, scene?.compareMode === 'standard');
+        }
 
         if (quizEngine.active) {
           quizEngine.submitNodeGuess(node.id, uiState.lang);
@@ -206,9 +329,9 @@ function initStudioApp() {
           pinTooltip.classList.remove('is-visible');
           return;
         }
-        const titleTxt = isEn() ? node.titleEn : node.title;
-        const sevTxt = isEn() ? node.severityEn : node.severity;
-        pinTooltip.innerHTML = `<strong>[${escapeHtml(node.code)}]</strong> ${escapeHtml(titleTxt)} · <em>${escapeHtml(sevTxt)}</em>`;
+        const titleTxt = isEn() ? node.shortTitleEn : node.shortTitle;
+        const tagTxt = isEn() ? node.microTagEn : node.microTag;
+        pinTooltip.innerHTML = `<strong>[${escapeHtml(node.code)}]</strong> ${escapeHtml(titleTxt)} · <em>${escapeHtml(tagTxt)}</em>`;
         pinTooltip.style.left = `${pos.x}px`;
         pinTooltip.style.top = `${pos.y}px`;
         pinTooltip.classList.add('is-visible');
@@ -221,6 +344,7 @@ function initStudioApp() {
         compareBtns.forEach((b) =>
           b.classList.toggle('is-active', b.dataset.compare === compareMode)
         );
+        syncHchoBadge();
         updateStageCaption(getNodeById(uiState.selectedNodeId));
       }
     });
@@ -232,6 +356,23 @@ function initStudioApp() {
     viewportContainer.innerHTML = `<div style="padding:24px;color:#e7f5ff;">WebGL 3D Notice: ${escapeHtml(err.message)}</div>`;
   }
 
+  function syncHchoBadge() {
+    const mode = scene ? scene.compareMode : 'defect';
+    const reading = computeFormaldehydeConcentration(uiState.roomTempC, mode);
+    roomTempVal.textContent = `${reading.tempC}°C`;
+    hchoGaugeBadge.setAttribute('data-level', reading.level);
+    if (reading.overLimit) {
+      hchoGaugeBadge.textContent = isEn()
+        ? `HCHO ${reading.mgPerM3} (${reading.ratio}x!)`
+        : `甲醛 ${reading.mgPerM3} (超${reading.ratio}倍!)`;
+    } else {
+      hchoGaugeBadge.textContent = isEn()
+        ? `HCHO ${reading.mgPerM3} OK`
+        : `甲醛 ${reading.mgPerM3} 达标`;
+    }
+    return reading;
+  }
+
   // Guided Full-Apartment X-Ray Tour Controller
   function stopGuidedTour(silent = false) {
     if (!uiState.tourTimer) return;
@@ -240,7 +381,7 @@ function initStudioApp() {
     guidedTourBtn.classList.remove('is-touring');
     guidedTourBtn.textContent = t().tourStartBtn;
     if (!silent) {
-      showToast(isEn() ? 'Guided X-Ray Tour paused.' : '已暂停全屋自动巡检漫游。');
+      showToast(isEn() ? 'Guided Tour paused.' : '已暂停自动巡检。');
     }
   }
 
@@ -249,7 +390,7 @@ function initStudioApp() {
     if (!stop || !scene) return;
     scene.setCompareMode(stop.compareMode);
     scene.setViewMode(stop.viewMode);
-    scene.selectNode(stop.nodeId, { fly: true });
+    scene.selectNode(stop.nodeId, { fly: true, spotTool: true });
     stageStatusCaption.textContent = isEn() ? stop.captionEn : stop.captionZh;
     uiState.tourIndex = (uiState.tourIndex + 1) % GUIDED_TOUR_STOPS.length;
   }
@@ -268,11 +409,6 @@ function initStudioApp() {
     guidedTourBtn.textContent = t().tourStopBtn;
     runTourStep();
     uiState.tourTimer = setInterval(runTourStep, 4500);
-    showToast(
-      isEn()
-        ? '▶ Guided X-Ray Tour: Bathroom -> Kitchen -> Flip-Rental Bedroom'
-        : '▶ 全屋自动透视巡检启动：卫生间沉箱 -> 厨房烟道 -> 串串房热力 -> 承重结构'
-    );
   }
 
   function updateStageCaption(node) {
@@ -280,12 +416,12 @@ function initStudioApp() {
     const isStd = scene && scene.compareMode === 'standard';
     if (isEn()) {
       stageStatusCaption.textContent = isStd
-        ? `✓ Code-Compliant Seal Active: [${node.code}] ${node.titleEn} (Particle Plume Contained)`
-        : `⚠ Live Defect Plume: [${node.code}] ${node.titleEn} (${node.zoneLabelEn})`;
+        ? `✓ [${node.code}] ${node.shortTitleEn} — Code Barrier Active`
+        : `⚠ [${node.code}] ${node.shortTitleEn} — Click pin to Spot-Test`;
     } else {
       stageStatusCaption.textContent = isStd
-        ? `✓ 标准合格构造对照：${node.code} ${node.title}（50mm水封/止逆/防水阻断流场已激活）`
-        : `⚠ 偷工减料缺陷实况：${node.code} ${node.title}（${node.zoneLabel} · 点击上方按钮可切换合格构造对比）`;
+        ? `✓ [${node.code}] ${node.shortTitle} · 合格阻断已生效`
+        : `⚠ [${node.code}] ${node.shortTitle} · 点击圆点触发 3D 点检`;
     }
   }
 
@@ -302,7 +438,7 @@ function initStudioApp() {
     checklistDrawer.hidden = !isCheck;
   }
 
-  // Sync Static UI Chrome & Filter Dropdowns for Active Language
+  // Sync UI Chrome for Active Language
   function syncLanguageChrome() {
     const dict = t();
     document.documentElement.lang = isEn() ? 'en' : 'zh-CN';
@@ -310,10 +446,10 @@ function initStudioApp() {
     sealTopText.textContent = dict.sealTop;
     sealBotText.textContent = dict.sealBot;
     appMainTitle.textContent = dict.appTitle;
-    appSubTitle.textContent = dict.appSubtitle;
     modeSurfaceBtn.textContent = dict.modeSurface;
     modePlumbingBtn.textContent = dict.modePlumbing;
     modeHazardBtn.textContent = dict.modeHazard;
+    wideStageBtn.textContent = uiState.wideStage ? dict.wideStageOn : dict.wideStageOff;
     checklistBtnText.textContent = dict.checklistBtn;
     quizToggleBtn.textContent = dict.quizBtn;
     contributeOpenBtn.textContent = dict.contributeBtn;
@@ -321,22 +457,23 @@ function initStudioApp() {
     studioThemeBtn.textContent =
       uiState.studioTheme === 'vellum' ? dict.themeNight : dict.themeDay;
 
-    searchKickerText.textContent = dict.searchKicker;
+    searchKickerText.textContent = isEn() ? 'SYMPTOM FILTER' : '症状反查';
     symptomSearchInput.placeholder = dict.searchPlaceholder;
     symptomChips.innerHTML = dict.quickChips
+      .slice(0, 6)
       .map(
         (c) =>
           `<button type="button" class="symptom-chip ${uiState.query === c.query ? 'is-active' : ''}" data-query="${escapeHtml(c.query)}">${escapeHtml(c.label)}</button>`
       )
       .join('');
 
-    zoneAllBtn.textContent = dict.zoneAll;
+    zoneAllBtn.textContent = isEn() ? 'All' : '全部';
     zoneBathBtn.textContent = dict.zoneBath;
     zoneKitchenBtn.textContent = dict.zoneKitchen;
-    zoneLivingBtn.textContent = dict.zoneLiving;
+    zoneLivingBtn.textContent = isEn() ? 'Living' : '客卧';
 
     const prevCat = uiState.category;
-    categorySelect.innerHTML = `<option value="all">${escapeHtml(dict.catAll)}</option>`;
+    categorySelect.innerHTML = `<option value="all">${escapeHtml(isEn() ? 'All Categories' : '全部工程类别')}</option>`;
     for (const cat of CATEGORIES) {
       const count = ENRICHED_NODES.filter((n) => n.category === cat.id).length;
       const opt = document.createElement('option');
@@ -349,7 +486,7 @@ function initStudioApp() {
     const prevSev = uiState.severity;
     const sevLevels = ['致命一票否决', '高危隐患', '中度烦心', '低成本可修'];
     severitySelect.innerHTML =
-      `<option value="all">${escapeHtml(dict.sevAll)}</option>` +
+      `<option value="all">${escapeHtml(isEn() ? 'All Risk' : '全部等级')}</option>` +
       sevLevels
         .map(
           (sv) =>
@@ -359,20 +496,25 @@ function initStudioApp() {
     severitySelect.value = prevSev;
 
     guidedTourBtn.textContent = uiState.tourTimer ? dict.tourStopBtn : dict.tourStartBtn;
-    camOverviewBtn.textContent = dict.camOverview;
-    camBathBtn.textContent = dict.camBath;
-    camKitchenBtn.textContent = dict.camKitchen;
-    camLivingBtn.textContent = dict.camLiving;
+    camOverviewBtn.textContent = isEn() ? 'All' : '全景';
+    camBathBtn.textContent = dict.zoneBath;
+    camKitchenBtn.textContent = dict.zoneKitchen;
+    camLivingBtn.textContent = isEn() ? 'Living' : '客卧';
     legVeto.textContent = dict.legendVeto;
     legHigh.textContent = dict.legendHigh;
     legMed.textContent = dict.legendMed;
     legLow.textContent = dict.legendLow;
 
+    stressDockTitle.textContent = dict.stressDockTitle;
+    stressFlushBtn.textContent = dict.stressFlushBtn;
+    stressFlueBtn.textContent = dict.stressFlueBtn;
+    stressTempLabel.textContent = dict.stressTempLabel;
+
     cmpDefectBtn.textContent = dict.compareDefect;
     cmpStandardBtn.textContent = dict.compareStandard;
 
-    tabDossierBtn.textContent = dict.tabDossier;
-    tabChecklistBtn.textContent = dict.tabChecklist;
+    tabDossierBtn.textContent = isEn() ? '🔍 Spot-Inspect' : '🔍 节点点检';
+    tabChecklistBtn.textContent = isEn() ? '📋 Scorecard' : '📋 15分钟打勾单';
     scoreKickerText.textContent = dict.scoreKicker;
     houseNameInput.placeholder = dict.housePlaceholder;
     exportPosterBtn.textContent = dict.exportPoster;
@@ -388,6 +530,7 @@ function initStudioApp() {
     contribModalTitle.textContent = dict.contribModalTitle;
     contribModalSub.textContent = dict.contribModalSub;
 
+    syncHchoBadge();
     renderDirectory();
     renderDossier();
     renderChecklistDrawer();
@@ -395,7 +538,7 @@ function initStudioApp() {
     updateStageCaption(getNodeById(uiState.selectedNodeId));
   }
 
-  // Render Left Directory List
+  // Render Ultra-Compact Single-Row Left Directory List
   function renderDirectory() {
     const dict = t();
     const matches = searchNodesBySymptom(uiState.query, {
@@ -404,7 +547,7 @@ function initStudioApp() {
       severity: uiState.severity
     });
 
-    nodeCountLabel.textContent = `${matches.length} / ${ENRICHED_NODES.length} ${dict.nodeCountSuffix}`;
+    nodeCountLabel.textContent = `${matches.length} / ${ENRICHED_NODES.length}`;
     if (scene) {
       const allUnfiltered =
         !uiState.query &&
@@ -418,7 +561,6 @@ function initStudioApp() {
       nodeDirectoryList.innerHTML = `
         <div class="dossier-block">
           <div class="block-label">${escapeHtml(dict.noMatchTitle)}</div>
-          <p>${escapeHtml(dict.noMatchBody)}</p>
         </div>
       `;
       return;
@@ -428,41 +570,35 @@ function initStudioApp() {
       .map((n) => {
         const isSel = n.id === uiState.selectedNodeId;
         const status = checklistStore.getNodeStatus(n.id);
-        const statusPill =
+        const shortTxt = isEn() ? n.shortTitleEn : n.shortTitle;
+        const tagTxt =
           status === 'defect'
-            ? `<span class="check-mark-pill is-defect">⚠ ${escapeHtml(dict.miniDefect)}</span>`
+            ? '⚠'
             : status === 'pass'
-              ? `<span class="check-mark-pill is-pass">✓ ${escapeHtml(dict.miniPass)}</span>`
-              : '';
-        const zoneTxt = isEn() ? n.zoneLabelEn : n.zoneLabel;
-        const sevTxt = isEn() ? n.severityEn : n.severity;
-        const titleTxt = isEn() ? n.titleEn : n.title;
-        const catTxt = isEn() ? n.categoryLabelEn : n.categoryLabel;
+              ? '✓'
+              : isEn()
+                ? n.microTagEn
+                : n.microTag;
 
         return `
           <button
             type="button"
-            class="node-card ${isSel ? 'is-selected' : ''}"
+            class="node-row-compact ${isSel ? 'is-selected' : ''}"
             data-node-id="${escapeHtml(n.id)}"
             data-severity="${escapeHtml(n.severityId)}"
             role="listitem"
           >
-            <div class="node-card-top">
-              <span class="node-code">${escapeHtml(n.code)} · ${escapeHtml(zoneTxt)}</span>
-              <span class="severity-badge" data-sev="${escapeHtml(n.severity)}">${escapeHtml(sevTxt)}</span>
-            </div>
-            <div class="node-card-title">${escapeHtml(titleTxt)}</div>
-            <div class="node-card-meta">
-              <span>${escapeHtml(catTxt)}</span>
-              ${statusPill}
-            </div>
+            <span class="sev-dot" data-sev="${escapeHtml(n.severityId)}"></span>
+            <span class="row-code">${escapeHtml(n.code)}</span>
+            <span class="row-short-title">${escapeHtml(shortTxt)}</span>
+            <span class="row-micro-tag">${escapeHtml(tagTxt)}</span>
           </button>
         `;
       })
       .join('');
   }
 
-  // Render Right Node Dossier
+  // Render Low-Text Tactile Sandbox Right Panel
   function renderDossier() {
     const dict = t();
     const node = getNodeById(uiState.selectedNodeId) || ENRICHED_NODES[0];
@@ -470,10 +606,11 @@ function initStudioApp() {
     const isStandardMode = scene && scene.compareMode === 'standard';
 
     const zoneTxt = isEn() ? node.zoneLabelEn : node.zoneLabel;
-    const catTxt = isEn() ? node.categoryLabelEn : node.categoryLabel;
     const sevTxt = isEn() ? node.severityEn : node.severity;
-    const mainTitle = isEn() ? node.titleEn : node.title;
-    const subTitle = isEn() ? node.title : node.titleEn;
+    const mainTitle = isEn() ? node.shortTitleEn : node.shortTitle;
+    const pills = isEn() ? node.actionPillsEn : node.actionPills;
+    const stepLabels = isEn() ? ['SPOT', 'RISK', 'FIX'] : ['点检', '症结', '处方'];
+
     const inspectTxt = isEn() ? node.inspect30sEn : node.inspect30s;
     const mechTxt = isEn() ? node.mechanismEn : node.mechanism;
     const stdTxt = isEn() ? node.standardSpecEn : node.standardSpec;
@@ -481,16 +618,14 @@ function initStudioApp() {
     const costTxt = isEn() ? node.estimatedCostEn : node.estimatedCost;
 
     dossierBody.innerHTML = `
-      <div class="dossier-header-card">
+      <div class="dossier-header-card" style="padding:10px 11px;margin-bottom:10px;">
         <div class="dossier-top-meta">
-          <span class="dossier-code-zone">[${escapeHtml(node.code)}] ${escapeHtml(zoneTxt)} · ${escapeHtml(catTxt)}</span>
+          <span class="dossier-code-zone">[${escapeHtml(node.code)}] ${escapeHtml(zoneTxt)}</span>
           <span class="severity-badge" data-sev="${escapeHtml(node.severity)}">${escapeHtml(sevTxt)}</span>
         </div>
-        <h2 class="dossier-title">${escapeHtml(mainTitle)}</h2>
-        <div class="dossier-title-en">${escapeHtml(subTitle)}</div>
-        ${node.hotTopic ? `<div class="hot-topic-tag">🔥 ${escapeHtml(node.hotTopic)}</div>` : ''}
+        <h2 class="dossier-title" style="font-size:15.5px;margin-bottom:6px;">${escapeHtml(mainTitle)}</h2>
 
-        <div class="quick-mark-row">
+        <div class="quick-mark-row" style="padding-top:6px;">
           <button
             type="button"
             class="mark-btn mark-defect ${checkStatus === 'defect' ? 'is-active' : ''}"
@@ -508,59 +643,69 @@ function initStudioApp() {
         </div>
       </div>
 
-      <div class="dossier-block is-highlight">
-        <div class="block-label">
-          <span>${escapeHtml(dict.secTest)}</span>
-          <span>⏱ 30s TEST</span>
+      <!-- 1. Interactive Blueprint Schematic & 3D Spot-Test Controls -->
+      <div class="sandbox-card">
+        <div class="schematic-box">
+          ${buildBlueprintSchematicSvg(node, isStandardMode, isEn())}
         </div>
-        <p>${escapeHtml(inspectTxt)}</p>
-      </div>
-
-      <div class="dossier-block">
-        <div class="block-label">
-          <span>${escapeHtml(dict.secPhysics)}</span>
-          <span>PHYSICS</span>
-        </div>
-        <p>${escapeHtml(mechTxt)}</p>
-      </div>
-
-      <div class="dossier-block is-standard">
-        <div class="block-label">
-          <span>${escapeHtml(dict.secStandard)}</span>
-          <button type="button" class="inline-link-btn" id="dossierToggleCompareBtn">
+        <div class="sandbox-btn-grid">
+          <button type="button" class="sandbox-ctrl-btn is-spot" id="spotInspectBtn">
+            ${escapeHtml(dict.spotToolBtn)}
+          </button>
+          <button
+            type="button"
+            class="sandbox-ctrl-btn ${isStandardMode ? 'is-std-on' : 'is-def-on'}"
+            id="dossierToggleCompareBtn"
+          >
             ${escapeHtml(isStandardMode ? dict.btnShowDefect : dict.btnShowBarrier)}
           </button>
         </div>
-        <p>${escapeHtml(stdTxt)}</p>
       </div>
 
-      <div class="dossier-block is-fix">
-        <div class="block-label">
-          <span>${escapeHtml(dict.secFix)}</span>
-          <span>REMEDY</span>
-        </div>
-        <p>${escapeHtml(fixTxt)}</p>
-        <div class="cost-banner">${escapeHtml(dict.costPrefix)}${escapeHtml(costTxt)}</div>
+      <!-- 2. 3 Compact Visual Action Pills -->
+      <div class="action-pills-stack">
+        ${pills
+          .map(
+            (p, idx) => `
+          <div class="visual-action-pill">
+            <span>${escapeHtml(p)}</span>
+            <span class="pill-step-tag">${escapeHtml(stepLabels[idx] || '')}</span>
+          </div>`
+          )
+          .join('')}
       </div>
+
+      <!-- 3. Collapsed Physics & Building Code Prose -->
+      <details class="prose-drawer">
+        <summary>${escapeHtml(dict.detailsToggle)}</summary>
+        <div class="prose-mini-sec"><strong>30s:</strong> ${escapeHtml(inspectTxt)}</div>
+        <div class="prose-mini-sec"><strong>Physics:</strong> ${escapeHtml(mechTxt)}</div>
+        <div class="prose-mini-sec"><strong>Code:</strong> ${escapeHtml(stdTxt)}</div>
+        <div class="prose-mini-sec"><strong>Fix (${escapeHtml(costTxt)}):</strong> ${escapeHtml(fixTxt)}</div>
+      </details>
     `;
 
     dossierBody.querySelectorAll('[data-dossier-mark]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const mark = btn.getAttribute('data-dossier-mark');
-        checklistStore.setNodeStatus(node.id, mark);
-        showToast(
-          isEn()
-            ? `Updated viewing scorecard for [${node.code}]`
-            : `已更新看房打勾清单：${node.code} ${node.title}`
-        );
+        checklistStore.setNodeStatus(node.id, btn.getAttribute('data-dossier-mark'));
       });
     });
+
+    const spotInspectBtn = document.getElementById('spotInspectBtn');
+    if (spotInspectBtn && scene) {
+      spotInspectBtn.addEventListener('click', () => {
+        stopGuidedTour(true);
+        scene.selectNode(node.id, { fly: true, autoSwitchView: true, spotTool: true });
+      });
+    }
 
     const toggleCompareBtn = document.getElementById('dossierToggleCompareBtn');
     if (toggleCompareBtn && scene) {
       toggleCompareBtn.addEventListener('click', () => {
         stopGuidedTour(true);
-        scene.setCompareMode(scene.compareMode === 'standard' ? 'defect' : 'standard');
+        const nextMode = scene.compareMode === 'standard' ? 'defect' : 'standard';
+        scene.setCompareMode(nextMode);
+        soundFx.playSpotTool(node.toolType, nextMode === 'standard');
         renderDossier();
       });
     }
@@ -571,13 +716,13 @@ function initStudioApp() {
     const dict = t();
     const report = checklistStore.getReport(uiState.lang);
 
-    headerScorePill.textContent = `${report.score}${dict.scoreUnit} · ${report.grade}`;
+    headerScorePill.textContent = `${report.score} · ${report.grade}`;
     headerScorePill.style.color = report.verdictColor;
 
     if (document.activeElement !== houseNameInput) {
       houseNameInput.value = checklistStore.houseName;
     }
-    checkedProgressText.textContent = dict.checkedProgress(report.checkedCount, report.totalCount);
+    checkedProgressText.textContent = `${report.checkedCount} / ${report.totalCount}`;
     scoreNumberDisplay.textContent = String(report.score);
     scoreNumberDisplay.style.color = report.verdictColor;
     gradeStampDisplay.textContent = `GRADE ${report.grade}`;
@@ -593,13 +738,11 @@ function initStudioApp() {
       const rowsHtml = catNodes
         .map((n) => {
           const st = checklistStore.getNodeStatus(n.id);
-          const titleTxt = isEn() ? n.titleEn : n.title;
-          const sevTxt = isEn() ? n.severityEn : n.severity;
+          const titleTxt = isEn() ? n.shortTitleEn : n.shortTitle;
           return `
             <div class="checklist-row">
               <div class="checklist-row-label" data-jump-node="${escapeHtml(n.id)}">
                 <strong>[${escapeHtml(n.code)}]</strong> ${escapeHtml(titleTxt)}
-                <span class="severity-badge" data-sev="${escapeHtml(n.severity)}" style="margin-left:4px;">${escapeHtml(sevTxt)}</span>
               </div>
               <div class="checklist-mini-btns">
                 <button
@@ -629,18 +772,15 @@ function initStudioApp() {
     }).join('');
   }
 
-  // Render Blind-Test Detective Quiz HUD
   function renderQuizHud() {
     const st = quizEngine.getState();
     quizToggleBtn.classList.toggle('is-active', st.active);
     quizHudPanel.classList.toggle('is-open', st.active);
     if (!st.active || !st.quiz) return;
 
-    const solvedTag = st.isCurrentSolved ? (isEn() ? '✓ SOLVED' : '✓已破案') : '';
-    quizCaseBadge.textContent = `${st.quiz.caseCode} / 0${st.totalCases} ${solvedTag}`;
-    quizScoreStat.textContent = isEn()
-      ? `Score ${st.totalScore} · Accuracy ${st.accuracyPercent}%`
-      : `总分 ${st.totalScore} · 准确率 ${st.accuracyPercent}%`;
+    const solvedTag = st.isCurrentSolved ? '✓' : '';
+    quizCaseBadge.textContent = `${st.quiz.caseCode}/0${st.totalCases} ${solvedTag}`;
+    quizScoreStat.textContent = `${st.totalScore} pts · ${st.accuracyPercent}%`;
     quizTitle.textContent = isEn() ? st.quiz.titleEn : st.quiz.title;
     quizPrompt.textContent = isEn() ? st.quiz.promptEn : st.quiz.prompt;
     const tags = isEn() ? st.quiz.clueTagsEn : st.quiz.clueTags;
@@ -651,25 +791,13 @@ function initStudioApp() {
     if (st.lastFeedback) {
       quizFeedbackBox.hidden = false;
       quizFeedbackBox.className = `quiz-feedback-box ${st.lastFeedback.correct ? 'is-correct' : 'is-wrong'}`;
-      const prefix = st.lastFeedback.correct
-        ? isEn()
-          ? '🎯 Solved: '
-          : '🎯 破案成功：'
-        : isEn()
-          ? '🔎 Keep Inspecting: '
-          : '🔎 继续排查：';
       const msg = isEn() ? st.lastFeedback.messageEn : st.lastFeedback.message;
-      const exp = isEn() ? st.lastFeedback.explanationEn : st.lastFeedback.explanation;
-      quizFeedbackBox.innerHTML = `
-        <strong>${escapeHtml(prefix)}${escapeHtml(msg)}</strong>
-        <div style="margin-top:4px;">${escapeHtml(exp)}</div>
-      `;
+      quizFeedbackBox.innerHTML = `<strong>${st.lastFeedback.correct ? '🎯 ' : '🔎 '}${escapeHtml(msg)}</strong>`;
     } else {
       quizFeedbackBox.hidden = true;
     }
   }
 
-  // Contributor Wizard Live Preview Updater
   function updateContributorPreview() {
     const draft = buildContributedNodeDraft({
       zone: cfZone.value,
@@ -689,8 +817,81 @@ function initStudioApp() {
   }
 
   // =========================================================================
-  // Event Listeners
+  // Event Listeners (Including New Hands-On 3D Physics Stress Tests!)
   // =========================================================================
+  wideStageBtn.addEventListener('click', () => {
+    uiState.wideStage = !uiState.wideStage;
+    workspaceGrid.classList.toggle('is-wide-stage', uiState.wideStage);
+    wideStageBtn.classList.toggle('is-active', uiState.wideStage);
+    wideStageBtn.textContent = uiState.wideStage ? t().wideStageOn : t().wideStageOff;
+    setTimeout(() => {
+      if (scene) scene.resize();
+    }, 240);
+  });
+
+  soundMuteBtn.addEventListener('click', () => {
+    const muted = soundFx.toggleMute();
+    soundMuteBtn.textContent = muted ? '🔇' : '🔊';
+  });
+
+  // 1. Upstairs Toilet Flush Siphon Stress Test
+  stressFlushBtn.addEventListener('click', () => {
+    stopGuidedTour(true);
+    if (!scene) return;
+    const isStd = scene.compareMode === 'standard';
+    scene.triggerFlushSiphon();
+    soundFx.playFlushSiphon(isStd);
+    stressFlushBtn.classList.add('is-pulsing');
+    setTimeout(() => stressFlushBtn.classList.remove('is-pulsing'), 1800);
+
+    stageStatusCaption.textContent = isStd
+      ? isEn()
+        ? '✓ SIPHON TEST: -420 Pa Suction Held by 50mm Water Traps — 0% Sewer Gas Leak!'
+        : '✓ 冲水虹吸实测：-420 Pa 负压下 50mm 深水封稳固阻断 · 0 沼气外溢！'
+      : isEn()
+        ? '⚠ SIPHON FAILURE: -420 Pa Stack Suction Pulled Traps Dry — H2S Bursting Out!'
+        : '⚠ 冲水虹吸破封：立管负压瞬间抽干浅水封 · 厨卫沼气多点喷涌！（切右侧标准模式再试）';
+  });
+
+  // 2. Neighbor Wok Smoke Public Flue Surge Stress Test
+  stressFlueBtn.addEventListener('click', () => {
+    stopGuidedTour(true);
+    if (!scene) return;
+    const isStd = scene.compareMode === 'standard';
+    scene.triggerFlueSmokeSurge();
+    soundFx.playFlueWhoosh(isStd);
+    stressFlueBtn.classList.add('is-pulsing');
+    setTimeout(() => stressFlueBtn.classList.remove('is-pulsing'), 1800);
+
+    stageStatusCaption.textContent = isStd
+      ? isEn()
+        ? '✓ FLUE TEST: +380 Pa Peak Smoke Blocked by Spring Metal Check Damper!'
+        : '✓ 晚高峰排烟实测：金属止逆阀啪嗒闭合锁死 · 邻家辣椒油烟 0 倒灌！'
+      : isEn()
+        ? '⚠ FLUE BACKFLOW: +380 Pa Neighbor Wok Smoke Blasting Into Kitchen Plenum!'
+        : '⚠ 烟道倒灌实况：+380 Pa 高压油烟顺无阀墙洞灌满厨房！（切标准模式听阀门闭合）';
+  });
+
+  // 3. Closed-Room Temperature Formaldehyde Off-Gassing Slider (16°C -> 38°C)
+  roomTempSlider.addEventListener('input', () => {
+    stopGuidedTour(true);
+    uiState.roomTempC = Number(roomTempSlider.value);
+    const reading = scene
+      ? scene.setRoomTemperature(uiState.roomTempC, { autoHazardView: true })
+      : computeFormaldehydeConcentration(uiState.roomTempC, 'defect');
+    syncHchoBadge();
+    if (reading.overLimit) {
+      soundFx.playThermalTick(reading.ratio);
+    }
+    stageStatusCaption.textContent = reading.overLimit
+      ? isEn()
+        ? `☣ ${reading.tempC}°C Closed Room: HCHO ${reading.mgPerM3} mg/m³ (${reading.ratio}x over 0.08 limit!)`
+        : `☣ 关窗 ${reading.tempC}°C 实测：串串房板材甲醛飙至 ${reading.mgPerM3} mg/m³（超国标 ${reading.ratio} 倍！）`
+      : isEn()
+        ? `✓ ${reading.tempC}°C Closed Room: HCHO ${reading.mgPerM3} mg/m³ (Within ≤0.08 Safe Limit)`
+        : `✓ 关窗 ${reading.tempC}°C 实测：室内甲醛 ${reading.mgPerM3} mg/m³（符合 ≤0.08 安全国标）`;
+  });
+
   langToggleBtn.addEventListener('click', () => {
     uiState.lang = uiState.lang === 'zh' ? 'en' : 'zh';
     checklistStore.setLang(uiState.lang);
@@ -703,11 +904,6 @@ function initStudioApp() {
       // Ignore history/storage restrictions
     }
     syncLanguageChrome();
-    showToast(
-      isEn()
-        ? 'Switched to English UI (?lang=en)'
-        : '已切换为简体中文界面 (?lang=zh)'
-    );
   });
 
   guidedTourBtn.addEventListener('click', toggleGuidedTour);
@@ -748,7 +944,7 @@ function initStudioApp() {
       severity: uiState.severity
     })[0];
     if (firstHit && scene) {
-      scene.selectNode(firstHit.id, { fly: true, autoSwitchView: true });
+      scene.selectNode(firstHit.id, { fly: true, autoSwitchView: true, spotTool: true });
     }
   });
 
@@ -778,13 +974,17 @@ function initStudioApp() {
   });
 
   nodeDirectoryList.addEventListener('click', (e) => {
-    const card = e.target.closest('.node-card');
+    const card = e.target.closest('.node-row-compact');
     if (!card) return;
     stopGuidedTour(true);
     const nodeId = card.dataset.nodeId;
     uiState.selectedNodeId = nodeId;
     if (scene) {
-      scene.selectNode(nodeId, { fly: true, autoSwitchView: !quizEngine.active });
+      scene.selectNode(nodeId, {
+        fly: true,
+        autoSwitchView: !quizEngine.active,
+        spotTool: true
+      });
     } else {
       renderDirectory();
       renderDossier();
@@ -794,8 +994,7 @@ function initStudioApp() {
   modeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       stopGuidedTour(true);
-      const m = btn.dataset.viewMode;
-      if (scene) scene.setViewMode(m);
+      if (scene) scene.setViewMode(btn.dataset.viewMode);
     });
   });
 
@@ -805,6 +1004,8 @@ function initStudioApp() {
       const c = btn.dataset.compare;
       if (scene) {
         scene.setCompareMode(c);
+        const curNode = getNodeById(uiState.selectedNodeId);
+        if (curNode) soundFx.playSpotTool(curNode.toolType, c === 'standard');
         renderDossier();
       }
     });
@@ -822,10 +1023,10 @@ function initStudioApp() {
   tabDossierBtn.addEventListener('click', () => setRightTab('dossier'));
   tabChecklistBtn.addEventListener('click', () => setRightTab('checklist'));
   checklistHeaderBtn.addEventListener('click', () => {
+    if (uiState.wideStage) wideStageBtn.click();
     setRightTab(uiState.rightTab === 'checklist' ? 'dossier' : 'checklist');
   });
 
-  // Checklist Drawer & 2x Retina PNG Poster Export
   houseNameInput.addEventListener('input', () => {
     checklistStore.setHouseName(houseNameInput.value);
   });
@@ -844,7 +1045,7 @@ function initStudioApp() {
       stopGuidedTour(true);
       const nid = jumpEl.getAttribute('data-jump-node');
       uiState.selectedNodeId = nid;
-      if (scene) scene.selectNode(nid, { fly: true, autoSwitchView: true });
+      if (scene) scene.selectNode(nid, { fly: true, autoSwitchView: true, spotTool: true });
       renderDirectory();
       renderDossier();
     }
@@ -860,24 +1061,16 @@ function initStudioApp() {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    showToast(
-      isEn()
-        ? '🖼️ Exported 2x Retina PNG Inspection Scorecard!'
-        : '🖼️ 已导出 2x 高清蓝图看房体检海报 (PNG)，可直接分享至小红书/微信！'
-    );
+    showToast(isEn() ? '🖼️ Exported 2x PNG Scorecard!' : '🖼️ 已导出 2x 高清体检海报 (PNG)！');
   });
 
   copyReportBtn.addEventListener('click', async () => {
     const report = checklistStore.getReport(uiState.lang);
     try {
       await navigator.clipboard.writeText(report.plainTextReport);
-      showToast(
-        isEn()
-          ? 'Copied plain-text inspection report to clipboard!'
-          : '已复制纯文本看房报告，可直接粘贴发给家人或中介议价！'
-      );
+      showToast(isEn() ? 'Copied report!' : '已复制看房报告！');
     } catch {
-      showToast(isEn() ? 'Clipboard restricted — use Save .txt' : '复制受限，请点击导出 .txt');
+      showToast(isEn() ? 'Use Save .txt' : '请点击导出 .txt');
     }
   });
 
@@ -892,12 +1085,10 @@ function initStudioApp() {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast(isEn() ? 'Saved .txt inspection report!' : '已导出 .txt 看房排查报告！');
   });
 
   resetChecklistBtn.addEventListener('click', () => {
     checklistStore.resetAll();
-    showToast(isEn() ? 'Scorecard reset.' : '已重置15分钟看房打勾记录。');
   });
 
   checklistStore.subscribe(() => {
@@ -906,7 +1097,6 @@ function initStudioApp() {
     renderChecklistDrawer();
   });
 
-  // Quiz Controls
   quizToggleBtn.addEventListener('click', () => {
     stopGuidedTour(true);
     if (quizEngine.active) {
@@ -917,11 +1107,6 @@ function initStudioApp() {
         scene.setCompareMode('defect');
         scene.resetOverview();
       }
-      showToast(
-        isEn()
-          ? '🕵️ Detective Quiz: Read the clues and click the culprit pin in 3D!'
-          : '🕵️ 验房侦探盲测开启：阅读题干线索，直接在3D房间点击可疑节点！'
-      );
     }
     renderQuizHud();
   });
@@ -952,7 +1137,6 @@ function initStudioApp() {
     renderQuizHud();
   });
 
-  // Contributor & Fork Wizard Modal Controls
   contributeOpenBtn.addEventListener('click', () => {
     updateContributorPreview();
     contributeModal.hidden = false;
@@ -974,17 +1158,12 @@ function initStudioApp() {
     const draft = updateContributorPreview();
     try {
       await navigator.clipboard.writeText(draft.jsonSnippet);
-      showToast(
-        isEn()
-          ? 'Copied valid node JSON! Click Fork & Edit nodes.js to submit PR.'
-          : '已复制标准 JSON 节点！可点击右侧按钮 Fork 编辑 nodes.js 提 PR。'
-      );
+      showToast(isEn() ? 'Copied JSON!' : '已复制标准 JSON！');
     } catch {
-      showToast('Copy failed — select JSON from preview box.');
+      showToast('Copy failed');
     }
   });
 
-  // Studio Vellum / Blueprint Dark Theme Toggle
   studioThemeBtn.addEventListener('click', () => {
     uiState.studioTheme = uiState.studioTheme === 'vellum' ? 'blueprint' : 'vellum';
     document.documentElement.setAttribute('data-studio-theme', uiState.studioTheme);

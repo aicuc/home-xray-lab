@@ -2,6 +2,7 @@ import * as T from '../vendor/three.module.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { buildApartmentModel } from './apartment-model.js';
 import { FlowParticleSystem } from './flow-particles.js';
+import { StressEffectsSystem } from './stress-effects.js';
 import { ENRICHED_NODES, ZONES, getNodeById } from '../data/index.js';
 
 const DEFAULT_CAMERA_POS = [6.9, 5.6, 7.2];
@@ -135,6 +136,10 @@ export class HomeXrayScene {
     this.particles = new FlowParticleSystem();
     this.particles.setCompareMode(this.compareMode);
     this.scene.add(this.particles.group);
+
+    this.stressEffects = new StressEffectsSystem();
+    this.stressEffects.setCompareMode(this.compareMode);
+    this.scene.add(this.stressEffects.group);
 
     // 38 Interactive Architectural Hotspot Beacons
     this.pinGroup = new T.Group();
@@ -301,7 +306,7 @@ export class HomeXrayScene {
       });
 
       if (hit) {
-        this.selectNode(hit.object.userData.nodeId, { fly: true });
+        this.selectNode(hit.object.userData.nodeId, { fly: true, spotTool: true });
       }
     };
 
@@ -348,6 +353,7 @@ export class HomeXrayScene {
     this.compareMode = mode === 'standard' ? 'standard' : 'defect';
     this.apartment.setCompareMode(this.compareMode);
     this.particles.setCompareMode(this.compareMode);
+    this.stressEffects.setCompareMode(this.compareMode);
 
     // Update pin visual color to reflect defect vs standard verification
     const isStandard = this.compareMode === 'standard';
@@ -381,7 +387,7 @@ export class HomeXrayScene {
   }
 
   selectNode(idOrCode, opts = {}) {
-    const { fly = true, silent = false, autoSwitchView = false } = opts;
+    const { fly = true, silent = false, autoSwitchView = false, spotTool = false } = opts;
     if (!idOrCode) {
       this.selectedNode = null;
       this.reticle.visible = false;
@@ -401,6 +407,10 @@ export class HomeXrayScene {
     this.reticle.visible = true;
     this.particles.setTargetNode(node);
 
+    if (spotTool) {
+      this.stressEffects.triggerSpotTool(node);
+    }
+
     if (autoSwitchView && node.recommendedView && node.recommendedView !== this.viewMode) {
       this.setViewMode(node.recommendedView);
     }
@@ -410,8 +420,38 @@ export class HomeXrayScene {
     }
 
     if (!silent && this.options.onNodeSelect) {
-      this.options.onNodeSelect(node);
+      this.options.onNodeSelect(node, { spotTool });
     }
+    return node;
+  }
+
+  triggerFlushSiphon() {
+    if (this.viewMode === 'surface') this.setViewMode('plumbing');
+    this.flyTo([-1.15, 2.55, 1.35], [-3.2, 0.95, -1.55], 650);
+    this.stressEffects.triggerFlushSiphon();
+  }
+
+  triggerFlueSmokeSurge() {
+    if (this.viewMode === 'surface') this.setViewMode('plumbing');
+    this.flyTo([0.95, 2.75, 0.45], [-0.55, 2.15, -2.25], 650);
+    this.stressEffects.triggerFlueSmokeSurge();
+  }
+
+  setRoomTemperature(tempC, opts = {}) {
+    if (opts.autoHazardView && tempC >= 25 && this.viewMode !== 'hazard') {
+      this.setViewMode('hazard');
+      this.flyTo([0.95, 2.25, 2.65], [3.15, 1.05, -0.55], 650);
+    }
+    return this.stressEffects.setRoomTemperature(tempC);
+  }
+
+  triggerSpotInspection(idOrNode) {
+    const node =
+      typeof idOrNode === 'string'
+        ? getNodeById(idOrNode)
+        : idOrNode || this.selectedNode;
+    if (!node) return null;
+    this.stressEffects.triggerSpotTool(node);
     return node;
   }
 
@@ -497,8 +537,9 @@ export class HomeXrayScene {
       this.reticle.scale.setScalar(rScale);
     }
 
-    // Update 3D odor / smoke / formaldehyde / water particle stream
+    // Update 3D odor / smoke / formaldehyde / water particle stream & stress FX
     this.particles.update(dt);
+    this.stressEffects.update(dt, this.camera.position);
 
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
@@ -521,6 +562,7 @@ export class HomeXrayScene {
 
     this.apartment.dispose();
     this.particles.dispose();
+    this.stressEffects.dispose();
 
     this.pinGroup.traverse((obj) => {
       if (obj.geometry) obj.geometry.dispose();

@@ -18,8 +18,11 @@ import {
   searchNodesBySymptom,
   computeHouseHealthReport,
   buildContributedNodeDraft,
+  computeFormaldehydeConcentration,
   ChecklistStore,
   DetectiveQuizEngine,
+  LabSoundFX,
+  StressEffectsSystem,
   buildApartmentModel,
   FlowParticleSystem,
   TAG_NAME
@@ -137,8 +140,24 @@ test('Zero-Code Contributor Wizard & Guided X-Ray Tour stops generate valid payl
   }
 });
 
-test('Three.js procedural apartment model, particle stream barrier, and Web Component tag export cleanly', () => {
+test('Three.js procedural apartment model, particle stream barrier, stress simulators, and Web Component tag export cleanly', () => {
   assert.equal(TAG_NAME, 'home-xray-lab');
+
+  // Verify compact action pills & short titles on all 38 nodes
+  for (const n of ENRICHED_NODES) {
+    assert.equal(n.actionPills.length, 3, `Node ${n.id} should have 3 compact Chinese action pills`);
+    assert.equal(n.actionPillsEn.length, 3, `Node ${n.id} should have 3 compact English action pills`);
+    assert.ok(n.shortTitle.length <= 16, `Node ${n.id} shortTitle should stay concise`);
+  }
+
+  // Verify Arrhenius formaldehyde thermal physics curve (16°C -> 38°C)
+  const coolDefect = computeFormaldehydeConcentration(18, 'defect');
+  const hotDefect = computeFormaldehydeConcentration(35, 'defect');
+  const hotStandard = computeFormaldehydeConcentration(35, 'standard');
+  assert.equal(coolDefect.overLimit, false);
+  assert.equal(hotDefect.overLimit, true);
+  assert.ok(hotDefect.mgPerM3 > 0.3 && hotDefect.ratio >= 4.0);
+  assert.equal(hotStandard.overLimit, false);
 
   const apt = buildApartmentModel();
   apt.setViewMode('hazard');
@@ -152,6 +171,22 @@ test('Three.js procedural apartment model, particle stream barrier, and Web Comp
   particles.update(0.16);
   assert.equal(particles.barrierRing.visible, true);
 
+  // Verify 3D StressEffectsSystem triggers & updates cleanly
+  const stress = new StressEffectsSystem();
+  stress.triggerFlushSiphon();
+  stress.triggerFlueSmokeSurge();
+  stress.setRoomTemperature(34);
+  stress.triggerSpotTool(ENRICHED_NODES[0]);
+  stress.update(0.2);
+  assert.equal(stress.hchoPoints.visible, true);
+  stress.setCompareMode('standard');
+  stress.update(0.2);
+  assert.equal(stress.hchoPoints.visible, false);
+
+  const sfx = new LabSoundFX();
+  assert.equal(sfx.toggleMute(), true);
+
+  stress.dispose();
   particles.dispose();
   apt.dispose();
 });

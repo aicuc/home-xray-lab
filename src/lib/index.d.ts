@@ -9,6 +9,7 @@ export type SeverityLabel = '致命一票否决' | '高危隐患' | '中度烦�
 export type ViewMode = 'surface' | 'plumbing' | 'hazard';
 export type CompareMode = 'defect' | 'standard';
 export type ParticleType = 'odor' | 'smoke' | 'formaldehyde' | 'water' | 'spark';
+export type SpotToolType = 'flashlight' | 'water' | 'electrical' | 'acoustic';
 export type LangCode = 'zh' | 'en';
 
 export interface Vec3 {
@@ -28,6 +29,13 @@ export interface InspectionNode {
   categoryLabelEn: string;
   title: string;
   titleEn: string;
+  shortTitle: string;
+  shortTitleEn: string;
+  microTag: string;
+  microTagEn: string;
+  toolType: SpotToolType;
+  actionPills: readonly string[];
+  actionPillsEn: readonly string[];
   severity: SeverityLabel;
   severityEn: string;
   severityPenalty: number;
@@ -55,6 +63,15 @@ export interface InspectionNode {
     position: [number, number, number];
     target: [number, number, number];
   };
+}
+
+export interface FormaldehydeReading {
+  tempC: number;
+  mgPerM3: number;
+  limit: number;
+  ratio: number;
+  overLimit: boolean;
+  level: 'safe' | 'watch' | 'over' | 'extreme';
 }
 
 export interface HouseHealthReport {
@@ -94,6 +111,10 @@ export declare function searchNodesBySymptom(
   query?: string,
   filters?: { zone?: string; category?: string; severity?: string }
 ): InspectionNode[];
+export declare function computeFormaldehydeConcentration(
+  tempC?: number,
+  compareMode?: CompareMode
+): FormaldehydeReading;
 export declare function computeHouseHealthReport(
   statusMap?: Record<string, 'defect' | 'pass' | 'unchecked'>,
   meta?: { houseName?: string; inspectDate?: string; lang?: LangCode }
@@ -120,7 +141,14 @@ export declare class HomeXrayLabElement extends HTMLElement {
 
 export declare class HomeXrayScene {
   constructor(container: HTMLElement, options?: Record<string, unknown>);
-  selectNode(idOrCode: string, opts?: { fly?: boolean; silent?: boolean; autoSwitchView?: boolean }): InspectionNode | null;
+  selectNode(
+    idOrCode: string,
+    opts?: { fly?: boolean; silent?: boolean; autoSwitchView?: boolean; spotTool?: boolean }
+  ): InspectionNode | null;
+  triggerFlushSiphon(): void;
+  triggerFlueSmokeSurge(): void;
+  setRoomTemperature(tempC: number, opts?: { autoHazardView?: boolean }): FormaldehydeReading;
+  triggerSpotInspection(idOrNode?: string | InspectionNode): InspectionNode | null;
   setViewMode(mode: ViewMode): void;
   setCompareMode(mode: CompareMode): void;
   focusZone(zoneId: string): void;

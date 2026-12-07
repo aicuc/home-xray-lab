@@ -4,6 +4,17 @@ All notable changes to **TouBi (透壁) — 3D Home X-Ray Inspection Lab** will 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-07
+
+### Added
+- **Interactive 3D Environmental Stress-Test Dock (`🎛️ 实况压力测试台`)**:
+  - `🚽 楼上猛冲马桶 (Upstairs Flush Siphon)`: Rushing DN110 water slug + negative-pressure multi-drain odor burst vs `50mm` water-seal barrier.
+  - `🍳 邻家爆炒排烟 (Neighbor Wok Smoke Surge)`: Pressurized communal flue column + kitchen backflow vs snapping metal check-valve damper.
+  - `🌡️ 关窗室温滑块 (16°C → 38°C Thermal Formaldehyde Sim)`: Dynamic multi-source HCHO/TVOC cloud off-gassing from raw MDF wardrobes, glued coir pads, and acidic caulk with live `mg/m³` overload gauge.
+  - `🔦 3D 点检实测工具动画 (3D Spot-Inspection Tool FX)`: Volumetric flashlight cone, water pour droplets, 3-LED phase socket tester, and coin-tap acoustic sonar ripples on every 3D pin.
+- **Procedural Web Audio Synthesizer (`src/ui/sound-fx.js`)**: Zero-dependency toilet flush gurgles, pressurized flue fan whooshes, metallic damper clicks, Geiger HCHO ticks, and coin-tap acoustics.
+- **Ultra-Clean Low-Text Sandbox UI (`src/data/action-pills.js`)**: Slashed default frontend prose by 70%+ using single-row compact directory items, dynamic cross-section SVG schematics, 3 visual action pills, collapsed `<details>` reference prose, and a `⇄ 宽屏沙盘 / Wide 3D` sidebar toggle.
+
 ## [1.1.0] - 2026-12-07
 
 ### Added

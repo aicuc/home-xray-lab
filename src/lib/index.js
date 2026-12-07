@@ -7,8 +7,10 @@ export {
 export { HomeXrayScene } from '../scene/xray-scene.js';
 export { buildApartmentModel } from '../scene/apartment-model.js';
 export { FlowParticleSystem } from '../scene/flow-particles.js';
+export { StressEffectsSystem } from '../scene/stress-effects.js';
 export { ChecklistStore } from '../ui/checklist-store.js';
 export { DetectiveQuizEngine } from '../ui/quiz-engine.js';
+export { LabSoundFX } from '../ui/sound-fx.js';
 export {
   REPO_URL,
   FORK_EDIT_NODES_URL,
@@ -29,6 +31,8 @@ export {
   DETECTOR_QUIZZES,
   UI_STRINGS,
   SEVERITY_EN,
+  NODE_COMPACT_CARDS,
+  computeFormaldehydeConcentration,
   getAllNodes,
   getNodeById,
   getNodesByZone,

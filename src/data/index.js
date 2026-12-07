@@ -2,6 +2,7 @@ import { ZONES, CATEGORIES, SEVERITY_LEVELS, VIEW_MODES } from './zones.js';
 import { INSPECTION_NODES } from './nodes.js';
 import { DETECTOR_QUIZZES } from './quizzes.js';
 import { UI_STRINGS, SEVERITY_EN, NODE_EN_DETAILS, QUIZ_EN_DETAILS } from './i18n.js';
+import { NODE_COMPACT_CARDS, computeFormaldehydeConcentration } from './action-pills.js';
 
 export {
   ZONES,
@@ -12,7 +13,9 @@ export {
   UI_STRINGS,
   SEVERITY_EN,
   NODE_EN_DETAILS,
-  QUIZ_EN_DETAILS
+  QUIZ_EN_DETAILS,
+  NODE_COMPACT_CARDS,
+  computeFormaldehydeConcentration
 };
 
 const ZONE_MAP = new Map(ZONES.map((z) => [z.id, z]));
@@ -27,8 +30,16 @@ export const ENRICHED_NODES = Object.freeze(
     const catMeta = CATEGORY_MAP.get(node.category);
     const sevMeta = SEVERITY_LEVELS[node.severity];
     const enInfo = NODE_EN_DETAILS[node.id] || {};
+    const compact = NODE_COMPACT_CARDS[node.id] || {};
     return Object.freeze({
       ...node,
+      shortTitle: compact.shortZh || node.title,
+      shortTitleEn: compact.shortEn || node.titleEn,
+      microTag: compact.tagZh || node.severity,
+      microTagEn: compact.tagEn || (SEVERITY_EN[node.severity] || 'Check'),
+      toolType: compact.tool || 'flashlight',
+      actionPills: Object.freeze(compact.pillsZh || []),
+      actionPillsEn: Object.freeze(compact.pillsEn || []),
       zoneLabel: zoneMeta ? zoneMeta.label : node.zone,
       zoneLabelEn: zoneMeta ? zoneMeta.labelEn : node.zone,
       categoryLabel: catMeta ? catMeta.label : node.category,
@@ -353,7 +364,7 @@ export function computeHouseHealthReport(statusMap = {}, meta = {}) {
 
 export function buildFullDatasetPayload() {
   return {
-    schemaVersion: '1.1.0',
+    schemaVersion: '1.2.0',
     project: 'toubi-home-xray-lab',
     title: '透壁 (TouBi) · 3D 房屋隐蔽工程与反味/漏水/串串房透视排查数据集',
     subtitleEn: 'TouBi — Interactive 3D Home Plumbing, Odor Backflow & Rental Hazard X-Ray Dataset',

@@ -35,8 +35,15 @@ Renters and first-time homebuyers routinely sign leases or mortgages based on a 
 
 ---
 
-## Highlight Features (v1.1.0)
+## Highlight Features (v1.2.0 Interactive Physics Sandbox)
 
+- **🎛️ Hands-On 3D Environmental Stress-Test Dock + Procedural Web Audio (`src/scene/stress-effects.js`)**:
+  - **`🚽 Upstairs Flush Siphon`**: Fires a rushing water slug down the DN110 soil stack (`-420 Pa` vacuum suction)—watch shallow traps get sucked dry and erupt sewer gas in `Defect` mode vs holding 100% airtight in `50mm Code-Compliant` mode!
+  - **`🍳 Wok Smoke Surge`**: Pressurizes the communal kitchen exhaust shaft (`+380 Pa`)—watch grease smoke blast into the ceiling plenum vs snapping the spring-loaded metal check damper shut!
+  - **`🌡️ Closed-Room Temp Slider (16°C → 38°C Formaldehyde Sim)`**: Drag temperature past `25°C` to watch exponential urea-formaldehyde off-gassing (`0.05 → 0.47 mg/m³`, `5.8x` over safe limit) billow from flip-rental MDF wardrobes & coir pads.
+  - **`🔦 3D Spot-Inspection Tool FX`**: Clicking any 3D hazard beacon triggers an immediate volumetric flashlight cone, water-pour test, 3-LED phase socket tester, or coin-tap acoustic sonar ring!
+- **Low-Text Visual Blueprint Cards + `⇄ Wide 3D` Mode**:
+  - Slashed default text density by 70%+ with single-row directory tags, live SVG cross-section schematics, and 3 compact visual action pills (with full building physics & code citations tucked cleanly inside `<details>`).
 - **3 Interactive Shader / Cutaway Modes + `▶ Guided X-Ray Tour`**:
   - `Cream Surface`: Simulates how a staged flip-rental hides defects behind opaque doors, drop ceilings, and fresh paint.
   - `Plumbing X-Ray`: Turns walls, slabs, and cabinets into translucent Prussian blueprint glass—revealing the DN110 soil stack, sunken bathroom pan, 50mm U-traps, communal flue check valve, gas riser, cold/hot PPR lines, and double-layer steel rebar!
