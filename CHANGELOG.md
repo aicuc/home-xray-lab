@@ -4,6 +4,14 @@ All notable changes to **TouBi (透壁) — 3D Home X-Ray Inspection Lab** will 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **2 renter-observable hazard nodes (38 → 40)**:
+  - `supply-pressure-drop-load` (`S-09`, Bathroom): Undersized `DN15` supply branch shared with the WC, so flushing collapses shower flow from `8 L/min` to `2 L/min` and swings the water temperature. 30-second test: full-hot shower + flush, then inspect the braided inlet hoses under the vanity.
+  - `repaint-patch-active-seepage` (`S-10`, Living & Bedroom): A single freshly repainted patch that hides slow, still-active ingress—cold and tacky to the palm, with efflorescence along the skirting. Distinct from `F-03` (mould hidden under a full-wall repaint): no visible spores, the tell is temperature and damp.
+- Bilingual `EN` dossiers in `src/data/i18n.js`, 3-pill compact cards in `src/data/action-pills.js`, regenerated `data/home-xray-lab.json`, and dataset count assertions updated `38 → 40` in `tests/lab.test.mjs`.
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
