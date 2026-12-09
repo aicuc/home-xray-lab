@@ -4,6 +4,24 @@
  */
 
 export const NODE_COMPACT_CARDS = {
+  'supply-pressure-drop-load': {
+    shortZh: '洗澡冲马桶抢水降压',
+    shortEn: 'Flush Starves the Shower',
+    tagZh: '¥200 增压泵',
+    tagEn: '$30 Booster',
+    tool: 'water',
+    pillsZh: ['🚿 开热水同时冲马桶', '💧 出水骤细水温乱跳', '🔧 ¥200 进水端加增压泵'],
+    pillsEn: ['🚿 Hot shower + flush WC', '💧 Flow collapses instantly', '🔧 $30 inlet booster']
+  },
+  'repaint-patch-active-seepage': {
+    shortZh: '单块补漆盖活渗水',
+    shortEn: 'Repainted Patch Hides Seepage',
+    tagZh: '房东整改',
+    tagEn: 'Landlord fix',
+    tool: 'tissue',
+    pillsZh: ['🖐️ 手掌贴墙摸温差', '🧻 纸巾压30秒看返潮', '🔧 迎水面做防水才算修'],
+    pillsEn: ['🖐️ Palm test the patch', '🧻 Tissue 30s for damp', '🔧 Wet-side repair only']
+  },
   'basin-straight-pipe': {
     shortZh: '洗手盆直管无存水弯',
     shortEn: 'Vanity Missing U-Trap',
