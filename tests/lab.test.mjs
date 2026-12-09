@@ -28,9 +28,9 @@ import {
   TAG_NAME
 } from '../src/lib/index.js';
 
-test('Dataset provides 38 bilingual residential hidden-engineering nodes across all 5 categories and 3 zones', () => {
+test('Dataset provides 40 bilingual residential hidden-engineering nodes across all 5 categories and 3 zones', () => {
   const nodes = getAllNodes();
-  assert.equal(nodes.length, 38);
+  assert.equal(nodes.length, 40);
   assert.equal(ZONES.length, 3);
   assert.equal(CATEGORIES.length, 5);
 
@@ -143,7 +143,7 @@ test('Zero-Code Contributor Wizard & Guided X-Ray Tour stops generate valid payl
 test('Three.js procedural apartment model, particle stream barrier, stress simulators, and Web Component tag export cleanly', () => {
   assert.equal(TAG_NAME, 'home-xray-lab');
 
-  // Verify compact action pills & short titles on all 38 nodes
+  // Verify compact action pills & short titles on all 40 nodes
   for (const n of ENRICHED_NODES) {
     assert.equal(n.actionPills.length, 3, `Node ${n.id} should have 3 compact Chinese action pills`);
     assert.equal(n.actionPillsEn.length, 3, `Node ${n.id} should have 3 compact English action pills`);
