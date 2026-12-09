@@ -186,6 +186,22 @@ export const SEVERITY_EN = {
 };
 
 export const NODE_EN_DETAILS = {
+  'supply-pressure-drop-load': {
+    symptomsEn: ['low water pressure', 'shower scalding', 'flow drops when toilet flushes', 'weak shower head', 'two taps fight each other', 'heater keeps cutting out'],
+    inspect30sEn: 'Run the shower at full hot, then flush the toilet: if the flow collapses to a trickle and the temperature dives, the supply branch is undersized or shares its tail with the WC. Open the vanity and check the braided inlet hoses—finger-thick DN8 hoses on one tee serving both shower and toilet confirm it.',
+    mechanismEn: 'Cutting cost with a single DN15 branch to the bathroom means the shower and the WC share one tail. A flush draws 6–9 litres instantly, emptying the branch of residual pressure: shower flow drops from 8 L/min to 2 L/min and the temperature swings, while tankless heaters trip their over-temperature cut-out.',
+    standardSpecEn: 'GB 50015 requires roughly 0.05–0.10 MPa at each fixture outlet; bathroom supply branches should be DN20 (PPR de25) with a dedicated heater feed rather than sharing the WC tail.',
+    fixGuideEn: 'Ask the landlord to run a dedicated DN20 branch (surface-run in the ceiling or vanity, at their cost). If they refuse and the flat is otherwise good, fit a 60–120 W silent inline booster at the heater inlet (~$30, plug-in, removable at move-out) and swap in a 6 L/min head.',
+    estimatedCostEn: '$17–$55 (booster pump + low-flow head, removable at move-out)'
+  },
+  'repaint-patch-active-seepage': {
+    symptomsEn: ['cold patch on wall', 'fresh paint smell', 'baseboard paint lifting', 'efflorescence', 'one wall patch looks newer'],
+    inspect30sEn: 'Press your whole palm on the faintly newer patch for 3 seconds: if it reads colder than the surrounding wall and feels damp or tacky, press a tissue for 30 seconds and check for moisture. Then look along the top edge of the skirting for white powder or lifted paint—two of the three means active seepage.',
+    mechanismEn: 'A seepage patch left by the last tenant was rolled over with matching emulsion: the film hides the colour but not the water. Slow ingress keeps the patch 1–2 degrees colder and the film damp and soft, and moisture creeping down the skim coat finally leaves white salts on the skirting and lifts the paint.',
+    standardSpecEn: 'JGJ 298 and JGJ/T 235 require locating the source and repairing the waterproofing on the wet side; overpainting or skim-coating the dry side is not a repair, and the finish may only be restored after a ponding or hose test.',
+    fixGuideEn: 'Treat "it has been painted, so it is fine" as a non-answer: require the landlord to locate the source (usually the flat above or an external crack), repair it from the wet side and prove it with a water test before handover. If they only offer paint, put the recurrence liability in writing—or walk.',
+    estimatedCostEn: '$110–$490 (wet-side waterproofing repair, landlord cost; paint alone is not a repair)'
+  },
   'basin-straight-pipe': {
     symptomsEn: ['odor', 'rainy smell', 'sewer gas', 'drain flies', 'vanity smell'],
     inspect30sEn: 'Open the vanity cabinet with your phone flashlight: if a corrugated accordion hose drops straight into the floor pipe with no U/P bend, sewer gas flows freely.',
